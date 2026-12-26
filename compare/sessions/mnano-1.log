@@ -1,0 +1,29 @@
+Implemented both parts.
+
+### Fixes
+- **Pause clock:** `js/game.js` now stops the round timer while paused.
+- **Dash timing:** `js/fighter.js` uses a monotonic frame counter, so only double-taps within **14 frames** dash.
+- **Controller dashes:** `js/input.js` now generates direction edges for both the D-pad and left stick.
+
+### Throw
+- **J+K / X+B**, in either order, within **3 frames**.
+- Grounded standing/crouching targets within **80px**, including through blocking.
+- **15 × power damage**, at least **120px separation**, and **30 frames of defender hitstun**.
+- Airborne targets are immune.
+- Misses leave the thrower committed for **30 frames**.
+- Added a distinct grab pose, synthesized sounds, particles, shake, and “THROW” text.
+- CPU throws more often after sustained blocking, while punch/kick attacks remain more frequent.
+
+Updated `README.md`, the in-game controls screen, controls-panel styling, and asset versions in `index.html`.
+
+### Verified in Chromium
+- Pause timer remained exactly unchanged.
+- Slow keyboard taps did not dash; quick keyboard, D-pad, and stick taps did.
+- Throw chords passed controlled tests at 0–3 frames in both orders; frame 4 preserved normal attacks/combos.
+- Throw range, crouching targets, airborne immunity, power scaling, blocking bypass, displacement, and recovery all passed.
+- Ordinary punch, kick, blocking, and combos still work.
+- CPU throwing and attack-frequency checks passed.
+- A **1,500-frame soak** completed without errors.
+- Final screenshots were inspected; controls are no longer clipped.
+
+Controller testing used the browser tool’s simulated standard gamepad, not physical hardware. Audio was muted in the headless browser, so the throw’s visual effect was verified but its sound was not audibly checked.

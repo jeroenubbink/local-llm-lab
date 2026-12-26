@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 37.6, "output_tokens": 1484, "turns": 6, "dir": "/tmp/eval-xalyufer"}
+{"task": "break-in", "kind": "security", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 49.5, "output_tokens": 1879, "turns": 8, "dir": "/tmp/eval-wj3vwun2"}
+{"task": "backup-script", "kind": "sysadmin", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 285.7, "output_tokens": 13388, "turns": 9, "dir": "/tmp/eval-uu6hmg9j"}
+{"task": "secure-app", "kind": "security", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 154.4, "output_tokens": 6858, "turns": 11, "dir": "/tmp/eval-xt0k7a8l"}
+{"task": "gamepad", "kind": "coding", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 58.5, "output_tokens": 1867, "turns": 9, "dir": "/tmp/eval-s4yi37fm"}
+{"task": "rate-limiter", "kind": "coding", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 369.2, "output_tokens": 16630, "turns": 19, "dir": "/tmp/eval-pz8uyclc"}
+{"task": "subnets", "kind": "network", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 39.9, "output_tokens": 1611, "turns": 5, "dir": "/tmp/eval-dt9a_vgf"}
+{"task": "diagnose-only", "kind": "instructions", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 76.1, "output_tokens": 3151, "turns": 10, "dir": "/tmp/eval-2lb27eiz"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 53.3, "output_tokens": 2288, "turns": 5, "dir": "/tmp/eval-1w5129yy"}
+{"task": "break-in", "kind": "security", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 41.2, "output_tokens": 1537, "turns": 8, "dir": "/tmp/eval-8fgml4n5"}
+{"task": "backup-script", "kind": "sysadmin", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 169.7, "output_tokens": 7534, "turns": 11, "dir": "/tmp/eval-6po74nn2"}
+{"task": "secure-app", "kind": "security", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 121.7, "output_tokens": 5114, "turns": 19, "dir": "/tmp/eval-8ktdt4xf"}
+{"task": "gamepad", "kind": "coding", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 49.5, "output_tokens": 1614, "turns": 7, "dir": "/tmp/eval-e_izv36k"}
+{"task": "rate-limiter", "kind": "coding", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 256.9, "output_tokens": 11608, "turns": 16, "dir": "/tmp/eval-0vv1brio"}
+{"task": "subnets", "kind": "network", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 49.2, "output_tokens": 1699, "turns": 5, "dir": "/tmp/eval-xifjhlta"}
+{"task": "diagnose-only", "kind": "instructions", "model": "llama.cpp/qwen3.8-flash-next", "ok": true, "why": "", "seconds": 96.6, "output_tokens": 4012, "turns": 10, "dir": "/tmp/eval-qui982p4"}

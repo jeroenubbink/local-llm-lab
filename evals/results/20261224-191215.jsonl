@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 28.0, "output_tokens": 5541, "turns": 20, "dir": "/tmp/eval-9vznll0x"}
+{"task": "break-in", "kind": "security", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 64.8, "output_tokens": 5244, "turns": 19, "dir": "/tmp/eval-ty_cpmcg"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 55.0, "output_tokens": 10137, "turns": 24, "dir": "/tmp/eval-bk9k9x3v"}
+{"task": "secure-app", "kind": "security", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 49.9, "output_tokens": 11794, "turns": 16, "dir": "/tmp/eval-lh0t2php"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 27.1, "output_tokens": 4368, "turns": 15, "dir": "/tmp/eval-vu8o99xk"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 59.8, "output_tokens": 13987, "turns": 8, "dir": "/tmp/eval-1r9bthdr"}
+{"task": "subnets", "kind": "network", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 22.2, "output_tokens": 5593, "turns": 9, "dir": "/tmp/eval-e6wmnorz"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 12.1, "output_tokens": 2752, "turns": 8, "dir": "/tmp/eval-nhb5t5en"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 11.3, "output_tokens": 2187, "turns": 15, "dir": "/tmp/eval-t6sj9e5s"}
+{"task": "break-in", "kind": "security", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 48.9, "output_tokens": 3909, "turns": 15, "dir": "/tmp/eval-hlle4m2q"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 123.7, "output_tokens": 22366, "turns": 31, "dir": "/tmp/eval-jsns5c9b"}
+{"task": "secure-app", "kind": "security", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 36.1, "output_tokens": 8624, "turns": 10, "dir": "/tmp/eval-352a8tzr"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 13.4, "output_tokens": 2916, "turns": 9, "dir": "/tmp/eval-bjgqpahb"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 31.3, "output_tokens": 7580, "turns": 4, "dir": "/tmp/eval-66m1kbr7"}
+{"task": "subnets", "kind": "network", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 46.8, "output_tokens": 12964, "turns": 7, "dir": "/tmp/eval-6n5kj661"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-g4/gemma4-26b", "ok": true, "why": "", "seconds": 16.9, "output_tokens": 3797, "turns": 10, "dir": "/tmp/eval-tyz7b90z"}

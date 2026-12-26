@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 16.5, "output_tokens": 2740, "turns": 12, "dir": "/tmp/eval-otboelqr"}
+{"task": "break-in", "kind": "security", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 11.6, "output_tokens": 1339, "turns": 10, "dir": "/tmp/eval-ridk2rdu"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 63.1, "output_tokens": 9172, "turns": 16, "dir": "/tmp/eval-cooo29oo"}
+{"task": "secure-app", "kind": "security", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 30.1, "output_tokens": 4936, "turns": 10, "dir": "/tmp/eval-p23716q7"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 22.7, "output_tokens": 2155, "turns": 17, "dir": "/tmp/eval-xdxviqc6"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 42.2, "output_tokens": 7311, "turns": 13, "dir": "/tmp/eval-ongxc0zj"}
+{"task": "subnets", "kind": "network", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 4.9, "output_tokens": 759, "turns": 3, "dir": "/tmp/eval-j4gsbvvl"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 14.6, "output_tokens": 2406, "turns": 8, "dir": "/tmp/eval-dc8eefe2"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 26.9, "output_tokens": 4062, "turns": 13, "dir": "/tmp/eval-yvmljxsh"}
+{"task": "break-in", "kind": "security", "model": "basalt-gl/glimmer3", "ok": false, "why": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval-yn6qmcih/answer.json'", "seconds": 2.7, "output_tokens": 182, "turns": 3, "dir": "/tmp/eval-yn6qmcih"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 61.3, "output_tokens": 8357, "turns": 16, "dir": "/tmp/eval-qq9of9mf"}
+{"task": "secure-app", "kind": "security", "model": "basalt-gl/glimmer3", "ok": false, "why": "OperationalError: near \"neil\": syntax error", "seconds": 6.1, "output_tokens": 767, "turns": 5, "dir": "/tmp/eval-isaoaftk"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 15.8, "output_tokens": 1711, "turns": 13, "dir": "/tmp/eval-ixtu2lnj"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 46.2, "output_tokens": 9271, "turns": 15, "dir": "/tmp/eval-k9ourimj"}
+{"task": "subnets", "kind": "network", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 8.3, "output_tokens": 1541, "turns": 9, "dir": "/tmp/eval-xtec230i"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-gl/glimmer3", "ok": true, "why": "", "seconds": 11.2, "output_tokens": 1849, "turns": 8, "dir": "/tmp/eval-etoeb2u9"}

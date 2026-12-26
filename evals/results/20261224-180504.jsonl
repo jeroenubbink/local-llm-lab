@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 53.0, "output_tokens": 2182, "turns": 8, "dir": "/tmp/eval-eww2vp_9"}
+{"task": "break-in", "kind": "security", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 30.9, "output_tokens": 958, "turns": 7, "dir": "/tmp/eval-b9v7u3_n"}
+{"task": "backup-script", "kind": "sysadmin", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 169.2, "output_tokens": 7032, "turns": 13, "dir": "/tmp/eval-09vk4dr9"}
+{"task": "secure-app", "kind": "security", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 125.2, "output_tokens": 4942, "turns": 10, "dir": "/tmp/eval-yh5eizkl"}
+{"task": "gamepad", "kind": "coding", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 66.5, "output_tokens": 1773, "turns": 13, "dir": "/tmp/eval-8fdmi8n9"}
+{"task": "rate-limiter", "kind": "coding", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 207.2, "output_tokens": 9001, "turns": 7, "dir": "/tmp/eval-ut_9h45e"}
+{"task": "subnets", "kind": "network", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 19.5, "output_tokens": 728, "turns": 4, "dir": "/tmp/eval-z9_qxbox"}
+{"task": "diagnose-only", "kind": "instructions", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 54.7, "output_tokens": 2259, "turns": 8, "dir": "/tmp/eval-n4w5l7iq"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 66.8, "output_tokens": 2786, "turns": 12, "dir": "/tmp/eval-zprk0pgm"}
+{"task": "break-in", "kind": "security", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 32.6, "output_tokens": 1126, "turns": 7, "dir": "/tmp/eval-vbc4z1bb"}
+{"task": "backup-script", "kind": "sysadmin", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 187.7, "output_tokens": 7760, "turns": 16, "dir": "/tmp/eval-4hxh0poo"}
+{"task": "secure-app", "kind": "security", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 130.9, "output_tokens": 5607, "turns": 10, "dir": "/tmp/eval-fnu4q99j"}
+{"task": "gamepad", "kind": "coding", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 59.9, "output_tokens": 1509, "turns": 11, "dir": "/tmp/eval-159o7qe5"}
+{"task": "rate-limiter", "kind": "coding", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 183.8, "output_tokens": 7905, "turns": 10, "dir": "/tmp/eval-u4obwh6h"}
+{"task": "subnets", "kind": "network", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 32.6, "output_tokens": 1298, "turns": 6, "dir": "/tmp/eval-l8mqfoab"}
+{"task": "diagnose-only", "kind": "instructions", "model": "glimmer-llama/glimmer3", "ok": true, "why": "", "seconds": 57.3, "output_tokens": 2343, "turns": 11, "dir": "/tmp/eval-lblvgdh6"}

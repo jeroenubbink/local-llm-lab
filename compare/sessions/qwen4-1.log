@@ -1,0 +1,18 @@
+All work is complete. Summary:
+
+## Bug fixes
+1. **Pause freezes the clock** — `game.js`: phase timer, round timer and slow-mo only tick when `!G.paused`. Verified: paused mid-round, timer stayed at 52 across the pause (screenshot), and a 12s soak never drifted.
+2. **Dash double-tap window** — `fighter.js`: replaced the broken `stateTime` check with a monotonic `age` counter; the second tap must land within 14 frames. Verified in-browser: fast double-tap → `dashT:10`, ~1s-apart taps → `dashT:0`.
+3. **Controller D-pad/stick never dashed** — `input.js`: added per-direction edge tracking (`gpDirPrev`) so D-pad crossings and stick axis crossings fire the same press edge as the keyboard. Verified with the simulated pad: fast D-pad double-tap → dash, slow → none; same for the stick axes.
+
+## Throw (counter to blocking)
+- **Input**: J+K / X+B, same frame or up to 3 frames apart in either order (non-destructive `pressed()` peek + cancel of a still-starting normal). Verified: same-frame, J→K@2f, K→J@2f and @3f all throw; 4-frame offset does not (stays a kick).
+- **Rules**: 80px range, through block, 15× power (KAI 15, RAVEN 20.25 confirmed), victim hurled ~120–220px and locked 30 frames (hitstun 30 ≥ 25), no air grabs (verified: airborne opponent untouched), whiff = full 25-frame lock (verified frame-by-frame).
+- **Own pose/sound**: two-handed grab lunge with glowing fist (screenshot), `throwGrab()`/`throwHit()` audio.
+- **CPU**: new `throwseek` plan — walks in and grabs, triggered mostly by a long player block streak, with a 90-frame cooldown. Verified over 12s of turtling: 3 CPU throws (p1 100→59.5 through block) vs 12 normals, then a KO resolved correctly into ROUND 2.
+- **Regressions**: punch/kick/chains/combo counter, block (all AI normals chipped to 0), special + meter, jump, crouch, select-screen navigation, and a 5s random-mash soak against live AI — all clean, no JS errors in any run.
+
+## Docs
+`README.md` (controls table, frame data, throw/dash rules, CPU note) and the in-game controls screen (new Throw rows for keyboard+pad, dash-window tip, throw tip) updated; also fixed a CSS overflow that long rows caused on the controls panel (`css/style.css`), re-screenshotted to confirm.
+
+**Not verified**: nothing functional outstanding. One caveat: a single early browser read showed a K→J throw with `hp:100` (throw started but hadn't grabbed yet at sample time); it never reproduced across six later instrumented runs, including a per-frame trace showing the grab landing on throw frame 5 — so I attribute it to sample-timing in that one run, not a code path. `node --check` passes on all JS files; all browser runs reported zero JS errors and zero missing files.

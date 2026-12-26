@@ -1,0 +1,28 @@
+All done and verified. Summary of the changes:
+
+## Part 1 — bug fixes
+
+**1. Clock ran during pause** (`js/game.js`) — The timer, `phaseT`, KO/round-over transitions and slowmo all ticked outside the `!G.paused` gate. The whole fight simulation block (including the round clock) is now inside it; only input reading, effects and HUD/rendering keep running.
+
+**2. Slow double-tap dashed** (`js/fighter.js`) — Root cause: the dash window compared `stateTime`, which `setState()` resets — and state resolution calls `setState()` *every* frame — so the elapsed value was always ~0 and any two taps of the same direction dashed. Added a monotonic `this.tick` counter that only increments in `update()`; the 14-frame window now measures against it.
+
+**3. Controller double-tap never dashed** (`js/input.js`) — `readGamepad()` only produced press edges (`gpJust` + buffer) for mapped *buttons*, never for the stick/D-pad, which only set held state. D-pad/stick left/right/up/down now get the same rising-edge + 7-frame-buffer treatment as keyboard keys, so the fighter's `eat('left'/'right')` dash check sees stick taps too.
+
+## Part 2 — throw
+
+- **Input** (`fighter.js`): J+K same frame starts the throw; a second button arriving within 3 frames converts the still-whiffing punch/kick startup into the throw (either order, `attackFrame<=3`, only if the first hasn't connected, ground only).
+- **Grab** (`game.js` `resolveHits`/`performThrow`): active throw grabs a standing/crouching opponent with `|Δx| ≤ 80`, ignores block entirely, refuses airborne targets. Damage `15 × power`; victim gets 30 f hitstun (`canAct()` false throughout), launched (`vx=±14, vy=-8.5` → ~250 px flight) with separation floored at 130 px even against a wall. Whiffed throw = 24-frame commitment (6/4/14).
+- **Feel**: dedicated grab pose (both arms thrust out, magenta grab-field between the hands), new `grab()`/`grabHit()` synth sounds, sparks + ring + screen shake + magenta damage number, 9-frame hitstop.
+- **AI** (`ai.js`): tracks how long the player blocks (`blockSeen`); in range (<72 px) it throws with 20–30% probability when the player turtles (>50 blocked frames), 2% otherwise — normal attacks stay the majority pick.
+
+Docs: `README.md` controls table + mechanics, in-game controls screen (Throw rows for both keyboard/controller, updated dash tips), plus a small CSS fix so long tip lines wrap instead of overlapping columns. `NF.game.G`, `p1/p2`, and each fighter's `x, y, hp, onGround, canAct()` are untouched.
+
+## Verified in a real headless browser (browser-check skill, screenshots inspected)
+
+- Pause: clock frozen at 58.35 s for 1.5 s while paused, resumes on unpause; PAUSED screenshot taken mid-throw.
+- Dash: keyboard 100 ms double-tap → dash; 500 ms and 1000 ms apart → **no** dash; D-pad fast → dash, slow → no; analog stick fast → dash, slow → no; left direction too.
+- Throw: same-frame, kick +2f, punch-after-kick (both directions) all register → 15 dmg on KAI (1.0 power); grab works at exactly 80 px, not at 85; airborne victim takes 0; whiff = 0 dmg and `canAct()` false at +20f, true after; victim `hitstun=30`, `canAct()` false in flight, lands 433 px away; goes through held block (full 15 dmg).
+- CPU: forced-into-range AI threw the blocking player for 20.25 dmg (= 15 × RAVEN's 1.35) with 30f hitstun and 342 px separation.
+- Regressions: punch (6), kick (11), punch→punch chain combo (2 HITS), special (consumes 100 meter), block state, ~8 s random-input soak, forced KO → roundover → round 2, all with no JS errors or missing files.
+
+Not verified: a physical gamepad (tested through the harness's injected standard-mapping virtual pad, which exercises the exact same `navigator.getGamepads()` code path) and the stick-edge code on real analog hardware.

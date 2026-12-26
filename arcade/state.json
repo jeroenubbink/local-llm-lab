@@ -1,0 +1,54 @@
+{
+ "pid": null,
+ "runs": [
+  {
+   "name": "qwen4-maze",
+   "model": "basalt/qwen4",
+   "task": "maze",
+   "status": "done",
+   "seconds": 606.2,
+   "pauses": 0
+  },
+  {
+   "name": "qwen4-platformer",
+   "model": "basalt/qwen4",
+   "task": "platformer",
+   "status": "done",
+   "seconds": 460.1,
+   "pauses": 0
+  },
+  {
+   "name": "mistral-nano-maze",
+   "model": "basalt/mistral-nano",
+   "task": "maze",
+   "status": "done",
+   "seconds": 688.3,
+   "pauses": 0
+  },
+  {
+   "name": "mistral-nano-platformer",
+   "model": "basalt/mistral-nano",
+   "task": "platformer",
+   "status": "done",
+   "seconds": 811.2,
+   "pauses": 0
+  },
+  {
+   "name": "flash-next-maze",
+   "model": "basalt/flash-next",
+   "task": "maze",
+   "status": "done",
+   "seconds": 2258.6,
+   "pauses": 0
+  },
+  {
+   "name": "flash-next-platformer",
+   "model": "basalt/flash-next",
+   "task": "platformer",
+   "status": "done",
+   "seconds": 3600.0,
+   "pauses": 0,
+   "note": "reached the time limit"
+  }
+ ]
+}

@@ -1,0 +1,859 @@
+Executing workflow step 1 of 2: configure preset "release"
+
+-- basalt: nvcc /usr/local/cuda/bin/nvcc (CUDA 13.1, 13.0 or newer needed)
+-- The C compiler identification is GNU 15.3.0
+-- The CXX compiler identification is GNU 15.3.0
+-- The CUDA compiler identification is NVIDIA 13.1.115 with host compiler GNU 15.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- basalt: x86-64, AVX2 / AVX-512 CPU kernels; CUDA arch 120
+-- basalt: NVTX off, the CUDA toolkit has no nvtx3/nvToolsExt.h
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.1.115")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- basalt: CUDA arch 120
+-- basalt: Python environment /home/jeroen/dev/local_model/basalt/src/.venv, made by /home/linuxbrew/.linuxbrew/bin/uv
+-- basalt: models qwen4exp;deepseek41;qwen35;qwen35moe;hy4flash;inkling2;ernie55;gemma4;glm5next;mistral5;museglimmer
+-- Configuring done (1.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jeroen/dev/local_model/basalt/src/build
+
+Executing workflow step 2 of 2: build preset "release"
+
+[1/772] Building CXX object CMakeFiles/platform.dir/src/platform/dynlib.cpp.o
+[2/772] Building CXX object CMakeFiles/platform.dir/src/platform/mapped_file.cpp.o
+[3/772] Building CXX object CMakeFiles/platform.dir/src/platform/direct_file.cpp.o
+[4/772] Building CXX object CMakeFiles/platform.dir/src/platform/system.cpp.o
+[5/772] Building CXX object CMakeFiles/platform.dir/src/platform/shared_memory.cpp.o
+[6/772] Building CUDA object CMakeFiles/core.dir/src/core/card_link_probe.cu.o
+[7/772] Building CXX object CMakeFiles/platform.dir/src/platform/file.cpp.o
+[8/772] Building CXX object CMakeFiles/platform.dir/src/platform/memory_advise.cpp.o
+[9/772] Building CUDA object CMakeFiles/core.dir/src/core/region_copy.cu.o
+[10/772] Building CXX object CMakeFiles/platform.dir/src/platform/process.cpp.o
+[11/772] Building CXX object CMakeFiles/core.dir/src/core/kv_reservoir.cpp.o
+[12/772] Building CXX object CMakeFiles/core.dir/src/core/vmm.cpp.o
+[13/772] Building CXX object CMakeFiles/platform.dir/src/platform/memory.cpp.o
+[14/772] Building CXX object CMakeFiles/core.dir/src/core/shared_ram.cpp.o
+[15/772] Building CXX object CMakeFiles/core.dir/src/core/elastic_array.cpp.o
+[16/772] Building CXX object CMakeFiles/platform.dir/src/platform/direct_file_posix.cpp.o
+[17/772] Building CXX object CMakeFiles/core.dir/src/core/file_reads.cpp.o
+[18/772] Building CXX object CMakeFiles/core.dir/src/core/host_plan.cpp.o
+[19/772] Building CXX object CMakeFiles/platform.dir/src/platform/memory_available.cpp.o
+[20/772] Building CXX object CMakeFiles/core.dir/src/core/ram_load.cpp.o
+[21/772] Building CXX object CMakeFiles/core.dir/src/core/prompt_stage.cpp.o
+[22/772] Building CXX object CMakeFiles/core.dir/src/core/ram_table.cpp.o
+[23/772] Building CXX object CMakeFiles/core.dir/src/core/staged_copy.cpp.o
+[24/772] Building CXX object CMakeFiles/model_file.dir/src/core/model_file.cpp.o
+[25/772] Building CUDA object CMakeFiles/core.dir/src/core/device.cu.o
+[26/772] Building CXX object CMakeFiles/core.dir/src/core/graph.cpp.o
+[27/772] Building CUDA object CMakeFiles/core.dir/src/core/pinned.cu.o
+[28/772] Building CXX object CMakeFiles/core.dir/src/core/host_range_lock.cpp.o
+[29/772] Building CXX object CMakeFiles/core.dir/src/core/pooled_kv.cpp.o
+[30/772] Building CXX object CMakeFiles/platform.dir/src/platform/cpu.cpp.o
+[31/772] Linking CXX static library libplatform.a
+[32/772] Linking CXX static library libmodel_file.a
+[33/772] Building CXX object CMakeFiles/core.dir/src/core/checkpoint_transfer.cpp.o
+[34/772] Building CXX object CMakeFiles/core.dir/src/core/weights.cpp.o
+[35/772] Building CXX object CMakeFiles/core.dir/src/core/card_link.cpp.o
+[36/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/logprobs.cu.o
+[37/772] Building C object CMakeFiles/ggml_quants.dir/src/kernels/cpu/ggml/ggml_quants.c.o
+[38/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/quantize_act.cu.o
+[39/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/bf16_gemv.cu.o
+[40/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/expert_plan.cu.o
+[41/772] Building CXX object CMakeFiles/core.dir/src/core/loader.cpp.o
+[42/772] Linking CXX static library libcore.a
+[43/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/native_mmvq_wide_q80.cu.o
+[44/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/elementwise.cu.o
+[45/772] Building CUDA object CMakeFiles/kernels_tile.dir/src/kernels/cuda/head_topk.cu.o
+[46/772] Building CUDA object CMakeFiles/kernels_tile.dir/src/kernels/cuda/q8_mma.cu.o
+[47/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/wait_abort.cu.o
+[48/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/mx_screen.cu.o
+[49/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/native_mmvq_wide_kquant.cu.o
+[50/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/q6k_vhead.cu.o
+[51/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/gdn_commit.cu.o
+[52/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/native_mmvq_mx.cu.o
+[53/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/q80_screen.cu.o
+[54/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/moe_ffn.cu.o
+[55/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/mhc_plain.cu.o
+[56/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/nvfp4_planes.cu.o
+[57/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/mhc.cu.o
+[58/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/mx_vhead.cu.o
+[59/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/route_tail_skip.cu.o
+[60/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/dequant_bf16.cu.o
+[61/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/row_norm.cu.o
+[62/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/expert.cpp.o
+[63/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/tp_allreduce_fp8.cu.o
+[64/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/native_bf16.cu.o
+[65/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/router.cu.o
+[66/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/pool_groups.cpp.o
+[67/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/tp_head.cu.o
+[68/772] Building CXX object CMakeFiles/kernels.dir/src/ngram/ple_reader.cpp.o
+[69/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/pool_native.cpp.o
+[70/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/sampler.cu.o
+[71/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/cpu_quota.cpp.o
+[72/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/pool.cpp.o
+[73/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/q2_avx2_vnni.cpp.o
+[74/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/tp_allreduce.cu.o
+[75/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/q2_avx2.cpp.o
+[76/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/gdn_prompt.cu.o
+[77/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/dense_ops.cu.o
+[78/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/expert_layout.cpp.o
+[79/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2_vnni.cpp.o
+[80/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx512.cpp.o
+[81/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/native_expert.cpp.o
+[82/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2.cpp.o
+[83/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2_dpbusd.cpp.o
+[84/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_novbmi_avx512.cpp.o
+[85/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx512.cpp.o
+[86/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq1_avx2_vnni.cpp.o
+[87/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx2_vnni.cpp.o
+[88/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/kq_avx1.cpp.o
+[89/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq1_avx2.cpp.o
+[90/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/ggml/ggml_cpu_dispatch.cpp.o
+[91/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx2.cpp.o
+[92/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_cpu.cpp.o
+[93/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_cpu.cpp.o
+[94/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/kq_avx2.cpp.o
+[95/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/kq_avx2_vnni.cpp.o
+[96/772] Linking C static library libggml_quants.a
+[97/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx512.cpp.o
+[98/772] Building C object CMakeFiles/ggml_dots_avx2.dir/src/kernels/cpu/ggml/ggml_cpu_dots.c.o
+[99/772] Building C object CMakeFiles/ggml_dots_avx512.dir/src/kernels/cpu/ggml/ggml_cpu_dots.c.o
+[100/772] Building CUDA object CMakeFiles/kernels_tile.dir/src/kernels/cuda/gqa_attn.cu.o
+[101/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_avx512.cpp.o
+[102/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx512.cpp.o
+[103/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_avx2.cpp.o
+[104/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_avx2_vnni.cpp.o
+[105/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx2.cpp.o
+[106/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx2_vnni.cpp.o
+[107/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx2.cpp.o
+[108/772] Building CUDA object CMakeFiles/fp8_tma.dir/src/kernels/cuda/fp8_gemm.cu.o
+[109/772] Linking CUDA static library libfp8_tma.a
+[110/772] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx2_vnni.cpp.o
+[111/772] Linking CXX static library libkernels_cpu.a
+[112/772] Building CXX object CMakeFiles/model.dir/src/model/flag_table.cpp.o
+[113/772] Building CXX object CMakeFiles/model.dir/src/model/registry.cpp.o
+[114/772] Building CUDA object CMakeFiles/model_qwen4exp_prompt_attn.dir/src/models/qwen4exp/kernels/qsa_prompt_attn.cu.o
+[115/772] Building CXX object CMakeFiles/model.dir/src/model/rope_flags.cpp.o
+[116/772] Building CXX object CMakeFiles/model.dir/src/model/kv_formats.cpp.o
+[117/772] Building CUDA object CMakeFiles/prefill_mxfp8.dir/src/prefill/mx8_dense.cu.o
+[118/772] Building CUDA object CMakeFiles/model_qwen4exp_prompt_attn.dir/src/models/qwen4exp/kernels/qsa_dec_attn.cu.o
+[119/772] Building CXX object CMakeFiles/model.dir/src/model/route_flags.cpp.o
+[120/772] Building CXX object CMakeFiles/model.dir/src/model/start.cpp.o
+[121/772] Building CUDA object CMakeFiles/model_qwen4exp_peer_tiles.dir/src/models/qwen4exp/kernels/dec_moe_peer_t_m0.cu.o
+[122/772] Building CXX object CMakeFiles/model.dir/src/model/stage_tuner.cpp.o
+[123/772] Building CXX object CMakeFiles/model.dir/src/model/split_hooks.cpp.o
+[124/772] Building CXX object CMakeFiles/model.dir/src/model/gpu_check.cpp.o
+[125/772] Building CUDA object CMakeFiles/model_qwen4exp_prompt_attn.dir/src/models/qwen4exp/kernels/qsa_prompt_union.cu.o
+[126/772] Building CXX object CMakeFiles/model.dir/src/model/memory_plan.cpp.o
+[127/772] Building CXX object CMakeFiles/model.dir/src/model/peer_hooks.cpp.o
+[128/772] Building CUDA object CMakeFiles/model_qwen4exp_hc_fp8_mix.dir/src/models/qwen4exp/kernels/hc_fp8_mix.cu.o
+/home/jeroen/dev/local_model/basalt/src/src/models/qwen4exp/kernels/hc_fp8_mix_io.cuh(212): warning #114-D: variable "basalt::kernels::<unnamed>::A8UpEpilogue<Coalesced>::kSharedBytes<basalt::kernels::<unnamed>::GroupedUpSchedule<Sg, Tokens>> [with Coalesced=false]" was referenced but not defined
+      static constexpr int kSharedBytes = S::kBlockRows * S::kBlockTokens * 4;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jeroen/dev/local_model/basalt/src/src/models/qwen4exp/kernels/hc_fp8_mix_io.cuh(212): warning #114-D: variable "basalt::kernels::<unnamed>::A8UpEpilogue<Coalesced>::kSharedBytes<basalt::kernels::<unnamed>::GroupedUpSchedule<Sg, Tokens>> [with Coalesced=false]" was referenced but not defined
+      static constexpr int kSharedBytes = S::kBlockRows * S::kBlockTokens * 4;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[129/772] Building CXX object CMakeFiles/model.dir/src/model/multi_gpu.cpp.o
+[130/772] Building CXX object CMakeFiles/model.dir/src/model/batch_check.cpp.o
+[131/772] Building CXX object CMakeFiles/tiers.dir/src/core/arena_expert_source.cpp.o
+[132/772] Building CXX object CMakeFiles/tiers.dir/src/core/expert_source_homes.cpp.o
+[133/772] Building CUDA object CMakeFiles/prefill_mxfp8.dir/src/prefill/moe_mxfp8.cu.o
+[134/772] Building CXX object CMakeFiles/tiers.dir/src/core/expert_source.cpp.o
+[135/772] Building CXX object CMakeFiles/tiers.dir/src/core/peer_experts_run.cpp.o
+[136/772] Building CXX object CMakeFiles/tiers.dir/src/core/expert_source_complement.cpp.o
+[137/772] Building CXX object CMakeFiles/tiers.dir/src/core/expert_cache.cpp.o
+[138/772] Building CUDA object CMakeFiles/prefill_i8.dir/src/prefill/i8_gemm.cu.o
+[139/772] Linking CXX static library libprefill_i8.a
+[140/772] Building CXX object CMakeFiles/tiers.dir/src/core/conversation_memory.cpp.o
+[141/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/native_mmvq.cu.o
+[142/772] Building CXX object CMakeFiles/tiers.dir/src/core/peer_experts.cpp.o
+[143/772] Building CUDA object CMakeFiles/kernels_tile.dir/src/kernels/cuda/moe_tile.cu.o
+[144/772] Linking CXX static library libkernels_tile.a
+[145/772] Building CXX object CMakeFiles/tiers.dir/src/core/conversation_store_format.cpp.o
+[146/772] Building CXX object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/ngram.cpp.o
+[147/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/exl3_kernels.cu.o
+[148/772] Building CXX object CMakeFiles/tiers.dir/src/core/conversation_store.cpp.o
+[149/772] Building CXX object CMakeFiles/tiers.dir/src/core/conversation_store_load.cpp.o
+[150/772] Building CUDA object CMakeFiles/model_qwen4exp_peer_tiles.dir/src/models/qwen4exp/kernels/dec_moe_peer_t_m1.cu.o
+[151/772] Building CXX object CMakeFiles/tiers.dir/src/core/conversation_store_write.cpp.o
+[152/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/router_top10.cu.o
+[153/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s_gemv.cu.o
+[154/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/rope.cu.o
+[155/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s2_gemv_q8.cu.o
+[156/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/gr.cu.o
+[157/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/gdn.cu.o
+[158/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gr_norm.cu.o
+[159/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/shared_expert.cu.o
+[160/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gdn.cu.o
+[161/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa.cu.o
+[162/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s2_expert_grouped.cu.o
+[163/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gdn_preprocess.cu.o
+[164/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gr_postops.cu.o
+[165/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_qsa.cu.o
+[166/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_rope.cu.o
+[167/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_moe.cu.o
+[168/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_q8.cu.o
+[169/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_qsa_indexer.cu.o
+[170/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/ple.cu.o
+[171/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_ple_postops.cu.o
+[172/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_k8v5.cu.o
+[173/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/ple_dev.cu.o
+[174/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_q4.cu.o
+[175/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_router.cu.o
+[176/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/cvec.cu.o
+[177/772] Building CXX object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_disk.cpp.o
+[178/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_stream.cu.o
+[179/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_decode_attn.cu.o
+[180/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q80_proxy.cu.o
+[181/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/fused_gdn.cu.o
+[182/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q6k_head.cu.o
+[183/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_dec_fused.cu.o
+[184/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select_wide.cu.o
+[185/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q5k_head.cu.o
+[186/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_topk_part.cu.o
+[187/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dense_w8a8.cu.o
+[188/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select.cu.o
+[189/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/gdn_window.cu.o
+[190/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/i8p_head.cu.o
+[191/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dense_sk.cu.o
+[192/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q80_vhead.cu.o
+[193/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dense_sk_q8.cu.o
+[194/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/pk_moe.cu.o
+[195/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_mid.cu.o
+[196/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dense_tc.cu.o
+[197/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/verify_kernels.cu.o
+[198/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dmtp_ops.cu.o
+[199/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/tp_qwen4.cu.o
+[200/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/fused_gr.cu.o
+[201/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/moe_mmq.cu.o
+[202/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/mmq_host.cu.o
+[203/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m0.cu.o
+[204/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m0.cu.o
+[205/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc8_gr.cu.o
+[206/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/quantize.cu.o
+[207/772] Building CUDA object CMakeFiles/kernels.dir/src/kernels/cuda/iq_kernels.cu.o
+[208/772] Linking CXX static library libkernels.a
+[209/772] Linking CXX static library libmodel_qwen4exp_prompt_attn.a
+[210/772] Linking CXX static library libmodel_qwen4exp_peer_tiles.a
+[211/772] Linking CXX static library libmodel_qwen4exp_hc_fp8_mix.a
+[212/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q2_0.cu.o
+[213/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq1_s.cu.o
+[214/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_xxs.cu.o
+[215/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq1_m.cu.o
+[216/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_xs.cu.o
+[217/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_s.cu.o
+[218/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq3_xxs.cu.o
+[219/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m1.cu.o
+[220/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq4_nl.cu.o
+[221/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc_fused_a3b.cu.o
+[222/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq3_s.cu.o
+[223/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m1.cu.o
+[224/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq4_xs.cu.o
+[225/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q8_0.cu.o
+[226/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_mxfp4.cu.o
+[227/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/quantize_swiglu.cu.o
+[228/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_0.cu.o
+[229/772] Building CUDA object CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm.cu.o
+[230/772] Linking CXX static library libprefill_mxfp8.a
+[231/772] Building CXX object CMakeFiles/cublas_library.dir/src/platform/cublas_library.cpp.o
+[232/772] Linking CXX static library libmodel.a
+[233/772] Linking CXX static library libtiers.a
+[234/772] Building CUDA object CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm_f8.cu.o
+[235/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/layer.cpp.o
+[236/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/layer_ops.cpp.o
+[237/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc_fused.cu.o
+[238/772] Building CUDA object CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm_nvfp4.cu.o
+[239/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_1.cu.o
+[240/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe.cu.o
+[241/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/layer_run.cpp.o
+[242/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/expert_dispatch.cpp.o
+[243/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/session.cpp.o
+[244/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/layout.cpp.o
+[245/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/session_graphs.cpp.o
+[246/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/kv_arena.cpp.o
+[247/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/session_loop.cpp.o
+[248/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/batch_capture.cpp.o
+[249/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_vram.cu.o
+[250/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/native_dense.cpp.o
+[251/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/native_head.cpp.o
+[252/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/batch_sessions.cpp.o
+[253/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/capture.cpp.o
+[254/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q4_k.cu.o
+[255/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/batch_execution.cpp.o
+[256/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/commit.cpp.o
+[257/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/cpu_warm.cpp.o
+[258/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/expert_execution.cpp.o
+[259/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/expert_plan.cpp.o
+[260/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/diagnostics.cpp.o
+[261/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_k.cu.o
+[262/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/hc8.cpp.o
+[263/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/expert_resources.cpp.o
+[264/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/execution.cpp.o
+[265/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/gdn_split.cpp.o
+[266/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/head_split.cpp.o
+[267/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/projection.cpp.o
+[268/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record.cpp.o
+[269/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/lifecycle.cpp.o
+[270/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_gdn.cpp.o
+[271/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_inputs.cpp.o
+[272/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/profile.cpp.o
+[273/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q3_k.cu.o
+[274/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_head.cpp.o
+[275/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q2_k.cu.o
+[276/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_nvfp4.cu.o
+[277/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_moe.cpp.o
+[278/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_layer.cpp.o
+[279/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/record_qsa.cpp.o
+[280/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/verify/sampling.cpp.o
+[281/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/helpers.cpp.o
+[282/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/lifecycle.cpp.o
+[283/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/tensors.cpp.o
+[284/772] Building CUDA object CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q6_k.cu.o
+[285/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/graphs.cpp.o
+[286/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/forward.cpp.o
+[287/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/branches.cpp.o
+[288/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/conditional.cpp.o
+[289/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/head.cpp.o
+[290/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/prefill.cpp.o
+[291/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/dflash2.cpp.o
+[292/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/dmtp.cpp.o
+[293/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/dflash2_load.cpp.o
+[294/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/load.cpp.o
+[295/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/dmtp_load.cpp.o
+[296/772] Building CXX object CMakeFiles/engine_session.dir/src/program/auto_plan.cpp.o
+[297/772] Building CXX object CMakeFiles/engine_session.dir/src/program/load_summary.cpp.o
+[298/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/context.cpp.o
+[299/772] Building CXX object CMakeFiles/engine_session.dir/src/program/image_loan.cpp.o
+[300/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/batching.cpp.o
+[301/772] Building CXX object CMakeFiles/engine_session.dir/src/program/model_registry.cpp.o
+[302/772] Building CXX object CMakeFiles/engine_session.dir/src/program/host_rates.cpp.o
+[303/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/draft.cpp.o
+[304/772] Building CXX object CMakeFiles/engine_session.dir/src/program/community_row.cpp.o
+[305/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/mid_chain_a3b.cu.o
+[306/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/conversation/conversation_snapshot.cpp.o
+[307/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/stores.cpp.o
+[308/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/mid_chain_a3b_tp2.cu.o
+[309/772] Building CXX object CMakeFiles/engine_session.dir/src/program/engine_session.cpp.o
+[310/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/conversation/conversation_state.cpp.o
+[311/772] Building CXX object CMakeFiles/engine_session.dir/src/program/gpu_select.cpp.o
+[312/772] Building CXX object CMakeFiles/model_qwen4exp_engine.dir/src/models/qwen4exp/decode/mtp/slots.cpp.o
+[313/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema.cpp.o
+[314/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_convert_rules.cpp.o
+[315/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_tool_params.cpp.o
+[316/772] Building CXX object CMakeFiles/trace_recorder.dir/src/core/trace_recorder.cpp.o
+[317/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/grammar_parse.cpp.o
+[318/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/json_schema.cpp.o
+[319/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_free_text.cpp.o
+[320/772] Building CXX object CMakeFiles/grammar.dir/src/program/script_guard.cpp.o
+[321/772] Building CXX object CMakeFiles/tokenizer.dir/src/program/tokenizer/pretok_glm4.cpp.o
+[322/772] Building CXX object CMakeFiles/spec.dir/src/spec/controller.cpp.o
+[323/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_convert_pattern.cpp.o
+[324/772] Linking CXX static library libmmq.a
+[325/772] Building CXX object CMakeFiles/spec.dir/src/spec/draft_policy.cpp.o
+[326/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_convert.cpp.o
+[327/772] Linking CXX static library libwindow_gemm.a
+[328/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/grammar_mask.cpp.o
+[329/772] Building CXX object CMakeFiles/tokenizer.dir/src/program/tokenizer/unicode_flags.cpp.o
+[330/772] Building CXX object CMakeFiles/tokenizer.dir/src/program/tokenizer/pretok_cased.cpp.o
+[331/772] Refreshing the commit stamp
+[332/772] Building CXX object CMakeFiles/spec.dir/src/spec/suffix_drafter.cpp.o
+[333/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_convert_visit.cpp.o
+[334/772] Building CXX object CMakeFiles/tokenizer.dir/src/program/tokenizer/pretok_qwen35.cpp.o
+[335/772] Building CXX object CMakeFiles/spec.dir/src/spec/draft_vocab.cpp.o
+[336/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/guard.cpp.o
+[337/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/mrope_positions.cpp.o
+[338/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/preprocess_avx2.cpp.o
+[339/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/ffmpeg_api.cpp.o
+[340/772] Building CXX object CMakeFiles/peer_share.dir/src/prefill/peer_share.cpp.o
+[341/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/schema_tools.cpp.o
+[342/772] Linking CXX static library libcublas_library.a
+[343/772] Building CXX object CMakeFiles/tokenizer.dir/src/program/tokenizer/bpe.cpp.o
+[344/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/mmproj.cpp.o
+[345/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/cpu_pool.cpp.o
+[346/772] Building CXX object CMakeFiles/session_core.dir/src/core/head_draws.cpp.o
+[347/772] Building CUDA object CMakeFiles/model_qwen4exp_moe_fused.dir/src/models/qwen4exp/prefill/moe_fused.cu.o
+[348/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/gemm_cpu_avx512.cpp.o
+[349/772] Building CUDA object CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/mid_chain.cu.o
+[350/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/gemm_cpu.cpp.o
+[351/772] Linking CXX static library libmodel_qwen4exp_kernels.a
+[352/772] Building CUDA object CMakeFiles/prefill_q8.dir/src/prefill/q8_gemm.cu.o
+[353/772] Linking CXX static library libmodel_qwen4exp_engine.a
+[354/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/video.cpp.o
+[355/772] Building CXX object CMakeFiles/grammar.dir/src/program/grammar/grammar.cpp.o
+[356/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/draft_kv.cpp.o
+[357/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/projection.cpp.o
+[358/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/peer.cpp.o
+[359/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/statistics.cpp.o
+[360/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/pipeline.cpp.o
+[361/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/preprocess.cpp.o
+[362/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/lifecycle.cpp.o
+[363/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/layout.cpp.o
+[364/772] Building CXX object tools/vision/CMakeFiles/vision_core.dir/__/__/src/vision/encoder_cpu.cpp.o
+[365/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/inputs.cpp.o
+[366/772] Building CUDA object CMakeFiles/prefill_fp4.dir/src/prefill/fp4_dense.cu.o
+[367/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/run.cpp.o
+[368/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/ahead.cpp.o
+[369/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/gdn.cpp.o
+[370/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/shared_expert.cpp.o
+[371/772] Building CUDA object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/gemm.cu.o
+[372/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/routing.cpp.o
+[373/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/stream.cpp.o
+[374/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/layer.cpp.o
+[375/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/experts.cpp.o
+[376/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/ple.cpp.o
+[377/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_mmq.cpp.o
+[378/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_fused.cpp.o
+[379/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/qsa.cpp.o
+[380/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/cpu_experts.cpp.o
+[381/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_fp4.cpp.o
+[382/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_mx8.cpp.o
+[383/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_fp16.cpp.o
+[384/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/peer_experts.cpp.o
+[385/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/combine.cpp.o
+[386/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/expert_stream.cpp.o
+[387/772] Building CXX object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/handoff.cpp.o
+[388/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request.cpp.o
+[389/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request_prefill.cpp.o
+[390/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request_parse.cpp.o
+[391/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/commands.cpp.o
+[392/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/prompt_handles.cpp.o
+[393/772] Building CUDA object CMakeFiles/prefill_fp4.dir/src/prefill/moe_fp4.cu.o
+[394/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request_image.cpp.o
+[395/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request_finish.cpp.o
+[396/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/cli/help.cpp.o
+[397/772] Linking CXX static library libengine_session.a
+[398/772] Linking CXX static library libtrace_recorder.a
+[399/772] Linking CXX static library libgrammar.a
+[400/772] Linking CXX static library libtokenizer.a
+[401/772] Linking CXX static library libspec.a
+[402/772] Linking CXX static library libpeer_share.a
+[403/772] Linking CXX static library libprefill_fp4.a
+[404/772] Linking CXX static library libprefill_q8.a
+[405/772] Linking CXX static library tools/vision/libvision_core.a
+[406/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/protocol.cpp.o
+[407/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/cli/tokens.cpp.o
+[408/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/slot_window.cpp.o
+[409/772] Building CXX object tools/vision/CMakeFiles/vision_cuda.dir/__/__/src/vision/encoder_region.cpp.o
+[410/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/runtime.cpp.o
+[411/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_engine.cpp.o
+[412/772] Linking CXX static library libsession_core.a
+[413/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/batch_round.cpp.o
+[414/772] Building CXX object CMakeFiles/museglimmer_vision_prep.dir/src/models/museglimmer/vision/preprocess.cpp.o
+[415/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/request_restore.cpp.o
+[416/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_park.cpp.o
+[417/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_pool.cpp.o
+[418/772] Building CUDA object CMakeFiles/museglimmer_stq_mxfp8.dir/src/models/museglimmer/kernels/stq_prompt_mxfp8.cu.o
+[419/772] Building CUDA object CMakeFiles/hy4flash_dfly_kernels.dir/src/models/hy4flash/dfly_kernels.cu.o
+[420/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_swap.cpp.o
+[421/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_request_read.cpp.o
+[422/772] Building CUDA object CMakeFiles/hy4flash_kernels.dir/src/models/hy4flash/kernels/indexer.cu.o
+[423/772] Building CUDA object CMakeFiles/prefill_fp8.dir/src/prefill/fp8_gemm.cu.o
+[424/772] Building CUDA object tools/vision/CMakeFiles/vision_cuda.dir/__/__/src/vision/vision_kernels.cu.o
+[425/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_write.cpp.o
+[426/772] Building CUDA object tools/vision/CMakeFiles/vision_cuda.dir/__/__/src/vision/encoder_cuda.cu.o
+[427/772] Linking CXX static library tools/vision/libvision_cuda.a
+[428/772] Building CXX object CMakeFiles/serve_shared.dir/src/program/serve/session_request.cpp.o
+[429/772] Linking CXX static library libserve_shared.a
+[430/772] Building CUDA object CMakeFiles/model_qwen4exp_moe_fused.dir/src/models/qwen4exp/prefill/moe_fused_iq.cu.o
+[431/772] Linking CXX static library libmodel_qwen4exp_moe_fused.a
+[432/772] Building CUDA object CMakeFiles/hy4flash_kernels.dir/src/models/hy4flash/kernels/ops.cu.o
+[433/772] Building CUDA object CMakeFiles/gemma4_kernels.dir/src/models/gemma4/kernels/attn.cu.o
+[434/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/peer.cu.o
+[435/772] Building CUDA object CMakeFiles/ernie55_kernels.dir/src/models/ernie55/kernels/dspark.cu.o
+[436/772] Building CUDA object CMakeFiles/gemma4_kernels.dir/src/models/gemma4/kernels/attn_mma.cu.o
+/home/jeroen/dev/local_model/basalt/src/src/models/gemma4/kernels/attn_mma.cu(62): warning #177-D: member "basalt::models::gemma4::<unnamed>::Cfg<HD, RG, NS>::kRows [with HD=512, RG=1, NS=4]" was declared but never referenced
+      static constexpr int kRows = 16 * RG;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jeroen/dev/local_model/basalt/src/src/models/gemma4/kernels/attn_mma.cu(62): warning #177-D: member "basalt::models::gemma4::<unnamed>::Cfg<HD, RG, NS>::kRows [with HD=256, RG=1, NS=2]" was declared but never referenced
+      static constexpr int kRows = 16 * RG;
+                           ^
+
+[437/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/vision.cu.o
+[438/772] Linking CUDA static library libmuseglimmer_stq_mxfp8.a
+[439/772] Building CUDA object CMakeFiles/ernie55_kernels.dir/src/models/ernie55/kernels/ops.cu.o
+[440/772] Building CUDA object CMakeFiles/gemma4_kernels.dir/src/models/gemma4/kernels/glue.cu.o
+[441/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/moe_ring.cu.o
+[442/772] Building CUDA object CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/kernels.cu.o
+[443/772] Linking CXX static library libmodel_qwen4exp_prefill.a
+[444/772] Building CUDA object CMakeFiles/ernie55_kernels.dir/src/models/ernie55/kernels/mla_dsa.cu.o
+[445/772] Building CUDA object CMakeFiles/ernie55_kernels.dir/src/models/ernie55/kernels/hca.cu.o
+[446/772] Building CUDA object CMakeFiles/hy4flash_kernels.dir/src/models/hy4flash/kernels/mla.cu.o
+[447/772] Linking CXX static library libmuseglimmer_vision_prep.a
+[448/772] Building CUDA object CMakeFiles/inkling2_experts.dir/src/models/inkling2/kernels/experts.cu.o
+[449/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/attn.cu.o
+[450/772] Building CUDA object CMakeFiles/ernie55_kernels.dir/src/models/ernie55/kernels/q8x.cu.o
+[451/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/gdp_scan_tc.cu.o
+[452/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/ops.cu.o
+[453/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/streams.cu.o
+[454/772] Building CUDA object CMakeFiles/museglimmer_vision.dir/src/models/museglimmer/vision/kernels.cu.o
+[455/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/glue.cu.o
+[456/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/attn_mma.cu.o
+/home/jeroen/dev/local_model/basalt/src/src/models/museglimmer/kernels/attn_mma.cu(74): warning #177-D: member "basalt::models::museglimmer::<unnamed>::RawLayout<RG, KF, kKeys>::kCodes [with RG=1, KF=1, kKeys=16]" was declared but never referenced
+      static constexpr int kCodes = kFrag ? C::kRawCodesF : C::kRawCodes, kStage = kFrag ? C::kRawF : C::kRaw;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/home/jeroen/dev/local_model/basalt/src/src/models/museglimmer/kernels/attn_mma.cu(74): warning #177-D: member "basalt::models::museglimmer::<unnamed>::RawLayout<RG, KF, kKeys>::kCodes [with RG=4, KF=1, kKeys=16]" was declared but never referenced
+      static constexpr int kCodes = kFrag ? C::kRawCodesF : C::kRawCodes, kStage = kFrag ? C::kRawF : C::kRaw;
+                           ^
+
+[457/772] Linking CUDA static library libinkling2_experts.a
+[458/772] Building CXX object CMakeFiles/museglimmer_vision.dir/src/models/museglimmer/vision/encoder.cpp.o
+[459/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/attn_prompt.cu.o
+[460/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/stq_dense.cu.o
+[461/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/stq_prompt.cu.o
+[462/772] Building CUDA object CMakeFiles/museglimmer_kernels.dir/src/models/museglimmer/kernels/stq_dense_ws.cu.o
+[463/772] Building CXX object CMakeFiles/dense.dir/src/dense/model_planes.cpp.o
+[464/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/dflash2.cu.o
+[465/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/prompt_ops.cu.o
+[466/772] Building CXX object CMakeFiles/dense.dir/src/dense/forward.cpp.o
+[467/772] Building CXX object CMakeFiles/dense.dir/src/dense/forward_chunk.cpp.o
+[468/772] Building CXX object CMakeFiles/dense.dir/src/dense/forward_batch.cpp.o
+[469/772] Building CXX object CMakeFiles/dense.dir/src/dense/model.cpp.o
+[470/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/ops.cu.o
+[471/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/attn_prompt.cu.o
+[472/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/prefill_tp2_ops.cu.o
+[473/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/sdsa.cu.o
+[474/772] Building CXX object CMakeFiles/deepseek41_kernels.dir/src/models/deepseek41/kernels/engram_hash.cpp.o
+[475/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/glue.cu.o
+[476/772] Building CUDA object CMakeFiles/mistral5_kernels.dir/src/models/mistral5/kernels/tp_ops.cu.o
+[477/772] Building CXX object CMakeFiles/dense.dir/src/dense/forward_draft.cpp.o
+[478/772] Building CXX object CMakeFiles/dense.dir/src/dense/session_draft.cpp.o
+[479/772] Building CXX object CMakeFiles/dense.dir/src/dense/session_prompt.cpp.o
+[480/772] Building CUDA object CMakeFiles/deepseek41_kernels.dir/src/models/deepseek41/kernels/engram.cu.o
+[481/772] Building CXX object CMakeFiles/dense.dir/src/dense/stage.cpp.o
+[482/772] Building CXX object CMakeFiles/dense.dir/src/dense/session.cpp.o
+[483/772] Building CUDA object CMakeFiles/deepseek41_attn.dir/src/models/deepseek41/kernels/q_path.cu.o
+[484/772] Building CXX object CMakeFiles/dense.dir/src/dense/stage_chain.cpp.o
+[485/772] Building CUDA object CMakeFiles/deepseek41_attn.dir/src/models/deepseek41/kernels/attn_out.cu.o
+[486/772] Building CXX object CMakeFiles/dense.dir/src/dense/session_decode.cpp.o
+[487/772] Building CXX object CMakeFiles/deepseek41_vision.dir/src/models/deepseek41/vision/plan.cpp.o
+[488/772] Linking CXX static library libprefill_fp8.a
+[489/772] Building CXX object CMakeFiles/dense.dir/src/dense/session_state.cpp.o
+[490/772] Linking CXX static library libhy4flash_kernels.a
+[491/772] Building CXX object CMakeFiles/dense.dir/src/dense/stage_prompt_split.cpp.o
+[492/772] Measuring qwen4exp kernel stack sizes
+-- Largest kernel stack is 848 bytes (limit 848)
+[493/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/pretok_hy4.cpp.o
+[494/772] Building CUDA object CMakeFiles/deepseek41_attn.dir/src/models/deepseek41/kernels/attn_out_grouped.cu.o
+[495/772] Building CUDA object CMakeFiles/deepseek41_attn.dir/src/models/deepseek41/kernels/prefill_attn.cu.o
+[496/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/dspark.cu.o
+[497/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier_direct.cpp.o
+[498/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/tier_reports.cpp.o
+[499/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/peers.cpp.o
+[500/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier_lookup.cpp.o
+[501/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/flags.cpp.o
+[502/772] Building CUDA object CMakeFiles/deepseek41_vision.dir/src/models/deepseek41/vision/encoder.cu.o
+[503/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/split.cpp.o
+[504/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/adapter.cpp.o
+[505/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/dense_i8.cpp.o
+[506/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier_ram.cpp.o
+[507/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/engine_local.cpp.o
+[508/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier.cpp.o
+[509/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/adapter.cpp.o
+[510/772] Building CUDA object CMakeFiles/deepseek41_attn.dir/src/models/deepseek41/kernels/attn_mqa.cu.o
+[511/772] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier_plan.cpp.o
+[512/772] Building CUDA object CMakeFiles/deepseek41_kernels.dir/src/models/deepseek41/kernels/attn_index.cu.o
+[513/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/helpers.cpp.o
+[514/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/layer_plan.cpp.o
+[515/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/sources.cpp.o
+[516/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/weights.cpp.o
+[517/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/late_bytes.cpp.o
+[518/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/token_path.cpp.o
+[519/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/vision.cpp.o
+[520/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/cache_size.cpp.o
+[521/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/resident_load.cpp.o
+[522/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/model.cpp.o
+[523/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/loan_moves.cpp.o
+[524/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/cache_fill.cpp.o
+[525/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/prefill.cpp.o
+[526/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/resident_plan.cpp.o
+[527/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/sessions.cpp.o
+[528/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/dispatch.cpp.o
+[529/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/memory_plan.cpp.o
+[530/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/loans.cpp.o
+[531/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/prompt_split.cpp.o
+[532/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/decode.cpp.o
+[533/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/batch.cpp.o
+[534/772] Building CUDA object CMakeFiles/inkling2_kernels.dir/src/models/inkling2/kernels/attn.cu.o
+[535/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/kv_pool_floor.cpp.o
+[536/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/commands.cpp.o
+[537/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/prompt.cpp.o
+[538/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/memory.cpp.o
+[539/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/kv.cpp.o
+[540/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/measure/gpu_modes.cpp.o
+[541/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/slot_read.cpp.o
+[542/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/measure/dump_set.cpp.o
+[543/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/prompt_split.cpp.o
+[544/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/solo.cpp.o
+[545/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/serve.cpp.o
+[546/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/cli/options.cpp.o
+[547/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/pack.cpp.o
+[548/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/prompt_read.cpp.o
+[549/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/session.cpp.o
+[550/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/vision.cpp.o
+[551/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/slots.cpp.o
+[552/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/cli/report.cpp.o
+[553/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/tier_profile.cpp.o
+[554/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/cli/control_vectors.cpp.o
+[555/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/verify.cpp.o
+[556/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_attention.cpp.o
+[557/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_bufs.cpp.o
+[558/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_batch.cpp.o
+[559/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_ops.cpp.o
+[560/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/vision.cpp.o
+[561/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_decode.cpp.o
+[562/772] Linking CUDA static library libhy4flash_dfly_kernels.a
+[563/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/serve/tiers.cpp.o
+[564/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/model.cpp.o
+[565/772] Linking CUDA static library libgemma4_kernels.a
+[566/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_engram.cpp.o
+[567/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/memory_plan.cpp.o
+[568/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_moe.cpp.o
+[569/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/vision_encoder.cpp.o
+[570/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session.cpp.o
+[571/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_prompt.cpp.o
+[572/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/pack.cpp.o
+[573/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_moe_prompt.cpp.o
+[574/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/vision.cpp.o
+[575/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/vision_encoder.cpp.o
+[576/772] Linking CUDA static library libernie55_kernels.a
+[577/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_ring.cpp.o
+[578/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/dfly_meta.cpp.o
+[579/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/prompt.cpp.o
+[580/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/adapter.cpp.o
+[581/772] Building CXX object CMakeFiles/model_qwen4exp.dir/src/models/qwen4exp/load/engine_run.cpp.o
+[582/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_run.cpp.o
+[583/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/session_forward.cpp.o
+[584/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/dfly.cpp.o
+[585/772] Building CXX object CMakeFiles/model_hy4flash.dir/src/models/hy4flash/session_state.cpp.o
+[586/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/session_prompt.cpp.o
+[587/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/session_decode.cpp.o
+[588/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/session_state.cpp.o
+[589/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/pack.cpp.o
+[590/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/session.cpp.o
+[591/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/adapter.cpp.o
+[592/772] Linking CXX static library libmistral5_kernels.a
+[593/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/experts.cpp.o
+[594/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/dspark_draft.cpp.o
+[595/772] Building CXX object CMakeFiles/model_gemma4.dir/src/models/gemma4/model.cpp.o
+[596/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/tokenizer/pretok_ernie55.cpp.o
+[597/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/dspark.cpp.o
+[598/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/pack.cpp.o
+[599/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_decode.cpp.o
+[600/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/model.cpp.o
+[601/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_forward.cpp.o
+[602/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session.cpp.o
+[603/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_moe.cpp.o
+[604/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_ring.cpp.o
+[605/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/memory_plan.cpp.o
+[606/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/adapter.cpp.o
+[607/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_moe_prompt.cpp.o
+[608/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_prompt.cpp.o
+[609/772] Building CXX object CMakeFiles/model_ernie55.dir/src/models/ernie55/session_state.cpp.o
+[610/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/prompt.cpp.o
+[611/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_decode.cpp.o
+[612/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/peer_direct.cpp.o
+[613/772] Linking CUDA static library libmuseglimmer_kernels.a
+[614/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/model.cpp.o
+[615/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/experts.cpp.o
+[616/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/model_tp2.cpp.o
+[617/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_tp2_draft.cpp.o
+[618/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_mtp.cpp.o
+[619/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_forward.cpp.o
+[620/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_batch.cpp.o
+[621/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/vision.cpp.o
+[622/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session.cpp.o
+[623/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_prompt.cpp.o
+[624/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_tp2.cpp.o
+[625/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/adapter.cpp.o
+[626/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/tp_experts.cpp.o
+[627/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/prompt.cpp.o
+[628/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/session_state.cpp.o
+[629/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/pack.cpp.o
+[630/772] Linking CXX static library libmuseglimmer_vision.a
+[631/772] Linking CUDA static library libinkling2_kernels.a
+[632/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/pretok_inkling2.cpp.o
+[633/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/split_blas.cpp.o
+[634/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/prompt_tp2.cpp.o
+[635/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/session_forward.cpp.o
+[636/772] Building CXX object CMakeFiles/model_mistral5.dir/src/models/mistral5/memory_plan.cpp.o
+[637/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/drafter.cpp.o
+[638/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/pack.cpp.o
+[639/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/session_decode.cpp.o
+[640/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/session_prompt.cpp.o
+[641/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/session_state.cpp.o
+[642/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/drafter_load.cpp.o
+[643/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/batch_draft.cpp.o
+[644/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/adapter.cpp.o
+[645/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/session.cpp.o
+[646/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/model.cpp.o
+[647/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/split.cpp.o
+[648/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/walk.cpp.o
+[649/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/vision.cpp.o
+[650/772] Building CXX object CMakeFiles/model_museglimmer.dir/src/models/museglimmer/split_forward.cpp.o
+[651/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/vision_encoder.cpp.o
+[652/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/session_prompt.cpp.o
+[653/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/session_decode.cpp.o
+[654/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/session_forward.cpp.o
+[655/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/memory_plan.cpp.o
+[656/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/prompt_layer.cpp.o
+[657/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/dspark_batch.cpp.o
+[658/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/model_experts.cpp.o
+[659/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/dspark.cpp.o
+[660/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/model_loans.cpp.o
+[661/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/prompt.cpp.o
+[662/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/dflash2.cpp.o
+[663/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/spill.cpp.o
+[664/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/session_state.cpp.o
+[665/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/tokenizer/pretok_joyai.cpp.o
+[666/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/session.cpp.o
+[667/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/dspark_hook.cpp.o
+[668/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/model.cpp.o
+[669/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/dflash2_hook.cpp.o
+[670/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/layer_ops.cpp.o
+[671/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/pack.cpp.o
+[672/772] Building CXX object CMakeFiles/model_inkling2.dir/src/models/inkling2/cpu_experts.cpp.o
+[673/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/adapter.cpp.o
+[674/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/ops.cu.o
+[675/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session_decode.cpp.o
+[676/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session_batch.cpp.o
+[677/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/memory_plan.cpp.o
+[678/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session_prompt.cpp.o
+[679/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prompt_host.cpp.o
+[680/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session_state.cpp.o
+[681/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session_step.cpp.o
+[682/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/attn_dense.cu.o
+[683/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/ops_kernels_attn.cpp.o
+[684/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/session.cpp.o
+[685/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/stq_peer_prefill.cpp.o
+[686/772] Linking CXX static library libdense.a
+[687/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/ops_kernels_routed.cpp.o
+[688/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prefill_ffn.cu.o
+[689/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/ops_kernels.cpp.o
+[690/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/model.cpp.o
+[691/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prefill_ffn.cpp.o
+[692/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prefill.cpp.o
+[693/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/cache.cpp.o
+[694/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark_run.cpp.o
+[695/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/attn_batch.cpp.o
+[696/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark_moe.cu.o
+[697/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark.cpp.o
+[698/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prefill_ffn_ahead.cpp.o
+[699/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/cache_buf.cpp.o
+[700/772] Building CXX object CMakeFiles/model_qwen35.dir/src/models/qwen35/adapter.cpp.o
+[701/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/prefill_ffn_stq.cpp.o
+[702/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark_markov.cu.o
+[703/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/adapter.cpp.o
+[704/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/kda_front.cu.o
+[705/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/kda_norm.cu.o
+[706/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/pack.cpp.o
+[707/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/kda.cu.o
+[708/772] Building CXX object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark_load.cpp.o
+[709/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/kpool.cu.o
+[710/772] Building CXX object CMakeFiles/model_qwen35.dir/src/models/qwen35/memory_plan.cpp.o
+[711/772] Linking CXX static library libdeepseek41_kernels.a
+[712/772] Linking CXX static library libdeepseek41_attn.a
+[713/772] Linking CXX static library libdeepseek41_vision.a
+[714/772] Linking CXX static library libexpert_tier.a
+[715/772] Linking CXX static library libmodel_qwen4exp.a
+[716/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/idx_select.cu.o
+[717/772] Linking CXX static library libmodel_gemma4.a
+[718/772] Linking CXX static library libmodel_hy4flash.a
+[719/772] Linking CXX static library libmodel_ernie55.a
+[720/772] Linking CXX static library libmodel_mistral5.a
+[721/772] Linking CXX static library libmodel_museglimmer.a
+[722/772] Linking CXX static library libmodel_inkling2.a
+[723/772] Building CUDA object CMakeFiles/model_deepseek41.dir/src/models/deepseek41/dspark_kernels.cu.o
+[724/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/idx_score.cu.o
+[725/772] Linking CXX static library libmodel_deepseek41.a
+[726/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/head_transpose.cu.o
+[727/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/cell_expand.cu.o
+[728/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/forward_mlp.cpp.o
+[729/772] Building CXX object CMakeFiles/basalt.dir/src/program/generate.cpp.o
+[730/772] Building CXX object CMakeFiles/models.dir/src/models/registry_table.cpp.o
+[731/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/forward_attn.cpp.o
+[732/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/expert_sum.cu.o
+[733/772] Building CUDA object CMakeFiles/model_glm5next.dir/src/models/glm5next/kernels/mla_sparse.cu.o
+[734/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/model.cpp.o
+[735/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/prompt_moe.cpp.o
+[736/772] Building CXX object CMakeFiles/model_qwen35.dir/src/models/qwen35/loaded.cpp.o
+[737/772] Linking CXX static library libmodel_qwen35.a
+[738/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/serve.cpp.o
+[739/772] Building CXX object CMakeFiles/models.dir/src/models/builtin.cpp.o
+[740/772] Building CXX object CMakeFiles/basalt-device.dir/src/models/qwen4exp/plan/device_main.cpp.o
+[741/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/forward.cpp.o
+[742/772] Linking CXX executable /home/jeroen/dev/local_model/basalt/src/bin/basalt-device
+[743/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/config_check.cpp.o
+[744/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/session.cpp.o
+[745/772] Building CXX object CMakeFiles/basalt.dir/src/program/generate/configure.cpp.o
+[746/772] Building CXX object CMakeFiles/basalt-plan.dir/src/models/qwen4exp/plan/plan_main.cpp.o
+[747/772] Building CXX object CMakeFiles/model_glm5next.dir/src/models/glm5next/forward_proj.cpp.o
+[748/772] Linking CXX static library libmodel_glm5next.a
+[749/772] Linking CXX static library libmodels.a
+[750/772] Linking CXX executable basalt-plan
+[751/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/doctor.cpp.o
+[752/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/arguments.cpp.o
+[753/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/startup.cpp.o
+[754/772] Building CXX object CMakeFiles/basalt-load.dir/src/models/qwen4exp/plan/load_main.cpp.o
+[755/772] Linking CXX executable basalt-load
+[756/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/gpu.cpp.o
+[757/772] Syncing the server's Python environment (.venv) with uv.lock
+Using CPython 3.14.5
+Creating virtual environment at: .venv
+Resolved 20 packages in 2ms
+Downloading pillow (6.8MiB)
+Downloading numpy (15.9MiB)
+ Downloaded pillow
+ Downloaded numpy
+Prepared 8 packages in 349ms
+Installed 9 packages in 4ms
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + numpy==2.5.3
+ + pillow==13.0.0
+ + psutil==7.2.2
+ + pypdf==7.0.1
+ + pyyaml==6.0.3
+ + regex==2026.9.10
+ + tqdm==4.70.1
+[758/772] Building CXX object CMakeFiles/basalt.dir/src/program/cli/doctor_run.cpp.o
+[759/772] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/bench_options.cpp.o
+[760/772] Building CXX object CMakeFiles/basalt-dequant.dir/src/artifact/dequant.cpp.o
+[761/772] Linking CXX executable basalt-dequant
+[762/772] Building CXX object tools/vision/CMakeFiles/basalt-vision.dir/vision.cpp.o
+[763/772] Building CXX object CMakeFiles/basalt-gguf.dir/src/artifact/gguf_reader.cpp.o
+[764/772] Linking CXX executable /home/jeroen/dev/local_model/basalt/src/bin/basalt-vision
+[765/772] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/quality_suite.cpp.o
+[766/772] Linking CXX executable basalt-gguf
+[767/772] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/bench_main.cpp.o
+[768/772] Building CXX object CMakeFiles/basalt.dir/src/program/generate/adapter.cpp.o
+[769/772] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/bench_sessions.cpp.o
+[770/772] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/bench_report.cpp.o
+[771/772] Linking CXX executable /home/jeroen/dev/local_model/basalt/src/bin/basalt
+[772/772] Linking CXX executable /home/jeroen/dev/local_model/basalt/src/bin/basalt-bench

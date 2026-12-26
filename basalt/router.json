@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "engine": { "kv": "int8", "max-context": 131072, "vision": "dynamic", "fit-max-tokens": true, "ram-reserve-mib": 16384, "idle-unload": 900 },
+  "models": [
+    { "alias": "qwen4", "model": "/home/jeroen/ai/llm/models/Qwen4-35B-A3B-NVFP4.basalt", "ple-io": "ram" },
+    { "alias": "mistral-nano", "model": "/home/jeroen/ai/llm/models/Mistral-5-Nano-Preview-MXFP4.basalt" },
+    { "alias": "flash-next", "model": "/home/jeroen/ai/llm/models/Qwen3.8-FN-UD-IQ4_XS.basalt" }
+  ],
+  "server": { "host": "127.0.0.1", "port": 9960, "lazy": true }
+}

@@ -1,0 +1,29 @@
+All done. Summary of changes and verification:
+
+## Part 1 — bug fixes
+
+**1. Pause didn't stop the clock** — `js/game.js`: the round-timer block ran outside the `if(!G.paused)` guard; now it's `if(!G.paused && G.phase==='active')`.
+
+**2. Slow double-taps dashed** — `js/fighter.js`: dash timing compared against `stateTime`, which resets to 0 on every `setState()` (idle→walk→idle…), making the elapsed value negative and always ≤ 14. Added a never-reset per-fighter `ticks` counter and used it for `lastTapTime`.
+
+**3. Controller double-tap never dashed** — `js/input.js`: `readGamepad()` only edge-detected the buttons in `map`; stick/D-pad directions never set `gpJust` or the input buffer, so the dash detector never saw a press. Added edge detection for left/right/up/down from axes + D-pad.
+
+## Part 2 — Throw (`J+K` / `X+B`)
+
+- **Input pairing** (`fighter.js`): `recentPunch`/`recentKick` ticks recorded from raw edges *and* buffered consumes; throw fires when both land within 3 frames (either order), including the case where the first button already started a punch/kick — its first 3 startup frames cancel into the throw. Gap of 4+ frames correctly stays separate attacks.
+- **Grab rules** (`game.js resolveHits`): distance-based, ≤ 80 px, requires grounded opponent (air = whiff), resolved before block logic so it goes through blocking.
+- **Damage/exit**: 15 × power stat; victim flung with vx 12 / vy −7 → ~230 px landed (well past 120), 30 frames hitstun (≥ 25).
+- **Whiff**: 5+4+14 = 23 frames total commitment, no cancel (≥ 20).
+- **Recognisability**: two-hand grab/toss pose, glowing yellow grab arc, magenta sparks + ring, "THROW n" combat text, dedicated `throwSwish`/`throwHit` synth sounds.
+- **AI** (`ai.js`): CPU throws only in grab range, chance ~2–22 % per attack decision (highest after 30+ frames of you holding block), always < 50 % so normals stay more common. Also fixed a latent bug where the AI's block reaction didn't clear its own press-edge flags. The CPU no longer re-rolls attacks every frame — one decision per recovery window, which is what was making throws dominate.
+
+## Verified in the browser (headless Chromium, real event/gamepad injection)
+
+- Pause: `timerFloat` bit-identical over 120 frames paused, resumes after unpause; PAUSED overlay screenshot.
+- Dash: fast tap dashes, 14-frame-apart taps dash, 60-frame-apart taps don't; D-pad **and** stick double-taps now dash.
+- Throw: simultaneous, punch-then-kick (2f/3f), kick-then-punch (3f) all → 15 dmg (20 on RAVEN, power-scaled), gap 4 → no throw; goes through block; crouch grab works; air opponent untouchable; whiff locks 22–23 frames; victim lands 276 px away, locked 39 frames.
+- Regressions: punch 6 dmg, blocked punch 0, punch→punch→kick chain still a 3-hit combo, 1200-frame soak with random mashing + HARD CPU, and 3000-frame CPU distributions vs a blocker: e.g. HARD `punch 25 / kick 17 / air 11 / throw 9 / special 2` — CPU throws happen, mostly against block, normals dominate. No JS errors, screenshots reviewed (title, throw pose, pause, controls screen).
+
+`README.md` and the F1 controls screen both now document the throw, the 14-frame dash window, stick/D-pad dashing, and pause freezing the clock. `NF.game.G` / `p1` / `p2` and fighter `x, y, hp, onGround, canAct()` names untouched.
+
+Not verified: real physical gamepad (simulated via the Gamepad API stub the check tool injects) and audio waveform quality (mute-audio in headless; only that calls don't error).

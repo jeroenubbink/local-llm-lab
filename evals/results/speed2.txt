@@ -1,0 +1,20 @@
+2026-12-24 13:15:23 llama-qwen4          ready    5s | write  69.5  65.7 t/s | read 17185 tok at   1744 t/s, then write  66.8 | GPU peak 15210 MiB, RAM 28 GB
+2026-12-24 13:15:52 basalt-qwen4         ready   24s | write 381.5 352.3 t/s | read 17185 tok at  19708 t/s, then write 329.4 | GPU peak 15271 MiB, RAM 0 GB
+2026-12-24 13:42:59 llama-glimmer4       ready    8s | write  21.6  21.6 t/s | read 16138 tok at   1556 t/s, then write  20.7 | GPU peak 14874 MiB, RAM 6 GB
+2026-12-24 13:43:02 llama-glimmer4-df    FAILED RuntimeError: server exited 1
+2026-12-24 13:43:42 llama-glimmer3       ready    6s | write  46.4  46.2 t/s | read 16138 tok at   2029 t/s, then write  45.0 | GPU peak 14729 MiB, RAM 4 GB
+2026-12-24 13:43:45 llama-glimmer3-df    FAILED RuntimeError: server exited 1
+2026-12-24 13:45:07 llama-glimmer4-df    ready    4s | write  24.2  24.1 t/s | read 16138 tok at   1122 t/s, then write  26.1 | GPU peak 15167 MiB, RAM 9 GB
+2026-12-24 13:46:20 llama-glimmer3-df    ready    5s | write  22.4  21.0 t/s | read 16138 tok at   1399 t/s, then write  20.5 | GPU peak 15301 MiB, RAM 6 GB
+2026-12-24 13:53:40 basalt-glimmer       FAILED HTTPError: HTTP Error 503: Service Unavailable
+2026-12-24 17:01:59 basalt-flash         ready   23s | write  86.3  80.5 t/s | read 17215 tok at   4524 t/s, then write  67.8 | GPU peak 15100 MiB, RAM 0 GB
+2026-12-24 17:02:01 basalt-glimmer       FAILED HTTPError: HTTP Error 503: Service Unavailable
+2026-12-24 18:32:13 basalt-glimmer       ready    3s | write 136.8 151.6 t/s | read 16138 tok at   2623 t/s, then write 150.8 | GPU peak 15273 MiB, RAM 0 GB
+2026-12-24 18:52:06 basalt-mistral-nano  ready   13s | write 161.9 163.1 t/s | read 16391 tok at   8515 t/s, then write 151.0 | GPU peak 15101 MiB, RAM 0 GB
+2026-12-24 18:52:08 basalt-gemma4-26b    FAILED RuntimeError: server exited 2
+2026-12-24 18:52:26 basalt-inkling2      ready    7s | write 199.1 157.3 t/s | read 22132 tok at   8215 t/s, then write 159.9 | GPU peak 15671 MiB, RAM 0 GB
+2026-12-24 18:53:19 llama-qwen38-27b     ready    5s | write  33.4  33.4 t/s | read 17215 tok at   1661 t/s, then write  30.1 | GPU peak 14843 MiB, RAM 4 GB
+2026-12-24 18:55:00 llama-qwen38-27b-mtp ready    5s | write  14.9  15.3 t/s | read 17215 tok at   1085 t/s, then write  15.9 | GPU peak 13412 MiB, RAM 7 GB
+2026-12-24 18:55:15 llama-gptoss-20b     ready    5s | write 175.6 173.1 t/s | read 16037 tok at   6701 t/s, then write 156.2 | GPU peak 14944 MiB, RAM 12 GB
+2026-12-24 18:55:40 llama-gptoss-20b-eagle ready    4s | write  85.3  85.7 t/s | read 16037 tok at   2991 t/s, then write  51.9 | GPU peak 14224 MiB, RAM 15 GB
+2026-12-24 18:56:18 basalt-gemma4-26b    ready    5s | write 295.9 283.3 t/s | read 19125 tok at   9680 t/s, then write 162.3 | GPU peak 14174 MiB, RAM 0 GB

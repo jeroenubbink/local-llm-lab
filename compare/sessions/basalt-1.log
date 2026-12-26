@@ -1,0 +1,22 @@
+All done. Final summary:
+
+## Bug fixes (verified in headless browser, no JS errors in any run)
+
+1. **Pause froze the clock** — `js/game.js`: timer block now gated on `!G.paused`; `updateFight()` early-returns while paused. Verified: paused 700 ms → `timerDelta=0.0000`, fighters frozen; resume → clock ticks again.
+2. **Dash window** — `js/fighter.js`: dash timing now uses a monotonic per-fighter `tick` (the old `stateTime` reset every state change, making any gap "qualify"). Verified: quick double-tap dashes (keyboard + d-pad + stick), taps ~1 s apart never dash.
+3. **Controller double-tap dash** — `js/input.js`: stick/D-pad left/right now produce edge events (`gpJust`+buffer) on down-press via `gpPrevDir`, like buttons. Verified: d-pad and stick double-taps both dash; slow stick taps don't.
+
+## Throw (new)
+
+- **Input**: punch+kick edges only (fresh presses, either order, second within 3 frames) cancel a punch/kick's early startup. Edge-only was a deliberate fix found by testing: counting *held* buttons turned punch→kick chains (punch still held) into throws; now chains stay intact (17 dmg) while same-frame / +2f / +2f-reverse all throw (15 dmg), and +6f falls through to the chain.
+- **Rules**: ≤80 px, grounded victim only (airborne grab whiffs), goes through block, 15× power, victim ≥120 px away (observed 130–263) in ≥25-frame helplessness (hitstun 28), whiff = 25-frame lock with zero damage. Crouching victim gets grabbed ✓.
+- **Feel**: dedicated lunge pose, `throwGrab`/`throwHit` synth sounds, sparks/ring/shake/"THROWN" float text — confirmed in screenshots.
+- **CPU** (`js/ai.js`): throws only when the opponent blocks (0 throws vs non-blocking), rate scales with difficulty + long block streaks; Node stats over 6 000 frames/difficulty: normals always more common (e.g. diff 1: 1 843 normals vs 1 084 throws).
+- **Regressions**: punch 6, kick 11, chain 17, block, dash, pause all re-verified; `node --check` clean on every file.
+
+## Docs/UI
+
+- In-game controls screen: Throw rows for keyboard + controller; also fixed a tip-text overlap I'd introduced (tips now wrap, `.ctl.tip` CSS). Screenshot-verified.
+- README: throw mechanics, dash wording, CPU-counter note.
+
+**Not verified**: audio output (headless — code paths execute without error, but sound itself can't be heard), and real physical gamepads (simulated Gamepad API only).

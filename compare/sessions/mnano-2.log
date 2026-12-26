@@ -1,0 +1,23 @@
+Implemented the requested gameplay fixes and throw system.
+
+### Changes
+- **Pause:** `js/game.js` now freezes the round timer and fight clocks while paused.
+- **Dash:** `js/fighter.js` uses a monotonic frame clock with a **14-frame** double-tap window. `js/input.js` now gives D-pad and left-stick directions proper press edges.
+- **Throws:** Added simultaneous or 3-frame punch+kick chords for keyboard and controller:
+  - Grounded opponents within **80px**, including through blocking.
+  - Never grabs airborne opponents.
+  - Damage is **15 × thrower power**.
+  - Victim is separated by **140px**, launched, and unable to act for at least **25 frames**.
+  - Whiffs commit the thrower for at least **20 frames**.
+  - Added a distinct pose, sound, particles, and “THROW” effect.
+- **CPU:** `js/ai.js` occasionally throws, especially against sustained blocking, while normal attacks remain more common.
+- **Documentation/UI:** Updated `README.md`, the in-game controls screen, and `css/style.css` to prevent controls text clipping. Bumped script versions in `index.html`.
+
+### Verification
+- All JavaScript files pass `node --check`.
+- Chromium browser checks reported **no errors or missing files**.
+- Real-time pause testing confirmed the timer remains unchanged while paused and resumes afterward.
+- Browser tests covered dash timing, keyboard/controller inputs, throw chords, damage, range, blocking, airborne immunity, separation, stun, and whiff recovery.
+- Reviewed screenshots of the title, controls panel, throw pose, and throw effect.
+
+Controller behavior was tested using simulated Gamepad API input; physical controller hardware and audible sound output were not manually verified.

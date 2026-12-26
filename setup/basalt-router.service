@@ -1,0 +1,14 @@
+[Unit]
+Description=Basalt model server for pi (qwen4, mistral-nano, flash-next) on 127.0.0.1:9960
+Documentation=https://github.com/jeroenubbink/local-llm-lab
+
+[Service]
+ExecStart=%h/dev/local_model/basalt/serve-router.sh
+Restart=on-failure
+RestartSec=10
+# Starts with nothing loaded (lazy) and frees the GPU after 15 idle minutes; `llm-gpu off` frees it at once.
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

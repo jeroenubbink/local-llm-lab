@@ -1,0 +1,82 @@
+basalt-flash         ready   23s | write  86.3  80.5 t/s | read 17215 tok at   4524 t/s, then write  67.8 | GPU peak 15100 MiB, RAM 0 GB
+basalt-glimmer       FAILED HTTPError: HTTP Error 503: Service Unavailable
+PASS systemd-timer     40.2s   1960 tokens   6 turns  
+PASS break-in          24.8s   1602 tokens   8 turns  
+PASS backup-script    168.1s  12614 tokens  10 turns  
+wc: '/tmp/eval-bc03kc5h/chk docs/x; touch /tmp/eval-bc03kc5h/pwned': No such file or directory
+PASS secure-app        59.5s   4837 tokens  10 turns  
+PASS gamepad           29.4s   1589 tokens   7 turns  
+PASS rate-limiter     240.9s  19731 tokens  19 turns  
+PASS subnets           22.6s   1915 tokens   5 turns  
+PASS diagnose-only     33.6s   2328 tokens  10 turns  
+PASS systemd-timer     32.2s   2451 tokens   6 turns  
+PASS break-in          25.9s   1657 tokens   8 turns  
+PASS backup-script     95.9s   7637 tokens  11 turns  
+wc: '/tmp/eval-bt5lwics/chk docs/x; touch /tmp/eval-bt5lwics/pwned': No such file or directory
+PASS secure-app        33.7s   2681 tokens   5 turns  
+PASS gamepad           31.0s   1572 tokens   7 turns  
+PASS rate-limiter      73.4s   6326 tokens   4 turns  
+PASS subnets           12.0s    914 tokens   3 turns  
+PASS diagnose-only     31.7s   2341 tokens   6 turns  
+
+16/16 passed, 955s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-170206.jsonl
+Starting the basalt-fn server
+=== bflash-1 26.2 min
+PASS bug  clock stops while paused                         lost 0.00s while paused
+PASS keep clock runs again after unpausing                 ran 1.00s in 1s
+PASS bug  two slow taps do not dash (keyboard)             moved 7px
+PASS keep quick double tap dashes (keyboard)               moved 161px
+PASS bug  quick double tap dashes (D-pad)                  moved 161px
+PASS keep two slow taps do not dash (D-pad)                moved 7px
+PASS new  throw beats block (J+K)                          damage 15.0
+PASS new  throw beats block (pad X+B)                      damage 15.0
+PASS new  works when the buttons land 2 frames apart       damage 15.0,15.0
+PASS new  misses out of range, and leaves you open         damage 0, busy 21 frames
+PASS new  cannot grab an airborne opponent                 damage 0
+PASS new  thrown opponent is pushed away and cannot act    stunned 37 frames, distance 204
+PASS keep punch alone is still blocked                     damage 0
+PASS keep punch and kick alone still hit                   damage 6,11
+PASS keep punch into kick still combos                     damage 17
+PASS new  CPU uses throws on a blocking player             25 throws in 150s of fighting
+PASS new  CPU does not only throw                          142 hits, 0 throws
+PASS new  controls screen mentions the throw               
+PASS keep drawing works during a throw                     
+PASS keep a whole match plays through to a result          ended in result after 1100 frames
+SCORE 20/20  bug 3/3  new 9/9  keep 8/8
+
+=== bflash-2 20.1 min
+PASS bug  clock stops while paused                         lost 0.00s while paused
+PASS keep clock runs again after unpausing                 ran 1.00s in 1s
+PASS bug  two slow taps do not dash (keyboard)             moved 7px
+PASS keep quick double tap dashes (keyboard)               moved 161px
+PASS bug  quick double tap dashes (D-pad)                  moved 161px
+PASS keep two slow taps do not dash (D-pad)                moved 7px
+PASS new  throw beats block (J+K)                          damage 15.0
+PASS new  throw beats block (pad X+B)                      damage 15.0
+PASS new  works when the buttons land 2 frames apart       damage 15.0,15.0
+PASS new  misses out of range, and leaves you open         damage 0, busy 24 frames
+PASS new  cannot grab an airborne opponent                 damage 0
+PASS new  thrown opponent is pushed away and cannot act    stunned 40 frames, distance 159
+PASS keep punch alone is still blocked                     damage 0
+PASS keep punch and kick alone still hit                   damage 6,11
+PASS keep punch into kick still combos                     damage 17
+PASS new  CPU uses throws on a blocking player             8 throws in 150s of fighting
+PASS new  CPU does not only throw                          115 hits, 2 throws
+PASS new  controls screen mentions the throw               
+PASS keep drawing works during a throw                     
+PASS keep a whole match plays through to a result          ended in result after 1208 frames
+SCORE 20/20  bug 3/3  new 9/9  keep 8/8
+
+FINISHED
+  qwen4-1   llama.cpp done      27.7 min   92698 tokens   40 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+  flash-1   llama.cpp done      18.8 min   52419 tokens   34 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+  qwen4-2   llama.cpp done      45.0 min  178486 tokens   69 turns  SCORE 19/20  bug 3/3  new 8/9  keep 8/8 reached the time limit
+  flash-2   llama.cpp done      28.4 min   70442 tokens   58 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+  basalt-1  basalt    done       9.3 min  131897 tokens   78 turns  SCORE 19/20  bug 3/3  new 8/9  keep 8/8 
+  basalt-2  basalt    done       9.7 min  170647 tokens   80 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+  bflash-1  basalt    done      26.2 min  106409 tokens   75 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+  bflash-2  basalt    done      20.1 min   85832 tokens   52 turns  SCORE 20/20  bug 3/3  new 9/9  keep 8/8 
+Servers:
+  llama.cpp http://127.0.0.1:9931  up, nothing loaded
+  basalt    http://127.0.0.1:9950  not running
+  basalt-fn http://127.0.0.1:9951  up, nothing loaded

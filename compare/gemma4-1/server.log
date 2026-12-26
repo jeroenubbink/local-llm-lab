@@ -1,0 +1,28 @@
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/fighter.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/input.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/characters.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/effects.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/audio.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/main.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/game.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /js/ai.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:21:31] code 404, message File not found
+127.0.0.1 - - [24/Dec/2026 22:21:31] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 22:21:32] code 404, message File not found
+127.0.0.1 - - [24/Dec/2026 22:21:32] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/effects.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/input.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/audio.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/characters.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/fighter.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/ai.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/game.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /js/main.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 22:30:28] code 404, message File not found
+127.0.0.1 - - [24/Dec/2026 22:30:28] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 22:30:29] code 404, message File not found
+127.0.0.1 - - [24/Dec/2026 22:30:29] "GET /favicon.ico HTTP/1.1" 404 -

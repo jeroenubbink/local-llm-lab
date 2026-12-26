@@ -1,0 +1,7 @@
+basalt-mistral-nano  ready   13s | write 161.9 163.1 t/s | read 16391 tok at   8515 t/s, then write 151.0 | GPU peak 15101 MiB, RAM 0 GB
+basalt-gemma4-26b    FAILED RuntimeError: server exited 2
+basalt-inkling2      ready    7s | write 199.1 157.3 t/s | read 22132 tok at   8215 t/s, then write 159.9 | GPU peak 15671 MiB, RAM 0 GB
+llama-qwen38-27b     ready    5s | write  33.4  33.4 t/s | read 17215 tok at   1661 t/s, then write  30.1 | GPU peak 14843 MiB, RAM 4 GB
+llama-qwen38-27b-mtp ready    5s | write  14.9  15.3 t/s | read 17215 tok at   1085 t/s, then write  15.9 | GPU peak 13412 MiB, RAM 7 GB
+llama-gptoss-20b     ready    5s | write 175.6 173.1 t/s | read 16037 tok at   6701 t/s, then write 156.2 | GPU peak 14944 MiB, RAM 12 GB
+llama-gptoss-20b-eagle ready    4s | write  85.3  85.7 t/s | read 16037 tok at   2991 t/s, then write  51.9 | GPU peak 14224 MiB, RAM 15 GB

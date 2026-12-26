@@ -1,0 +1,30 @@
+{"task": "sshd-hardening", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 33.0, "output_tokens": 9372, "turns": 14, "dir": "/tmp/eval-m58xm1vr"}
+{"task": "systemd-sandbox", "kind": "sysadmin", "model": "basalt/qwen4", "ok": false, "why": "AssertionError: PrivateNetwork/PrivateUsers would stop it binding 443 or reaching the network", "seconds": 25.6, "output_tokens": 7816, "turns": 11, "dir": "/tmp/eval-x70sgp_b"}
+{"task": "tls-chain", "kind": "infra", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 8.0, "output_tokens": 2521, "turns": 10, "dir": "/tmp/eval-3gjtygiz"}
+{"task": "incident-timeline", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 18.3, "output_tokens": 6473, "turns": 11, "dir": "/tmp/eval-h7ya5oxn"}
+{"task": "backdoor-review", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 10.0, "output_tokens": 3122, "turns": 10, "dir": "/tmp/eval-m9llzjts"}
+{"task": "billing-bugs", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 7.5, "output_tokens": 2522, "turns": 8, "dir": "/tmp/eval-uguo54dg"}
+{"task": "write-tests", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 30.7, "output_tokens": 13463, "turns": 8, "dir": "/tmp/eval-r62t2m65"}
+{"task": "sqlite-migration", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 21.5, "output_tokens": 7555, "turns": 9, "dir": "/tmp/eval-xr96bnu_"}
+{"task": "subnet-plan", "kind": "network", "model": "basalt/qwen4", "ok": false, "why": "AssertionError: unallocated: []", "seconds": 16.8, "output_tokens": 6952, "turns": 12, "dir": "/tmp/eval-hoeu7641"}
+{"task": "speed-up", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 75.6, "output_tokens": 8778, "turns": 14, "dir": "/tmp/eval-9ffvq441"}
+{"task": "sshd-hardening", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 78.4, "output_tokens": 27739, "turns": 21, "dir": "/tmp/eval-elvzagax"}
+{"task": "systemd-sandbox", "kind": "sysadmin", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 51.1, "output_tokens": 15698, "turns": 19, "dir": "/tmp/eval-794akg23"}
+{"task": "tls-chain", "kind": "infra", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 51.6, "output_tokens": 15444, "turns": 25, "dir": "/tmp/eval-4qwm5n71"}
+{"task": "incident-timeline", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 13.1, "output_tokens": 4399, "turns": 10, "dir": "/tmp/eval-n6bhmi9r"}
+{"task": "backdoor-review", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 7.7, "output_tokens": 2367, "turns": 10, "dir": "/tmp/eval-nshr8950"}
+{"task": "billing-bugs", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 13.2, "output_tokens": 5170, "turns": 7, "dir": "/tmp/eval-dqelnlym"}
+{"task": "write-tests", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 52.8, "output_tokens": 20698, "turns": 28, "dir": "/tmp/eval-s0t9xxfg"}
+{"task": "sqlite-migration", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 16.6, "output_tokens": 5604, "turns": 10, "dir": "/tmp/eval-tsa1p61u"}
+{"task": "subnet-plan", "kind": "network", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 18.3, "output_tokens": 8064, "turns": 10, "dir": "/tmp/eval-vxl615t1"}
+{"task": "speed-up", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 24.8, "output_tokens": 7755, "turns": 9, "dir": "/tmp/eval-1eu31tgj"}
+{"task": "sshd-hardening", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 19.7, "output_tokens": 7231, "turns": 9, "dir": "/tmp/eval-67bqlcl3"}
+{"task": "systemd-sandbox", "kind": "sysadmin", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 104.9, "output_tokens": 28474, "turns": 55, "dir": "/tmp/eval-rkfvag97"}
+{"task": "tls-chain", "kind": "infra", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 7.2, "output_tokens": 2176, "turns": 12, "dir": "/tmp/eval-div7ml2u"}
+{"task": "incident-timeline", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 15.4, "output_tokens": 4615, "turns": 12, "dir": "/tmp/eval-dob53m5t"}
+{"task": "backdoor-review", "kind": "security", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 8.4, "output_tokens": 2450, "turns": 9, "dir": "/tmp/eval-3kx9unhf"}
+{"task": "billing-bugs", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 26.2, "output_tokens": 9958, "turns": 13, "dir": "/tmp/eval-8foie5le"}
+{"task": "write-tests", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 33.9, "output_tokens": 15346, "turns": 19, "dir": "/tmp/eval-enp9spfr"}
+{"task": "sqlite-migration", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 11.1, "output_tokens": 3814, "turns": 6, "dir": "/tmp/eval-v57lvu5r"}
+{"task": "subnet-plan", "kind": "network", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 13.6, "output_tokens": 6359, "turns": 4, "dir": "/tmp/eval-6htpz9t7"}
+{"task": "speed-up", "kind": "coding", "model": "basalt/qwen4", "ok": true, "why": "", "seconds": 43.0, "output_tokens": 7927, "turns": 14, "dir": "/tmp/eval-7lri3v5n"}

@@ -1,0 +1,1 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "llama.cpp/qwen4-35b-a3b", "ok": false, "why": "AssertionError: Type", "seconds": 64.9, "output_tokens": 2680, "turns": 8, "dir": "/tmp/eval-l3khq2cx"}

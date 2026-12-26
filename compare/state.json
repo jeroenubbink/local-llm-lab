@@ -1,0 +1,102 @@
+{
+ "pid": null,
+ "runs": [
+  {
+   "name": "qwen4-1",
+   "model": "qwen4-35b-a3b",
+   "status": "done",
+   "seconds": 1662.1,
+   "pauses": 1,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "flash-1",
+   "model": "qwen3.8-flash-next",
+   "status": "done",
+   "seconds": 1128.3,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "qwen4-2",
+   "model": "qwen4-35b-a3b",
+   "status": "done",
+   "seconds": 2700.6,
+   "pauses": 0,
+   "note": "reached the time limit",
+   "score": "SCORE 19/20  bug 3/3  new 8/9  keep 8/8"
+  },
+  {
+   "name": "flash-2",
+   "model": "qwen3.8-flash-next",
+   "status": "done",
+   "seconds": 1703.4,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "basalt-1",
+   "model": "basalt/qwen4",
+   "status": "done",
+   "seconds": 557.2,
+   "pauses": 0,
+   "score": "SCORE 19/20  bug 3/3  new 8/9  keep 8/8"
+  },
+  {
+   "name": "basalt-2",
+   "model": "basalt/qwen4",
+   "status": "done",
+   "seconds": 584.2,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "bflash-1",
+   "model": "basalt-fn/flash-next",
+   "status": "done",
+   "seconds": 1574.5,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "bflash-2",
+   "model": "basalt-fn/flash-next",
+   "status": "done",
+   "seconds": 1207.4,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "gemma4-1",
+   "model": "basalt-g4/gemma4-26b",
+   "status": "done",
+   "seconds": 1398.8,
+   "pauses": 0,
+   "score": "SCORE 17/20  bug 2/3  new 8/9  keep 7/8"
+  },
+  {
+   "name": "gemma4-2",
+   "model": "basalt-g4/gemma4-26b",
+   "status": "done",
+   "seconds": 785.3,
+   "pauses": 0,
+   "score": "SCORE 18/20  bug 3/3  new 7/9  keep 8/8"
+  },
+  {
+   "name": "mnano-1",
+   "model": "basalt-mn/mistral-nano",
+   "status": "done",
+   "seconds": 463.2,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  },
+  {
+   "name": "mnano-2",
+   "model": "basalt-mn/mistral-nano",
+   "status": "done",
+   "seconds": 672.3,
+   "pauses": 0,
+   "score": "SCORE 20/20  bug 3/3  new 9/9  keep 8/8"
+  }
+ ]
+}

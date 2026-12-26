@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEON FURY — Arcade Fighter</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- CRT / vignette overlays -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- ============ HUD (top) ============ -->
+    <div id="hud" class="hidden">
+      <div class="hud-side left">
+        <div class="hud-name" id="p1-name">KAI</div>
+        <div class="bar hp"><div class="bar-fill" id="p1-hp"></div><div class="bar-ghost" id="p1-hp-ghost"></div></div>
+        <div class="bar sp"><div class="bar-fill" id="p1-sp"></div></div>
+        <div class="rounds" id="p1-rounds"></div>
+      </div>
+
+      <div class="hud-center">
+        <div id="timer">60</div>
+        <div id="combo-p1" class="combo"></div>
+      </div>
+
+      <div class="hud-side right">
+        <div class="hud-name" id="p2-name">RAVEN</div>
+        <div class="bar hp"><div class="bar-fill" id="p2-hp"></div><div class="bar-ghost" id="p2-hp-ghost"></div></div>
+        <div class="bar sp"><div class="bar-fill" id="p2-sp"></div></div>
+        <div class="rounds" id="p2-rounds"></div>
+      </div>
+    </div>
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <div id="screen-title" class="screen">
+      <div class="logo">
+        <div class="logo-neon">NEON</div>
+        <div class="logo-fury">FURY</div>
+      </div>
+      <div class="tagline">ARCADE FIGHTING</div>
+      <div class="press-start blink" id="press-start">PRESS ANY BUTTON</div>
+      <div class="controls-hint" id="title-hint">
+        keyboard: any key &nbsp;·&nbsp; controller: press any button<br>
+        <span class="dim">controller not responding? press a button on the controller once to wake it up</span>
+      </div>
+    </div>
+
+    <!-- ============ CHARACTER SELECT ============ -->
+    <div id="screen-select" class="screen hidden">
+      <h2 class="screen-title">CHOOSE YOUR FIGHTER</h2>
+      <div class="roster" id="roster"></div>
+      <div class="select-footer">
+        <span id="select-info">P1 — move to select, A / J to confirm</span>
+        <span class="gamepad-dot" id="pad-status"></span>
+      </div>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div id="screen-result" class="screen hidden">
+      <div class="result-title" id="result-title">YOU WIN</div>
+      <div class="result-sub" id="result-sub"></div>
+      <div class="press-start blink" id="result-continue">PRESS ANY BUTTON</div>
+    </div>
+
+    <!-- ============ CONTROLS PANEL ============ -->
+    <div id="screen-controls" class="screen hidden">
+      <h2 class="screen-title">CONTROLS</h2>
+      <div class="controls-grid" id="controls-grid"></div>
+      <div class="press-start blink">PRESS ANY BUTTON TO CLOSE</div>
+    </div>
+
+    <!-- gamepad indicator -->
+    <div id="gamepad-badge" class="hidden">🎮 CONTROLLER READY</div>
+
+    <!-- on-screen error report (visible without devtools) -->
+    <div id="err-overlay"></div>
+  </div>
+
+  <script src="js/audio.js?v=2"></script>
+  <script src="js/input.js?v=2"></script>
+  <script src="js/characters.js?v=2"></script>
+  <script src="js/fighter.js?v=2"></script>
+  <script src="js/effects.js?v=2"></script>
+  <script src="js/ai.js?v=2"></script>
+  <script src="js/game.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>

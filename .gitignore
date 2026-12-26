@@ -1,0 +1,18 @@
+# Basalt is upstream's repo (https://github.com/jesdga95/basalt, release 0.11.0): clone it into basalt/src, see README.md
+basalt/src/
+# model files live outside the repo (~/ai/llm/models)
+*.gguf
+*.basalt/
+# pi's own downloads, caches and sessions for the eval profile
+pi-qwen/bin/
+pi-qwen/npm/
+pi-qwen/pi-web-access/
+pi-qwen/web-search-cache/
+pi-qwen/sessions/
+pi-qwen/auth.json
+pi-qwen/models-store.json
+node_modules/
+__pycache__/
+*.pyc
+.keep-awake.pid
+arcade/state.tmp

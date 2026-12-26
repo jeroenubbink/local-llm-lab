@@ -1,0 +1,35 @@
+{
+  "defaultProvider": "basalt",
+  "defaultModel": "qwen4",
+  "defaultThinkingLevel": "high",
+  "enabledModels": [
+    "basalt/qwen4",
+    "basalt/mistral-nano",
+    "basalt/flash-next"
+  ],
+  "theme": "dark",
+  "tuiMode": "fullscreen",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:@ayulab/pi-rewind"
+  ],
+  "shellCommandPrefix": "export PAGER=cat GIT_PAGER=cat MANPAGER=cat SYSTEMD_PAGER= DOCKER_CLI_HINTS=false;",
+  "ayu": {
+    "checkpoint": {
+      "maxFileMB": 25,
+      "exclude": [
+        "**/*.gguf",
+        "**/*.basalt/**",
+        "**/*.safetensors",
+        "**/models/**",
+        "**/.venv/**",
+        "**/node_modules/**",
+        "**/target/**"
+      ]
+    }
+  },
+  "lastChangelogVersion": "1.11.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0"
+  }
+}

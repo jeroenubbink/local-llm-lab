@@ -1,0 +1,32 @@
+Implemented **Moonward** in:
+
+`/home/jeroen/dev/local_model/arcade/games/mistral-nano-platformer`
+
+### Included
+- Four original chapters: Fernlight Hollow, Cog & Comet, Moonmilk Deep, and The Last Lighthouse.
+- Original Canvas artwork, level design, procedural Web Audio music, and sound effects.
+- Complete title, chapter select, pause, retry, game-over, checkpoint, chapter-completion, and ending flows.
+- Keyboard and standard Gamepad API controls, including menus.
+- Fully offline operation with local files only.
+- Startup, controls, gameplay, and optional server instructions in `README.md`.
+
+### Run
+Open **`index.html`** directly in a desktop browser.
+
+Optional local server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+### Verified
+- JavaScript syntax and Biome lint checks.
+- Real Brave/Chromium browser testing with no JavaScript errors or missing files.
+- Keyboard movement, jumping, swimming, pause/resume, and menu navigation.
+- Simulated standard-gamepad A/B/Start, D-pad, and left-stick input.
+- Input-driven traversal tests, vertical jump segments, moving platforms, wind, checkpoints, failure/retry, progression, and ending.
+- Direct `file://` launch and reviewed title/gameplay screenshots.
+
+Physical 8BitDo hardware was not available for testing; gamepad behavior was verified through the standard Gamepad API simulation.

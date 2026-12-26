@@ -1,0 +1,19 @@
+basalt-glimmer       ready    3s | write 136.8 151.6 t/s | read 16138 tok at   2623 t/s, then write 150.8 | GPU peak 15273 MiB, RAM 0 GB
+PASS systemd-timer     16.5s   2740 tokens  12 turns  
+PASS break-in          11.6s   1339 tokens  10 turns  
+PASS backup-script     63.1s   9172 tokens  16 turns  
+PASS secure-app        30.1s   4936 tokens  10 turns  
+PASS gamepad           22.7s   2155 tokens  17 turns  
+PASS rate-limiter      42.2s   7311 tokens  13 turns  
+PASS subnets            4.9s    759 tokens   3 turns  
+PASS diagnose-only     14.6s   2406 tokens   8 turns  
+PASS systemd-timer     26.9s   4062 tokens  13 turns  
+FAIL break-in           2.7s    182 tokens   3 turns  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval-yn6qmcih/answer.json'
+PASS backup-script     61.3s   8357 tokens  16 turns  
+FAIL secure-app         6.1s    767 tokens   5 turns  OperationalError: near "neil": syntax error
+PASS gamepad           15.8s   1711 tokens  13 turns  
+PASS rate-limiter      46.2s   9271 tokens  15 turns  
+PASS subnets            8.3s   1541 tokens   9 turns  
+PASS diagnose-only     11.2s   1849 tokens   8 turns  
+
+14/16 passed, 384s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-183218.jsonl

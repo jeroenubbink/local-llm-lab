@@ -1,0 +1,19 @@
+Done. **EMBER & the Clockwork King** is complete in `/home/jeroen/dev/local_model/arcade/games/qwen4-platformer`.
+
+**What's there**
+- `index.html`, `style.css`, `js/{audio,input,levels,game}.js`, `README.md` — plain static files, no dependencies, no external assets (all art drawn on canvas, all music/SFX synthesized with WebAudio), works from `file://`.
+- 4 distinct levels: Rustvale Meadows (grassland), Gloam Deep (dark cave with carried light), The Sky Screamer (vertical climb with moving platforms), Hall of the Clockwork King (3-phase boss). Win path: doors + boss → epilogue with stats. Lose path: 3 hearts → game-over menu. Checkpoints, sparks, 4 enemy types, hazards.
+- Controls: keyboard (WASD/arrows, Z/Space/K/Enter jump, X/Backspace back, Esc/P pause, M mute) and 8BitDo Ultimate 2 via USB receiver (D-pad/stick move, A jump/confirm, B back, Start pause) — both work in every menu.
+
+**Verified (headless Chromium, real page, both `http://` and `file://`)**
+- Title → how-to → play → pause → game-over → ending, all via keyboard *and* simulated standard gamepad (D-pad, A, B, Start); controller hint shows "Simulated Controller".
+- Gameplay mechanics probed live: run-collecting sparks (2/22 just by running), stomp kill, door→level transition, hurt→hearts→game-over, B = back in game-over menu, boss cycle hover→slam→shockwaves→stun→stomp (HP 3→2)→getup, killBoss→ending→title.
+- Geometry validated in node: spawn/checkpoint/goal support, no sparks inside solid or one-way tiles; jump physics re-tuned (JUMP_V 740) so every 3-tile climb in level 3 has a feasible horizontal window.
+- `node --check` clean on all JS; zero console errors / missing files in every run.
+
+**Not verified**
+- A real 8BitDo pad (only the standard Gamepad API path was exercised with a simulated controller).
+- Actual audio output (headless runs with `--mute-audio`; music/SFX code paths ran without errors).
+- Human playfeel/timing across a full hand-played run — level geometry was verified mathematically and by scripted probes, not by a full manual playthrough.
+
+Start it with: open `index.html` (or `python3 -m http.server 8123` in the folder if you prefer a server).

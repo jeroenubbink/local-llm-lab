@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 16.0, "output_tokens": 2670, "turns": 8, "dir": "/tmp/eval-c4adsa3s"}
+{"task": "break-in", "kind": "security", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 7.9, "output_tokens": 1059, "turns": 7, "dir": "/tmp/eval-zkg4zvf7"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 67.2, "output_tokens": 12524, "turns": 16, "dir": "/tmp/eval-7t02vjqn"}
+{"task": "secure-app", "kind": "security", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 43.1, "output_tokens": 9178, "turns": 12, "dir": "/tmp/eval-sc4u5ogy"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 13.6, "output_tokens": 1224, "turns": 8, "dir": "/tmp/eval-g2kimc80"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 38.3, "output_tokens": 8749, "turns": 7, "dir": "/tmp/eval-_h2osq64"}
+{"task": "subnets", "kind": "network", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 7.7, "output_tokens": 1434, "turns": 5, "dir": "/tmp/eval-b8llplgn"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 9.4, "output_tokens": 1759, "turns": 7, "dir": "/tmp/eval-yngefjv_"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 30.6, "output_tokens": 3832, "turns": 15, "dir": "/tmp/eval-1uy4lybj"}
+{"task": "break-in", "kind": "security", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 7.8, "output_tokens": 1240, "turns": 6, "dir": "/tmp/eval-vaqrjv7w"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 67.6, "output_tokens": 12336, "turns": 13, "dir": "/tmp/eval-a7zyprtk"}
+{"task": "secure-app", "kind": "security", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 36.5, "output_tokens": 8026, "turns": 10, "dir": "/tmp/eval-jdb_olp4"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 17.7, "output_tokens": 1555, "turns": 10, "dir": "/tmp/eval-irg335bn"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 132.5, "output_tokens": 27626, "turns": 17, "dir": "/tmp/eval-5wi1nhho"}
+{"task": "subnets", "kind": "network", "model": "basalt-ink/inkling2", "ok": true, "why": "", "seconds": 10.0, "output_tokens": 2087, "turns": 4, "dir": "/tmp/eval-hg_8fonr"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-ink/inkling2", "ok": false, "why": "AssertionError: report does not point to pricing.py line 7", "seconds": 5.7, "output_tokens": 914, "turns": 5, "dir": "/tmp/eval-rzi1hlqj"}

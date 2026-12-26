@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Three models each make two browser games (tasks/maze.md, tasks/platformer.md) with the everyday pi on the Basalt router.
+  arcade/run resume   start or continue (runs until done; Ctrl+C also pauses; blocks sleep while it runs)
+  arcade/run pause    stop, keep all progress and unload the model
+  arcade/run status   show progress
+Each game is made in arcade/games/NAME, its pi session is in arcade/sessions/NAME. LIMIT (seconds, default 3600) is per game."""
+import json, os, pathlib, signal, subprocess, sys, time, urllib.request
+A = pathlib.Path(__file__).resolve().parent; R = A.parent; STATE = A / "state.json"; LIMIT = int(os.environ.get("LIMIT", 3600))
+AGENT = pathlib.Path.home() / ".pi/agent"; URL = "http://127.0.0.1:9960"
+PLAN = [(f"{m}-{t}", f"basalt/{m}", t) for m in ("qwen4", "mistral-nano", "flash-next") for t in ("maze", "platformer")]
+AGAIN = ("You were interrupted: the computer was restarted. Your files are as you left them, but background processes and files in "
+         "/tmp may be gone. Continue the task where you left off and finish it.")
+def load():
+    s = json.loads(STATE.read_text()) if STATE.exists() else {"pid": None, "runs": []}; have = {r["name"] for r in s["runs"]}
+    s["runs"] += [dict(name=n, model=m, task=t, status="waiting", seconds=0, pauses=0) for n, m, t in PLAN if n not in have]; return s
+def save(s): t = STATE.with_suffix(".tmp"); t.write_text(json.dumps(s, indent=1)); t.replace(STATE)
+def http(path, body=None):
+    q = urllib.request.Request(URL + path, body and json.dumps(body).encode(), {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(q, timeout=60))
+def running(s):
+    try: return bool(s["pid"]) and "arcade/run" in pathlib.Path(f"/proc/{s['pid']}/cmdline").read_text()
+    except OSError: return False
+def unload():
+    try:
+        for m in http("/v1/models")["data"]:
+            if m["status"]["value"] in ("loaded", "loading"): http("/v1/unload", {"model": m["id"]})
+    except OSError: pass
+def server():
+    try: http("/health"); return
+    except OSError: pass
+    subprocess.run(["systemctl", "--user", "start", "basalt-router"], check=True)
+    for _ in range(120):
+        time.sleep(1)
+        try: http("/health"); return
+        except OSError: pass
+    sys.exit("The Basalt router did not start")
+def usage(name):
+    n = tok = 0
+    for f in (A / "sessions" / name).glob("*.jsonl"):
+        for l in f.open(errors="replace"):
+            try: m = json.loads(l).get("message") or {}
+            except ValueError: continue  # a hard shutdown can cut the last line
+            if m.get("role") == "assistant": n += 1; tok += m.get("usage", {}).get("output", 0)
+    return n, tok
+def status(s):
+    print("RUNNING" if running(s) else "FINISHED" if all(r["status"] == "done" for r in s["runs"]) else "PAUSED (continue with: arcade/run resume)")
+    for r in s["runs"]:
+        n, tok = usage(r["name"]); d = A / "games" / r["name"]
+        files = sum(1 for f in d.rglob("*") if f.is_file() and "node_modules" not in f.parts) if d.exists() else 0
+        print(f"  {r['name']:24} {r['status']:8} {r['seconds'] / 60:5.1f} min {tok:7} tokens {n:4} turns {files:4} files  {r.get('note', '')}")
+def attempt(s, r, stop):
+    d, ses = A / "games" / r["name"], A / "sessions" / r["name"]; d.mkdir(parents=True, exist_ok=True); ses.mkdir(parents=True, exist_ok=True)
+    old = sorted(ses.glob("*.jsonl"), key=lambda f: f.stat().st_mtime); started = bool(old)
+    task = (A / "tasks" / f"{r['task']}.md").read_text()
+    # Each model sees only its own folder: the project (other games, earlier results) and Claude's scratch space are hidden.
+    box = ["bwrap", "--dev-bind", "/", "/", "--proc", "/proc", "--unshare-pid", "--die-with-parent", "--tmpfs", str(R),
+           *[a for x in pathlib.Path("/tmp").glob("claude-*") for a in ("--tmpfs", str(x))], "--bind", str(d), str(d), "--bind", str(ses), str(ses),
+           "--setenv", "BROWSER_CHECK_ARGS", "--no-sandbox", "--chdir", str(d)]
+    cmd = [*box, "pi", "-p", "--session-dir", str(ses), *(["--session", str(old[-1])] if started else []), "--model", r["model"], AGAIN if started else task]
+    server(); r["status"] = "busy"; r["pauses"] += started; save(s); base = r["seconds"]; t0 = time.monotonic()  # monotonic: sleep does not count
+    with (A / "sessions" / f"{r['name']}.log").open("a") as log:
+        p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        while p.poll() is None and not stop and r["seconds"] < LIMIT:
+            time.sleep(1); r["seconds"] = round(base + time.monotonic() - t0, 1)
+            if int(r["seconds"]) % 5 == 0: save(s)
+        if p.poll() is None:
+            p.terminate()
+            try: p.wait(10)
+            except subprocess.TimeoutExpired: os.killpg(p.pid, signal.SIGKILL); p.wait()
+            if stop: r["status"] = "paused"; save(s); return
+            r["note"] = "reached the time limit"
+        elif p.returncode: r["note"] = f"pi stopped with code {p.returncode}"
+    r["status"] = "done"; save(s); print(f"=== {r['name']} {r['seconds'] / 60:.1f} min {r.get('note', '')}", flush=True)
+def main(cmd):
+    s = load()
+    if cmd == "status": return status(s)
+    if cmd == "pause":
+        if running(s):
+            os.kill(s["pid"], signal.SIGTERM)
+            for _ in range(40):
+                if not running(s): break
+                time.sleep(.5)
+            else: sys.exit("Still stopping; try again in a moment")
+        unload(); return status(load())
+    if cmd != "resume": sys.exit(__doc__)
+    if running(s): sys.exit("Already running")
+    stop = []; [signal.signal(x, lambda *_: stop.append(1)) for x in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)]
+    was_on = subprocess.run(["systemctl", "--user", "is-active", "-q", "basalt-router"]).returncode == 0
+    server(); s["pid"] = os.getpid(); save(s)
+    awake = subprocess.Popen(["systemd-inhibit", "--what=idle:sleep", "--who=Arcade model test", "--why=Pause with: arcade/run pause", "--mode=block",
+                              "tail", f"--pid={os.getpid()}", "-f", "/dev/null"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    try:
+        for r in s["runs"]:
+            if not stop and r["status"] != "done": attempt(s, r, stop)
+    finally:
+        s["pid"] = None; save(s); unload(); os.killpg(awake.pid, signal.SIGTERM)
+        if not was_on: subprocess.run(["systemctl", "--user", "stop", "basalt-router"])  # leave the GPU as it was found (llm-gpu off)
+        status(s)
+main(sys.argv[1] if len(sys.argv) > 1 else "")

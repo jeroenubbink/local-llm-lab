@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games made by local models</title>
+<meta name="description" content="Six browser games made from scratch by three local language models (Qwen4, Mistral 5 Nano, Qwen3.8-Flash-Next) running on one gaming PC.">
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6e9ee; --muted: #9aa4b2;
+    --accent: #7cc4ff; --good: #7ddc9a; --warn: #f2c66d; --bad: #f28b82;
+    --qwen: #a78bfa; --mistral: #fb923c; --flash: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+  header h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  header p { color: var(--muted); max-width: 760px; margin: 0 0 10px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; }
+  .facts li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+  .facts b { color: var(--text); font-weight: 600; }
+  h2 { font-size: 22px; margin: 56px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .model { margin-top: 36px; }
+  .model h3 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 19px; margin: 0 0 4px; }
+  .model h3 .tag { width: 10px; height: 10px; border-radius: 50%; display: inline-block; transform: translateY(-1px); }
+  .model .about { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card .kind { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .card h4 { margin: 0; font-size: 20px; }
+  .card .stats { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card .verdict { font-size: 15px; margin: 0; }
+  .card .verdict b { font-weight: 600; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; margin-right: 6px; }
+  .badge.good { background: rgba(125, 220, 154, 0.14); color: var(--good); }
+  .badge.warn { background: rgba(242, 198, 109, 0.14); color: var(--warn); }
+  .badge.bad { background: rgba(242, 139, 130, 0.14); color: var(--bad); }
+  .card .links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+  .play { display: inline-block; background: var(--accent); color: #081018; font-weight: 600; text-decoration: none; border-radius: 8px; padding: 8px 16px; }
+  .play:hover, .play:focus-visible { filter: brightness(1.1); }
+  .ghost { display: inline-block; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; }
+  .ghost:hover, .ghost:focus-visible { border-color: var(--accent); }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; color: var(--muted); font-size: 15px; margin: 20px 0 0; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; }
+  summary span { color: var(--muted); font-weight: 400; }
+  pre { margin: 0; padding: 0 18px 18px; white-space: pre-wrap; word-wrap: break-word; font: 14px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #d3d9e2; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Six games made by local models</h1>
+    <p>Three language models running on one gaming PC each got the same two prompts: make a maze-chase game, and make a platformer
+      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game.</p>
+    <p>They are part of a larger test of which local models are good at real work: see the
+      <a href="https://github.com/jeroenubbink/local-llm-lab">repository</a> and its <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/docs/results.md">results</a>.</p>
+    <ul class="facts">
+      <li><b>Agent</b> pi coding agent 1.11</li>
+      <li><b>Engine</b> Basalt 0.11 on an RTX 5070 Ti 16 GB</li>
+      <li><b>Context</b> 131K tokens</li>
+      <li><b>Time limit</b> 60 min per game</li>
+      <li><b>Made</b> 25-26 December 2026</li>
+    </ul>
+    <p class="note">The games work with keyboard and a gamepad. Browsers only report a gamepad after its first button press, so press a button once when the game opens.
+      The verdicts below come from one playthrough each, by me.</p>
+  </header>
+
+  <section aria-labelledby="games">
+    <h2 id="games">The games</h2>
+    <p class="sub">Grouped by the model that made them. Time and tokens are the model's own: how long it worked and how much text it generated.</p>
+
+    <div class="model">
+      <h3><span class="tag" style="background: var(--mistral)"></span>Mistral 5 Nano</h3>
+      <p class="about">95B parameters, 6.7B active per token (mixture of experts), MXFP4. About 160 tokens/s on this machine.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>LUMEN//RUN</h4>
+          <div class="stats">11.5 min · 72K tokens · 1,401 lines</div>
+          <p class="verdict"><span class="badge good">Best maze game</span>By far the most playable of the three. Still too few intersections and a few short dead ends, but the hunters are fair.</p>
+          <div class="links"><a class="play" href="games/mistral-nano-maze/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze">Source</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>Moonward</h4>
+          <div class="stats">13.5 min · 90K tokens · 1,947 lines</div>
+          <p class="verdict"><span class="badge good">Best platformer</span>A lantern keeper restores four sleeping realms, with backstory and a puzzle element. All four levels are completable and get harder; level 3 is a water level with water physics, level 4 a vertical climb. No music. Absolutely amazing.</p>
+          <div class="links"><a class="play" href="games/mistral-nano-platformer/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-platformer">Source</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="model">
+      <h3><span class="tag" style="background: var(--flash)"></span>Qwen3.8-Flash-Next</h3>
+      <p class="about">Alibaba's large fast Qwen model, mixture of experts, UD-IQ4_XS. About 85 tokens/s on this machine.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>OVERCLOCK</h4>
+          <div class="stats">37.6 min · 162K tokens · 2,586 lines</div>
+          <p class="verdict"><span class="badge bad">Unplayable</span>Insanely fast, lots of dead ends, and the daemons go straight for your neck. Hard to survive more than five seconds or make most turns. It did write its own tool to validate its mazes.</p>
+          <div class="links"><a class="play" href="games/flash-next-maze/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze">Source</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>EMBERLING</h4>
+          <div class="stats" id="flash-platformer-stats">60 min (hit the limit) · 235K tokens · about 4,300 lines</div>
+          <p class="verdict"><span class="badge warn">Unfinished, ambitious</span>The only game with a story and background music. Items were glitchy and it is hard: level 1 was beatable, level 2 ended in game over. It ran out of time, so it is being continued without a time limit.</p>
+          <div class="links"><a class="play" href="games/flash-next-platformer/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-platformer">Source</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="model">
+      <h3><span class="tag" style="background: var(--qwen)"></span>Qwen4-35B-A3B</h3>
+      <p class="about">35B parameters, 3B active per token (mixture of experts), NVFP4. About 370 tokens/s on this machine, the fastest by far.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>GLIMMERLOOP</h4>
+          <div class="stats">10.1 min · 134K tokens · 2,374 lines</div>
+          <p class="verdict"><span class="badge bad">Too hard</span>Slightly more playable than OVERCLOCK, but the hunters are far too smart and there are not nearly enough connected intersections: long single lanes and dead ends. It would take hours of practice to clear a level.</p>
+          <div class="links"><a class="play" href="games/qwen4-maze/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze">Source</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>EMBER &amp; the Clockwork King</h4>
+          <div class="stats">7.7 min · 111K tokens · 2,075 lines</div>
+          <p class="verdict"><span class="badge bad">Broken physics</span>Looks fine, but you clip through the floor quickly, and otherwise walk off-screen without dying. No level could be finished.</p>
+          <div class="links"><a class="play" href="games/qwen4-platformer/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-platformer">Source</a></div>
+        </article>
+      </div>
+    </div>
+    <p class="note">Both Qwen models, which share a maker and much of their training data, named their platformer hero after an ember. They could not see each other's work: each ran in a sandbox that showed only its own folder, and neither used the web.</p>
+  </section>
+
+  <section aria-labelledby="prompts">
+    <h2 id="prompts">The full prompts</h2>
+    <p class="sub">Each model received the task below as its only message. It also had pi's standard system prompt, these working rules (AGENTS.md),
+      and a browser-check skill that opens a page in a headless browser, presses keys and gamepad buttons, and takes screenshots.</p>
+    <details open>
+      <summary>Maze-chase game <span>(tasks/maze.md)</span></summary>
+      <pre id="prompt-maze">Loading…</pre>
+    </details>
+    <details open>
+      <summary>Platformer <span>(tasks/platformer.md)</span></summary>
+      <pre id="prompt-platformer">Loading…</pre>
+    </details>
+    <details>
+      <summary>Working rules <span>(AGENTS.md, loaded into every session)</span></summary>
+      <pre id="prompt-agents">Loading…</pre>
+    </details>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it ran</h2>
+    <table>
+      <thead><tr><th>Order</th><th>Model</th><th>Maze chase</th><th>Platformer</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Qwen4-35B-A3B</td><td>10.1 min</td><td>7.7 min</td></tr>
+        <tr><td>2</td><td>Mistral 5 Nano</td><td>11.5 min</td><td>13.5 min</td></tr>
+        <tr><td>3</td><td>Qwen3.8-Flash-Next</td><td>37.6 min</td><td>60 min (limit)</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top: 14px">One model was loaded at a time. The runner, the sandbox setup and the complete, unedited conversations
+      are in the <a href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade">arcade folder</a> of the repository.</p>
+  </section>
+
+  <footer>
+    Games made by local models through pi coding agent; this page and the test harness by Claude Code.
+  </footer>
+</main>
+<script>
+  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-agents", "AGENTS.md"]]) {
+    fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(t => { document.getElementById(id).textContent = t; })
+      .catch(() => { document.getElementById(id).textContent = "Could not load " + url + "; it is in the repository."; });
+  }
+</script>
+</body>
+</html>

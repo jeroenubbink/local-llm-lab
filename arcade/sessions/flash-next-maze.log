@@ -1,0 +1,20 @@
+**DONE.** OVERCLOCK — a neon maze-chase is complete and fully tested.
+
+## What's there
+`/home/jeroen/dev/local_model/arcade/games/flash-next-maze/` (~148 KB, 2,624 lines):
+`index.html`, `style.css`, `README.md`, `js/` (9 modules: utils, bitmap font, WebAudio synth, keyboard+gamepad input, mazes+BFS, entities/AI, particles, game state machine, fixed-timestep loop), and `tools/validate_mazes.mjs`.
+
+## Verified in a real headless browser (Chromium via browser-check, ~15 runs)
+- **Boot → title → menu → ready → play** with zero JS errors, zero missing files, both over local http and direct `file://` (no network/fetch/module requests anywhere)
+- **Keyboard**: arrows/WASD move + eat, P pause/resume mid-play, M toggles SOUND menu label, Esc back, Enter confirm, menu wrap-around navigation
+- **Gamepad (virtual pad)**: d-pad move, A confirm, B back, Start pause, A resume, RT boost drains the meter — works in menus and play; PAD indicator lights up
+- **Mechanics**: pellet 10 pts, power cell → fright (blue fleeing daemons, top meter), eating daemons, death → respawn (lives tick), level clear → next grid (CACHE ALLEY → REGISTER ROWS), warp-tunnel wrap, AGGRO, boost, data-drop spawn (chip visible on screen), extra lives, game-over screen (NEW PERSONAL BEST), victory screen at loop-3 completion
+- **All 6 levels** load and render correctly (daemon counts 3/4/4/5/5/6, WARDEN only in CORE VAULT)
+- **No wall breaches**: 4×800-step force-walk test through every direction returns clean
+- `node --check` clean on all JS; maze validator passes all 6 grids
+
+## What I couldn't verify
+- **Real 8BitDo Ultimate 2 Wireless hardware** — the code uses standard Gamepad API mapping (d-pad/left-stick, A/B/Start/RB/RT, rumble) which is what the Ultimate 2 exposes in DInput/XInput standard mode, and the virtual-gamepad simulation exercised every binding, but an actual physical pad session is untested.
+- Audio was muted in headless; the synth code paths ran without errors but sound output wasn't listened to.
+
+Run it: open `index.html` in any desktop browser, or `python3 -m http.server 8000` (documented in README.md along with full controls).

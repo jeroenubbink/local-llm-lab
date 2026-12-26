@@ -1,0 +1,13 @@
+=== qwen4-maze 10.1 min 
+=== qwen4-platformer 7.7 min 
+=== mistral-nano-maze 11.5 min 
+=== mistral-nano-platformer 13.5 min 
+=== flash-next-maze 37.6 min 
+=== flash-next-platformer 60.0 min reached the time limit
+FINISHED
+  qwen4-maze               done      10.1 min  134047 tokens   86 turns    6 files  
+  qwen4-platformer         done       7.7 min  110539 tokens   71 turns    7 files  
+  mistral-nano-maze        done      11.5 min   72010 tokens   83 turns    8 files  
+  mistral-nano-platformer  done      13.5 min   90131 tokens   75 turns    6 files  
+  flash-next-maze          done      37.6 min  162299 tokens  141 turns   13 files  
+  flash-next-platformer    done      60.0 min  235023 tokens  135 turns   17 files  reached the time limit

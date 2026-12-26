@@ -1,0 +1,30 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:9942/v1  openai+anthropic  stats http://127.0.0.1:9942/
+[server] Qwen4-35B-A3B  kv=int8 ctx=131072 ple-io=ram verify-window=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0
+[server] engine log: /home/jeroen/.cache/basalt/2b6e2668d86e1b56/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=17.0GB pool-affinity=auto pool=15
+[server] ram      floor 6.6 GiB (0.0 file cache) of 98.2 GiB free, 0.0 GiB experts on SSD, RAM copy target 6.5 GiB
+[server] placed   n-gram table 10.7GiB 1.4s
+[server] placed   cuda0 12.6GiB 2.8s
+[server] loading model weights [====================>   ]  33.6/40.1 GiB  11203 MB/s
+[server] placed   ram 16.8GiB 3.8s
+[server] loaded   40.1GiB 6.4s  cuda0=12.6GiB ram=16.8GiB n-gram table=10.7GiB
+[server] kv       0.1/1.5GiB cuda0 elastic slots=1 ceiling=131072
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=on
+[server] video    on, FFmpeg 8 (libavformat 62.12.102) from /usr/lib/x86_64-linux-gnu/libavformat.so.62
+[server] s1 done  pp=25/0c 0.0s  tg=30 241.9t/s acc=50% dl=2.5  ttft=0.1s  end=length  hit=94.5%  pcie=0.0%
+[server] thinking budget 234 tokens, output cap 500 (answer-room auto)
+[server] thinking budget reached (234 tokens), wrapping up
+[server] live | s1 tg=330/500 357.1t/s | total 357t/s
+[server] s1 done  pp=37/0c 0.1s  tg=500 364.7t/s acc=57% dl=2.7  ttft=0.1s  end=length  hit=96.6%  pcie=0.0%
+[server] thinking budget 234 tokens, output cap 500 (answer-room auto)
+[server] thinking budget reached (234 tokens), wrapping up
+[server] s1 done  pp=40/0c 0.1s  tg=500 339.1t/s acc=56% dl=2.4  ttft=0.1s  end=length  hit=97.5%  pcie=0.0%
+[server] thinking budget 84 tokens, output cap 200 (answer-room auto)
+[server] live | s1 tg=32/200 | total --
+[server] thinking budget reached (84 tokens), wrapping up
+[server] s1 done  pp=17185/0c 0.8s 20792t/s  tg=200 299.2t/s acc=57% dl=2.5  ttft=0.9s  end=length  hit=94.7%  pcie=0.0%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

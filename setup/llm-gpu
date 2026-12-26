@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Free the GPU from the local models, or give it back.
+#   llm-gpu off      stop the Basalt server: VRAM and pinned RAM free, nothing reloads until `llm-gpu on` (use this for gaming)
+#   llm-gpu on       start it again (nothing is loaded until pi sends a request)
+#   llm-gpu free     unload the model but keep the server running; the next pi request loads it again
+#   llm-gpu status   what is running and loaded, and VRAM use
+U=http://127.0.0.1:9960
+loaded() { curl -sf -m 3 "$U/v1/models" | python3 -I -c 'import json,sys; print(" ".join(m["id"] for m in json.load(sys.stdin)["data"] if m["status"]["value"] in ("loaded", "loading")))' 2>/dev/null; }
+vram() { nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | awk -F', ' '{printf "VRAM %.1f / %.1f GiB in use\n", $1/1024, $2/1024}'; }
+case "${1:-status}" in
+  off)  systemctl --user stop basalt-router && echo "Basalt stopped; local models are off until: llm-gpu on"; vram ;;
+  on)   systemctl --user start basalt-router && echo "Basalt started (nothing loaded until pi asks)" ;;
+  free) for m in $(loaded); do curl -sf -m 60 -X POST "$U/v1/unload" -H 'Content-Type: application/json' -d "{\"model\":\"$m\"}" >/dev/null && echo "unloaded $m"; done; vram ;;
+  status) if systemctl --user is-active -q basalt-router; then m=$(loaded); echo "Basalt running; loaded: ${m:-nothing}"; else echo "Basalt stopped (llm-gpu on to start)"; fi; vram ;;
+  *) sed -n 2,6p "$0"; exit 1 ;;
+esac

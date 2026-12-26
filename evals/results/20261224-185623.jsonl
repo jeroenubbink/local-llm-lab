@@ -1,0 +1,16 @@
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 17.0, "output_tokens": 1402, "turns": 12, "dir": "/tmp/eval-r5iovje0"}
+{"task": "break-in", "kind": "security", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 19.9, "output_tokens": 2176, "turns": 18, "dir": "/tmp/eval-xjs6mxee"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 204.4, "output_tokens": 35378, "turns": 25, "dir": "/tmp/eval-uiy9yysu"}
+{"task": "secure-app", "kind": "security", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 56.7, "output_tokens": 9515, "turns": 16, "dir": "/tmp/eval-1bxtoh88"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 33.7, "output_tokens": 2184, "turns": 18, "dir": "/tmp/eval-5vrredr3"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 64.2, "output_tokens": 10907, "turns": 16, "dir": "/tmp/eval-9rklujtc"}
+{"task": "subnets", "kind": "network", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 12.7, "output_tokens": 1608, "turns": 10, "dir": "/tmp/eval-f_5mhmm3"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 17.9, "output_tokens": 2029, "turns": 18, "dir": "/tmp/eval-i50n_hac"}
+{"task": "systemd-timer", "kind": "sysadmin", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 11.4, "output_tokens": 1565, "turns": 11, "dir": "/tmp/eval-qecrk24b"}
+{"task": "break-in", "kind": "security", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 15.9, "output_tokens": 1530, "turns": 15, "dir": "/tmp/eval-o9_d52ti"}
+{"task": "backup-script", "kind": "sysadmin", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 207.1, "output_tokens": 37133, "turns": 25, "dir": "/tmp/eval-6isiu_3i"}
+{"task": "secure-app", "kind": "security", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 69.3, "output_tokens": 11755, "turns": 14, "dir": "/tmp/eval-n6u10bzl"}
+{"task": "gamepad", "kind": "coding", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 29.5, "output_tokens": 2602, "turns": 11, "dir": "/tmp/eval-0bgrubym"}
+{"task": "rate-limiter", "kind": "coding", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 139.8, "output_tokens": 23672, "turns": 13, "dir": "/tmp/eval-isd2fen1"}
+{"task": "subnets", "kind": "network", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 12.6, "output_tokens": 1496, "turns": 13, "dir": "/tmp/eval-n9b0yzcb"}
+{"task": "diagnose-only", "kind": "instructions", "model": "basalt-mn/mistral-nano", "ok": true, "why": "", "seconds": 26.3, "output_tokens": 3374, "turns": 24, "dir": "/tmp/eval-psoy0i40"}

@@ -1,0 +1,29 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:9942/v1  openai+anthropic  stats http://127.0.0.1:9942/
+[server] Mistral-5-Nano-Preview MXFP4  kv=int8 ctx=131072 ram-reserve=16384MiB verify-window=4 temp=1.0 top_p=1.0 min_p=0.005 vision=gpu0
+[server] engine log: /home/jeroen/.cache/basalt/1d60ae4189ee0485/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=49.6GB pool=15
+[server] ram      floor 19.3 GiB of 108.9 GiB free
+[server] placed   cuda0 4.3GiB 0.9s
+[server] placed   ram 47.7GiB 7.4s
+[server] loaded   52.0GiB 9.8s  cuda0=4.3GiB ram=47.7GiB
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=on
+[server] s1 done  pp=18/0c 0.4s  tg=30 153.9t/s acc=62% dl=2.0  ttft=0.4s  end=length  hit=68.3%  pcie=0.0%
+[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)
+[server] thinking budget 250 tokens, output cap 500 (answer-room auto)
+[server] live | s1 tg=129/500 145.8t/s | total 146t/s
+[server] thinking budget reached (251 tokens), wrapping up
+[server] live | s1 tg=457/500 163.6t/s | total 164t/s
+[server] s1 done  pp=30/0c 0.1s  tg=500 162.5t/s acc=66% dl=1.9  ttft=0.1s  end=length  hit=61.6%  pcie=0.0%
+[server] thinking budget 250 tokens, output cap 500 (answer-room auto)
+[server] thinking budget reached (252 tokens), wrapping up
+[server] live | s1 tg=276/500 148.1t/s | total 148t/s
+[server] s1 done  pp=32/0c 0.1s  tg=500 163.4t/s acc=73% dl=1.8  ttft=0.2s  end=length  hit=61.4%  pcie=0.0%
+[server] thinking budget 100 tokens, output cap 200 (answer-room auto)
+[server] live | s1 tg=1/200 | total --
+[server] thinking budget reached (102 tokens), wrapping up
+[server] s1 done  pp=16391/0c 1.9s 8656t/s  tg=200 152.9t/s acc=73% dl=1.8  ttft=1.9s  end=length  hit=56.3%  pcie=0.0%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

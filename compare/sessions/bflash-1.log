@@ -1,0 +1,22 @@
+All done. Summary:
+
+## Fixed
+
+**1. Pause now freezes the whole fight** (`js/game.js`) — `updateFight()` returns right after the unpause poll when `G.paused`: phase timers, fighters, round clock, and hit/throw resolution all wait for unpause.
+
+**2. Dash timing** (`js/fighter.js`) — double-tap dash now requires the 2nd tap within **14 frames**, measured on a new monotonic `tick` (the old check compared against `stateTime`, which resets between taps, so any two taps in the same direction while idle dashed).
+
+**3. Controller double-tap dash** (`js/input.js`) — gamepad direction edges (merged stick + D-pad) now populate `justPressed`/the input buffer, so stick and D-pad double-taps dash like keyboard taps.
+
+**4. Throw** — `J+K` / `X+B`, same frame or ≤3 frames apart in either order (`THROW_LINK=3`): startup→throw conversion eats the second press before the move can connect, so hit-confirmed chains are never hijacked. Grabs grounded opponents ≤80px, **bypasses block**, 15×power damage, victim lands ≥120px away (attacker is shoved near walls) and is locked 30 frames; airborne opponents can't be grabbed; whiffs deal nothing and lock the thrower 22 frames. Distinct grab-toss pose with glowing hands, `throwSwing`/`throwHit` sounds, magenta ring + "THROW" text. CPU tracks player block-camping (`blockWatch`) and picks a throw plan mostly against turtling players — with two safeguards: it never presses punch+kick inside its own conversion window (measured on the fighter's game-frame clock, which is hitstop-correct), and free-play testing showed **0** accidental throws while blocking players got 8 throws vs 33 normal attacks.
+
+Also fixed along the way: the controls-screen TIPS rows overlapped (long nowrap sentences) — tips now wrap, plus new Throw/dash/pause rows; README updated; cache-buster → `?v=4`.
+
+## Verified
+
+- 14/14 frame-stepped headless tests pass (each bug reproduced *before* the fix), including: pause clock delta = 0; dash at ≤14f yes / ~1s no; D-pad **and** stick double-taps dash; exact damage `15×power`, separation ≥120, lockouts ≥25/≥20 frames; airborne whiff; through-block grab; wall clamp; punch/kick/special/blockstun/chain regressions; CPU throw-ratio test. No page errors.
+- Real-browser screenshots: grab frame shows the ring/flash/`THROW 15` with live state confirming `hasHit=true, hp 100→85, dx=140`; PAUSED overlay with clock frozen at 58; controls screen clean.
+
+## Not verified
+
+- Physical gamepad hardware (used a synthetic `Gamepad` object); sound waveforms (only that the calls execute without errors); actual human feel of the throw window.

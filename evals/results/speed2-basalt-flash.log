@@ -1,0 +1,36 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:9942/v1  openai+anthropic  stats http://127.0.0.1:9942/
+[server] Qwen3.8-Flash-Next UD-IQ4_XS  kv=int8 ctx=131072 ram-reserve=16384MiB verify-window=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0
+[server] engine log: /home/jeroen/.cache/basalt/6c2d7bcef46adde5/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=58.5GB pool-affinity=auto pool=15
+[server] ram      floor 20.5 GiB (0.0 file cache) of 109.2 GiB free, 0.0 GiB experts on SSD, RAM copy target 48.6 GiB
+[server] placed   ram 56.6GiB 9.2s
+[server] placed   cuda0 12.1GiB 10.9s
+[server] loading model weights [========================]  68.6/68.6 GiB  6031 MB/s
+[server] loaded   68.6GiB 17.7s  cuda0=12.1GiB ram=56.5GiB
+[server] kv       0.2/2.1GiB cuda0 elastic slots=1 ceiling=131072
+[server] slots    slots 1 × up to 131072 ctx, others queue
+[server] weights  loaded, ctx=131072 images=on
+[server] video    on, FFmpeg 8 (libavformat 62.12.102) from /usr/lib/x86_64-linux-gnu/libavformat.so.62
+[server] live | s1 tg=21/30 | total --
+[server] s1 done  pp=55/0c 0.6s  tg=28 70.0t/s acc=71% dl=1.9  ttft=0.7s  end=stop  hit=55.2%  pcie=0.0%
+[server] thinking budget 232 tokens, output cap 500 (answer-room auto)
+[server] live | s1 tg=120/500 76.9t/s | total 77t/s
+[server] thinking budget reached (232 tokens), wrapping up
+[server] live | s1 tg=294/500 83.8t/s | total 84t/s
+[server] live | s1 tg=490/500 92.7t/s | total 93t/s
+[server] s1 done  pp=67/0c 0.5s  tg=500 86.0t/s acc=70% dl=2.2  ttft=0.5s  end=length  hit=63.6%  pcie=0.0%
+[server] thinking budget 232 tokens, output cap 500 (answer-room auto)
+[server] live | s1 tg=78/500 63.8t/s | total 64t/s
+[server] live | s1 tg=232/500 76.3t/s | total 76t/s
+[server] thinking budget reached (232 tokens), wrapping up
+[server] live | s1 tg=404/500 83.7t/s | total 84t/s
+[server] s1 done  pp=70/0c 0.8s  tg=500 80.1t/s acc=62% dl=2.0  ttft=0.9s  end=length  hit=63.2%  pcie=0.0%
+[server] thinking budget 82 tokens, output cap 200 (answer-room auto)
+[server] live | s1 tg=1/200 | total --
+[server] thinking budget reached (82 tokens), wrapping up
+[server] live | s1 tg=135/200 67.6t/s | total 68t/s
+[server] s1 done  pp=17215/0c 3.8s 4567t/s  tg=200 66.0t/s acc=57% dl=2.0  ttft=3.8s  end=length  hit=55.2%  pcie=0.0%
+[server] stopping (Ctrl+C again to force)
+[server] stopped

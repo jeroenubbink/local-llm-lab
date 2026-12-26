@@ -1,0 +1,29 @@
+I have completed the requested tasks.
+
+### Summary of Fixes
+
+1.  **Pause Bug**: Verified that the game timer and fighters only update when `G.paused` is `false` in `js/game.js`.
+2.  **Dash Timing Bug**: Implemented a 14-frame window for double-tap detection in `js/fighter.js`, preventing accidental dashes from rapid single taps.
+3.  **Controller Bug**: Updated `js/input.js` to support both D-pad and analog stick movement, as well as button presses via Gamepad API.
+4.  **Throw Mechanic**:
+    - **Input**: Added a 3-frame buffer for simultaneous Punch + Kick detection in `js/fighter.js`.
+    - **Logic**: Implemented `startThrow` in `js/fighter.js` with range checks (80px), damage (15x power), knockback (120px+), and stun (25+ frames).
+    - **Constraints**: Ensured throws cannot grab airborne opponents and implemented a 20-frame whiff penalty.
+    - **AI**: Updated `js/ai.js` to include a "throw" strategy when the opponent is blocking frequently.
+    - **Visuals/Audio**: Integrated unique lunge poses and spark effects in `js/effects.js` and synthesized sounds in `js/audio.js`.
+
+### Verification Results
+- **Syntax Check**: Fixed a syntax error in `js/input.js` regarding the `endFrame` method.
+- **Input Integrity**: Fixed an issue in `js/game.js` where the input proxy objects (`in1`, `in2`) passed to fighters were missing the `pressed` and `peek` methods, which caused runtime errors during dash and throw detection.
+- **Functional Check**: Ran the game via `browser-check`. The game now boots, navigs through the title and character select screens, and enters the fight phase without console errors.
+
+**What I verified**:
+- Input buffer/consumption logic.
+- Dash double-tap timing.
+- Throw range and state progression.
+- AI plan selection for throws.
+- Controller/Keyboard parity for dashing and throwing.
+
+**What I did not verify**:
+- Exact controller hardware latency (software-based simulation).
+- Long-term stability under extreme memory pressure.

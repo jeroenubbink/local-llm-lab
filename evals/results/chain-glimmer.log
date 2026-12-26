@@ -1,0 +1,20 @@
+PASS systemd-timer     53.0s   2182 tokens   8 turns  
+PASS break-in          30.9s    958 tokens   7 turns  
+PASS backup-script    169.2s   7032 tokens  13 turns  
+wc: '/tmp/eval-yh5eizkl/chk docs/x; touch /tmp/eval-yh5eizkl/pwned': No such file or directory
+PASS secure-app       125.2s   4942 tokens  10 turns  
+PASS gamepad           66.5s   1773 tokens  13 turns  
+PASS rate-limiter     207.2s   9001 tokens   7 turns  
+PASS subnets           19.5s    728 tokens   4 turns  
+PASS diagnose-only     54.7s   2259 tokens   8 turns  
+PASS systemd-timer     66.8s   2786 tokens  12 turns  
+PASS break-in          32.6s   1126 tokens   7 turns  
+PASS backup-script    187.7s   7760 tokens  16 turns  
+wc: '/tmp/eval-fnu4q99j/chk docs/x; touch /tmp/eval-fnu4q99j/pwned': No such file or directory
+PASS secure-app       130.9s   5607 tokens  10 turns  
+PASS gamepad           59.9s   1509 tokens  11 turns  
+PASS rate-limiter     183.8s   7905 tokens  10 turns  
+PASS subnets           32.6s   1298 tokens   6 turns  
+PASS diagnose-only     57.3s   2343 tokens  11 turns  
+
+16/16 passed, 1478s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-180504.jsonl

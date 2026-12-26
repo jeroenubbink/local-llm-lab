@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Like `ollama ps` for the local Basalt servers: the everyday router on :9960 (llm-gpu) and the eval servers on 9950-9956.
+# Live view: watch -n1 ./status
+export LC_ALL=C.UTF-8  # decimal points, whatever the system locale
+any=0
+for port in 9960 9950 9951 9952 9953 9954 9955 9956; do
+  m=$(curl -sf -m 3 "http://127.0.0.1:$port/metrics" 2>/dev/null) || continue
+  any=1
+  if ! jq -e '.engine.engine and .live.state != "unloaded"' >/dev/null 2>&1 <<<"$m"; then
+    ids=$(curl -sf -m 3 "http://127.0.0.1:$port/v1/models" | jq -r '[.data[].id] | join(", ")' 2>/dev/null)
+    echo "BASALT   :$port nothing loaded (serves: ${ids:-?}; loads on first request)"; continue
+  fi
+  jq -r --arg port "$port" '
+    def gib: . / 1073741824 * 10 | round / 10 | tostring + " GiB";
+    .live as $l | (.requests // [] | last) as $r | (.hardware.gpus[0].vram_parts // {}) as $v |
+    "BASALT   \(.engine.model) on :\($port)  (\($l.state // "idle")\(if $l.phase then ", " + $l.phase else "" end), context \($l.kv.used_tokens // 0) / \(.engine.context) used)",
+    "MEMORY   \(($v.experts // 0) + ($v.kv // 0) + ($v.other // 0) | gib) on GPU (\(($v.experts // 0) | gib) expert cache), \((.hardware.ram_parts.experts // 0) | gib) experts in RAM",
+    (if $l.state == "generating" then "NOW      writing, \($l.tok_s) tokens/s (\($l.generated) tokens so far)" else empty end),
+    (if $r then "LAST     wrote \($r.output_tokens) tokens at \($r.decode_tok_s) tokens/s, read \($r.prompt_tokens - $r.reused) new prompt tokens in \($r.prompt_ms | round) ms" else empty end)' <<<"$m"
+done
+((any)) || echo "BASALT   no server running (start the everyday one with: llm-gpu on)"
+nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits |
+  awk -F', ' '{printf "GPU      %s%% busy, %.1f / %.1f GiB VRAM, %s°C, %.0f W\n", $1, $2/1024, $3/1024, $4, $5}'

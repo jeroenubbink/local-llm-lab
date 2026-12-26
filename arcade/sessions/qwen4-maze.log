@@ -1,0 +1,18 @@
+**GLIMMERLOOP** is done — an original neon maze-chase in `qwen4-maze/`, no server needed.
+
+**Files**
+- `index.html` / `style.css` — page shell, CRT scanline + vignette overlays, glowing cabinet bezel
+- `js/maze.js` — seeded per-sector maze generator (recursive backtracker + braiding for loops, hunter pen with one gap, corner surge stars)
+- `js/audio.js` — all-synth WebAudio: 122 BPM synthwave loop with extra layers during surges + ~14 SFX; mute persists
+- `js/game.js` — movement engine, 4 hunters with distinct BFS flow-field brains (beeline / ambusher / wanderer-then-charge / mirror), scatter-chase waves, surge & chain devours, blackout fog sectors, extra lives, particles/shake/hit-stop/death-glitch, menus + HUD, keyboard **and** Gamepad API input
+- `README.md` — start (just open `index.html`), control tables for keyboard & 8BitDo, what was made
+
+**Verified in a real (headless Chromium) browser**, over both `http://` and a direct `file://` open:
+- Title/menu/how-to navigation with keyboard *and* a simulated standard gamepad (d-pad/stick move, A confirm, B back, Start pause, Select mute — all work in menus; "CONTROLLER LINKED" toast fires on connect)
+- Movement, dot eating, idle-hold at spawn, cornering; surge → frightened hunters → chain devours (+200/400/800/1600); deaths → lives → SIGNAL LOST screen with NEW RECORD; sector clear → next sector with new palette/name; blackout sector fog; pause/resume; mute toggle
+- 26-step random-input wander: all hunters release and hunt, positions stay finite, no stuck states, zero console errors or missing files
+- Node: maze connectivity BFS over levels 1–24 (all dots/stars/spawns/pen gap reachable, borders solid); `node --check` on all files; `biome check` → **0 errors** (remaining warnings are style prefs plus two known false positives: `'use strict'` is deliberate for classic scripts, and biome can't see `AudioSys` as a cross-file global)
+
+**Fixed along the way** (found by testing, not guessing): a movement engine bug where entities oscillated at tile centres instead of crossing them; a missing Start-button pause hook; the player auto-drifting left at round start before first input.
+
+**Not verified:** a physical 8BitDo (the Gamepad API path was exercised via a simulated standard-mapping pad), audible sound (headless runs with `--mute-audio`, though all audio code paths execute cleanly), and non-Chromium browsers.

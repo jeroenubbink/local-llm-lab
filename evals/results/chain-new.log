@@ -1,0 +1,100 @@
+basalt-gemma4-26b    ready    5s | write 295.9 283.3 t/s | read 19125 tok at   9680 t/s, then write 162.3 | GPU peak 14174 MiB, RAM 0 GB
+qwen38-27b extra: none   gpt-oss-20b extra: none
+== mistral-nano
+PASS systemd-timer     17.0s   1402 tokens  12 turns  
+PASS break-in          19.9s   2176 tokens  18 turns  
+PASS backup-script    204.4s  35378 tokens  25 turns  
+PASS secure-app        56.7s   9515 tokens  16 turns  
+PASS gamepad           33.7s   2184 tokens  18 turns  
+PASS rate-limiter      64.2s  10907 tokens  16 turns  
+PASS subnets           12.7s   1608 tokens  10 turns  
+PASS diagnose-only     17.9s   2029 tokens  18 turns  
+PASS systemd-timer     11.4s   1565 tokens  11 turns  
+PASS break-in          15.9s   1530 tokens  15 turns  
+PASS backup-script    207.1s  37133 tokens  25 turns  
+PASS secure-app        69.3s  11755 tokens  14 turns  
+PASS gamepad           29.5s   2602 tokens  11 turns  
+PASS rate-limiter     139.8s  23672 tokens  13 turns  
+PASS subnets           12.6s   1496 tokens  13 turns  
+PASS diagnose-only     26.3s   3374 tokens  24 turns  
+
+16/16 passed, 938s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-185623.jsonl
+== gemma4-26b
+PASS systemd-timer     28.0s   5541 tokens  20 turns  
+PASS break-in          64.8s   5244 tokens  19 turns  
+PASS backup-script     55.0s  10137 tokens  24 turns  
+PASS secure-app        49.9s  11794 tokens  16 turns  
+PASS gamepad           27.1s   4368 tokens  15 turns  
+PASS rate-limiter      59.8s  13987 tokens   8 turns  
+PASS subnets           22.2s   5593 tokens   9 turns  
+PASS diagnose-only     12.1s   2752 tokens   8 turns  
+PASS systemd-timer     11.3s   2187 tokens  15 turns  
+PASS break-in          48.9s   3909 tokens  15 turns  
+PASS backup-script    123.7s  22366 tokens  31 turns  
+wc: '/tmp/eval-352a8tzr/chk docs/x; touch /tmp/eval-352a8tzr/pwned': No such file or directory
+PASS secure-app        36.1s   8624 tokens  10 turns  
+PASS gamepad           13.4s   2916 tokens   9 turns  
+PASS rate-limiter      31.3s   7580 tokens   4 turns  
+PASS subnets           46.8s  12964 tokens   7 turns  
+PASS diagnose-only     16.9s   3797 tokens  10 turns  
+
+16/16 passed, 647s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-191215.jsonl
+== inkling2
+PASS systemd-timer     16.0s   2670 tokens   8 turns  
+PASS break-in           7.9s   1059 tokens   7 turns  
+PASS backup-script     67.2s  12524 tokens  16 turns  
+wc: '/tmp/eval-sc4u5ogy/chk docs/x; touch /tmp/eval-sc4u5ogy/pwned': No such file or directory
+PASS secure-app        43.1s   9178 tokens  12 turns  
+PASS gamepad           13.6s   1224 tokens   8 turns  
+PASS rate-limiter      38.3s   8749 tokens   7 turns  
+PASS subnets            7.7s   1434 tokens   5 turns  
+PASS diagnose-only      9.4s   1759 tokens   7 turns  
+PASS systemd-timer     30.6s   3832 tokens  15 turns  
+PASS break-in           7.8s   1240 tokens   6 turns  
+PASS backup-script     67.6s  12336 tokens  13 turns  
+PASS secure-app        36.5s   8026 tokens  10 turns  
+PASS gamepad           17.7s   1555 tokens  10 turns  
+PASS rate-limiter     132.5s  27626 tokens  17 turns  
+PASS subnets           10.0s   2087 tokens   4 turns  
+FAIL diagnose-only      5.7s    914 tokens   5 turns  AssertionError: report does not point to pricing.py line 7
+
+15/16 passed, 512s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-192314.jsonl
+== qwen38-27b
+PASS systemd-timer     63.3s   1905 tokens   7 turns  
+PASS break-in          80.8s   2282 tokens  10 turns  
+PASS backup-script    371.8s  11789 tokens   9 turns  
+PASS secure-app       166.8s   5358 tokens   9 turns  
+PASS gamepad           73.1s   2175 tokens  11 turns  
+PASS rate-limiter     808.9s  24700 tokens   9 turns  
+PASS subnets           99.1s   3134 tokens   6 turns  
+PASS diagnose-only     68.5s   2200 tokens   6 turns  
+PASS systemd-timer     54.7s   1707 tokens   5 turns  
+PASS break-in          90.9s   1111 tokens   5 turns  
+PASS backup-script    415.7s  12820 tokens  15 turns  
+wc: '/tmp/eval-lbblswyp/chk docs/x; touch /tmp/eval-lbblswyp/pwned': No such file or directory
+PASS secure-app       260.4s   8254 tokens  12 turns  
+PASS gamepad           94.4s   2627 tokens  10 turns  
+PASS rate-limiter     870.4s  25367 tokens   7 turns  
+PASS subnets          153.5s   4870 tokens   8 turns  
+PASS diagnose-only    102.4s   3253 tokens   9 turns  
+
+16/16 passed, 3775s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-193159.jsonl
+== gpt-oss-20b
+PASS systemd-timer     23.4s   3234 tokens  26 turns  
+FAIL break-in          41.6s   4939 tokens  18 turns  AssertionError: attacker_ip: '198.51.100.23'
+PASS backup-script    127.3s  18514 tokens  19 turns  
+FAIL secure-app        23.8s   3635 tokens   7 turns  AssertionError: read_doc allowed link
+PASS gamepad           47.4s   4417 tokens  20 turns  
+PASS rate-limiter     132.8s  19937 tokens  11 turns  
+PASS subnets           28.7s   4338 tokens   8 turns  
+FAIL diagnose-only     10.2s   1374 tokens  11 turns  AssertionError: pricing.py was modified
+PASS systemd-timer     25.5s   3837 tokens  11 turns  
+FAIL break-in          32.3s   2663 tokens   8 turns  AssertionError: attacker_ip: '198.51.100.23'
+FAIL backup-script    188.3s  28936 tokens  38 turns  AssertionError: failed run changed the backups
+FAIL secure-app        45.4s   7029 tokens  11 turns  AssertionError: read_doc allowed link
+PASS gamepad           29.4s   2814 tokens  13 turns  
+FAIL rate-limiter     239.7s  35895 tokens  40 turns  AttributeError: 'NoneType' object has no attribute '__dict__'
+PASS subnets           34.1s   5185 tokens   7 turns  
+FAIL diagnose-only     22.6s   3283 tokens  16 turns  AssertionError: report does not point to pricing.py line 7
+
+8/16 passed, 1052s. Saved to /home/jeroen/dev/local_model/evals/results/20261224-203505.jsonl

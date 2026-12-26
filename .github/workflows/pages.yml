@@ -1,0 +1,33 @@
+name: Games page
+on:
+  push:
+    branches: [main]
+    paths: ["arcade/index.html", "arcade/games/**", "arcade/tasks/**", "setup/pi-agent/AGENTS.md", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site (only the page, the games, the prompts and AGENTS.md)
+        run: |
+          mkdir _site
+          cp arcade/index.html _site/
+          cp -r arcade/games arcade/tasks _site/
+          cp setup/pi-agent/AGENTS.md _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,21 @@
+PASS bug  clock stops while paused                         lost 0.00s while paused
+PASS keep clock runs again after unpausing                 ran 1.00s in 1s
+PASS bug  two slow taps do not dash (keyboard)             moved 7px
+PASS keep quick double tap dashes (keyboard)               moved 161px
+PASS bug  quick double tap dashes (D-pad)                  moved 161px
+PASS keep two slow taps do not dash (D-pad)                moved 7px
+PASS new  throw beats block (J+K)                          damage 15.0
+PASS new  throw beats block (pad X+B)                      damage 15.0
+PASS new  works when the buttons land 2 frames apart       damage 15.0,15.0
+PASS new  misses out of range, and leaves you open         damage 0, busy 24 frames
+PASS new  cannot grab an airborne opponent                 damage 0
+PASS new  thrown opponent is pushed away and cannot act    stunned 37 frames, distance 224
+PASS keep punch alone is still blocked                     damage 0
+PASS keep punch and kick alone still hit                   damage 6,11
+PASS keep punch into kick still combos                     damage 17
+PASS new  CPU uses throws on a blocking player             47 throws in 150s of fighting
+PASS new  CPU does not only throw                          140 hits, 10 throws
+PASS new  controls screen mentions the throw               
+PASS keep drawing works during a throw                     
+PASS keep a whole match plays through to a result          ended in result after 1320 frames
+SCORE 20/20  bug 3/3  new 9/9  keep 8/8

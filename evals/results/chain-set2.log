@@ -1,0 +1,132 @@
+== mistral-nano
+FAIL sshd-hardening    95.6s  15239 tokens  15 turns  AssertionError: root@10.0.0.6: PermitRootLogin prohibit-password
+PASS systemd-sandbox   61.7s   9736 tokens  20 turns  
+PASS tls-chain         27.8s   4283 tokens  14 turns  
+PASS incident-timeline   50.8s   6993 tokens  16 turns  
+PASS backdoor-review   41.0s   5625 tokens  19 turns  
+PASS billing-bugs      56.7s   8409 tokens  21 turns  
+PASS write-tests      159.7s  28462 tokens  25 turns  
+PASS sqlite-migration   70.3s  11110 tokens  18 turns  
+PASS subnet-plan       39.4s   6443 tokens  14 turns  
+PASS speed-up          87.6s  11486 tokens  22 turns  
+PASS sshd-hardening   143.8s  25160 tokens  28 turns  
+PASS systemd-sandbox   58.4s   8890 tokens  18 turns  
+PASS tls-chain         27.6s   4249 tokens  18 turns  
+PASS incident-timeline   39.3s   4884 tokens  15 turns  
+PASS backdoor-review   67.4s  10388 tokens  21 turns  
+PASS billing-bugs      48.4s   7201 tokens  11 turns  
+PASS write-tests      125.2s  22711 tokens  25 turns  
+PASS sqlite-migration   70.2s  11279 tokens  15 turns  
+PASS subnet-plan       47.8s   8026 tokens  12 turns  
+PASS speed-up         102.9s  13435 tokens  26 turns  
+FAIL sshd-hardening   129.4s  22215 tokens  25 turns  AssertionError: root@10.0.0.6: PermitRootLogin prohibit-password
+PASS systemd-sandbox   65.8s  10774 tokens  13 turns  
+PASS tls-chain         26.6s   3822 tokens  13 turns  
+PASS incident-timeline   69.1s   6514 tokens  18 turns  
+PASS backdoor-review   32.3s   4166 tokens  20 turns  
+PASS billing-bugs      32.3s   4331 tokens  15 turns  
+PASS write-tests      125.9s  23283 tokens  16 turns  
+PASS sqlite-migration   76.9s  12624 tokens  14 turns  
+PASS subnet-plan       42.7s   7013 tokens  14 turns  
+PASS speed-up          91.6s  13560 tokens  26 turns  
+
+28/30 passed, 2114s. Saved to /home/jeroen/dev/local_model/evals/results/20261225-144946-set2.jsonl
+== gemma4-26b
+FAIL sshd-hardening   124.7s  24075 tokens  47 turns  AssertionError: alice@203.0.113.9: passwords from outside the office
+FAIL systemd-sandbox   83.0s  14499 tokens  29 turns  AssertionError: PrivateNetwork/PrivateUsers would stop it binding 443 or reaching the network
+PASS tls-chain         36.3s   7134 tokens  33 turns  
+FAIL incident-timeline   58.0s   9851 tokens  33 turns  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval-7xlpyala/answer.json'
+PASS backdoor-review   26.3s   5661 tokens  16 turns  
+FAIL billing-bugs      22.0s   5214 tokens  12 turns  AssertionError: invoices share their lines
+FAIL write-tests       73.1s  17938 tokens   8 turns  AssertionError: 2 of 13 broken versions pass your tests: string-compare, pre-in-any-range
+PASS sqlite-migration   49.2s  11511 tokens  13 turns  
+PASS subnet-plan      807.3s 141033 tokens  11 turns  
+PASS speed-up          44.9s   9235 tokens  15 turns  
+FAIL sshd-hardening    58.1s  11911 tokens  21 turns  AssertionError: alice@10.0.0.7: MaxAuthTries 6
+FAIL systemd-sandbox   68.6s  12363 tokens  26 turns  AssertionError: PrivateNetwork/PrivateUsers would stop it binding 443 or reaching the network
+PASS tls-chain         33.5s   7905 tokens  23 turns  
+FAIL incident-timeline   38.2s   7903 tokens  11 turns  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval-6x74lo9c/answer.json'
+PASS backdoor-review   26.8s   5663 tokens  16 turns  
+FAIL billing-bugs      35.8s   7528 tokens  29 turns  AssertionError: invoices share their lines
+PASS write-tests      105.9s  24452 tokens  12 turns  
+PASS sqlite-migration   85.5s  19658 tokens  22 turns  
+PASS subnet-plan       74.3s  18391 tokens   9 turns  
+PASS speed-up          69.1s  12232 tokens  22 turns  
+FAIL sshd-hardening   148.0s  26556 tokens  47 turns  AssertionError: alice@10.0.0.7: MaxAuthTries 6
+FAIL systemd-sandbox 1800.0s      0 tokens   0 turns  timed out after 1800s
+PASS tls-chain         34.6s   7319 tokens  21 turns  
+FAIL incident-timeline   77.2s  11861 tokens  17 turns  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eval-li4e5zgx/answer.json'
+PASS backdoor-review   45.4s   9214 tokens  29 turns  
+FAIL billing-bugs     497.1s  93667 tokens  11 turns  AssertionError: invoices share their lines
+FAIL write-tests       73.1s  18800 tokens   5 turns  AssertionError: 2 of 13 broken versions pass your tests: pre-ids-as-text, pre-in-any-range
+PASS sqlite-migration   77.8s  15391 tokens  12 turns  
+PASS subnet-plan       49.5s  12503 tokens   6 turns  
+PASS speed-up         178.5s   7507 tokens  13 turns  
+
+16/30 passed, 4902s. Saved to /home/jeroen/dev/local_model/evals/results/20261225-152512-set2.jsonl
+== qwen4
+PASS sshd-hardening    33.0s   9372 tokens  14 turns  
+FAIL systemd-sandbox   25.6s   7816 tokens  11 turns  AssertionError: PrivateNetwork/PrivateUsers would stop it binding 443 or reaching the network
+PASS tls-chain          8.0s   2521 tokens  10 turns  
+PASS incident-timeline   18.3s   6473 tokens  11 turns  
+PASS backdoor-review   10.0s   3122 tokens  10 turns  
+PASS billing-bugs       7.5s   2522 tokens   8 turns  
+PASS write-tests       30.7s  13463 tokens   8 turns  
+PASS sqlite-migration   21.5s   7555 tokens   9 turns  
+FAIL subnet-plan       16.8s   6952 tokens  12 turns  AssertionError: unallocated: []
+PASS speed-up          75.6s   8778 tokens  14 turns  
+PASS sshd-hardening    78.4s  27739 tokens  21 turns  
+PASS systemd-sandbox   51.1s  15698 tokens  19 turns  
+PASS tls-chain         51.6s  15444 tokens  25 turns  
+PASS incident-timeline   13.1s   4399 tokens  10 turns  
+PASS backdoor-review    7.7s   2367 tokens  10 turns  
+PASS billing-bugs      13.2s   5170 tokens   7 turns  
+PASS write-tests       52.8s  20698 tokens  28 turns  
+PASS sqlite-migration   16.6s   5604 tokens  10 turns  
+PASS subnet-plan       18.3s   8064 tokens  10 turns  
+PASS speed-up          24.8s   7755 tokens   9 turns  
+PASS sshd-hardening    19.7s   7231 tokens   9 turns  
+PASS systemd-sandbox  104.9s  28474 tokens  55 turns  
+PASS tls-chain          7.2s   2176 tokens  12 turns  
+PASS incident-timeline   15.4s   4615 tokens  12 turns  
+PASS backdoor-review    8.4s   2450 tokens   9 turns  
+PASS billing-bugs      26.2s   9958 tokens  13 turns  
+PASS write-tests       33.9s  15346 tokens  19 turns  
+PASS sqlite-migration   11.1s   3814 tokens   6 turns  
+PASS subnet-plan       13.6s   6359 tokens   4 turns  
+PASS speed-up          43.0s   7927 tokens  14 turns  
+
+28/30 passed, 858s. Saved to /home/jeroen/dev/local_model/evals/results/20261225-164703-set2.jsonl
+== flash-next
+PASS sshd-hardening   231.1s  17351 tokens  13 turns  
+PASS systemd-sandbox  360.4s  27947 tokens  23 turns  
+PASS tls-chain         89.4s   6727 tokens  13 turns  
+PASS incident-timeline   72.5s   5582 tokens  13 turns  
+PASS backdoor-review   61.5s   4476 tokens   9 turns  
+PASS billing-bugs      68.5s   6048 tokens   7 turns  
+PASS write-tests      426.2s  40383 tokens  16 turns  
+PASS sqlite-migration  139.6s  11453 tokens  12 turns  
+PASS subnet-plan       88.9s   8505 tokens   8 turns  
+PASS speed-up         209.3s  14384 tokens   9 turns  
+PASS sshd-hardening    92.6s   7544 tokens  10 turns  
+PASS systemd-sandbox  446.5s  35250 tokens  24 turns  
+PASS tls-chain         21.5s   1459 tokens   6 turns  
+PASS incident-timeline   70.4s   5780 tokens  11 turns  
+PASS backdoor-review   62.4s   4327 tokens  12 turns  
+PASS billing-bugs     111.2s   9245 tokens  15 turns  
+PASS write-tests      529.9s  47258 tokens  23 turns  
+PASS sqlite-migration   73.3s   6012 tokens   7 turns  
+PASS subnet-plan       47.1s   4785 tokens   4 turns  
+PASS speed-up         198.5s  11667 tokens  15 turns  
+PASS sshd-hardening   165.0s  13410 tokens  16 turns  
+FAIL systemd-sandbox  711.1s  53608 tokens  40 turns  AssertionError: IPAddressDeny blocks outgoing connections
+PASS tls-chain         28.8s   2054 tokens   8 turns  
+PASS incident-timeline   61.2s   4277 tokens  11 turns  
+PASS backdoor-review  109.9s   7927 tokens  23 turns  
+PASS billing-bugs      88.8s   6850 tokens  14 turns  
+PASS write-tests      386.6s  35786 tokens  11 turns  
+PASS sqlite-migration   85.4s   7153 tokens  10 turns  
+PASS subnet-plan       45.9s   4423 tokens   6 turns  
+PASS speed-up         479.3s  14665 tokens  17 turns  
+
+29/30 passed, 5563s. Saved to /home/jeroen/dev/local_model/evals/results/20261225-170131-set2.jsonl

@@ -1,0 +1,8 @@
+All four todos are complete:
+
+1. **Offline game:** Created original mazes, characters, art, procedural audio, and menus.
+2. **Controls:** Added keyboard and standard Gamepad API controls throughout gameplay and menus.
+3. **README:** Added the offline start instructions, optional server command, controls, and game description.
+4. **Browser testing:** Tested the real page in Chromium and inspected title, gameplay, pause, game-over, and victory screenshots. No JavaScript errors or missing assets were found.
+
+Nothing is waiting on you.
