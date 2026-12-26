@@ -982,7 +982,7 @@
       if (this.st > 60) { this.state = this.pickState(g); this.st = 0; }
     } else if (this.state === 'hover') {
       this.tx = p.centerX() + (this.face * 60) + Math.sin(this.t * 0.02) * 40;
-      this.ty = this.arena.y * T + 40 + Math.sin(this.t * 0.03) * 26;
+      this.ty = this.arena.y * T + 118 + Math.sin(this.t * 0.03) * 28;
       this.moveTowards(g, 0.05 * spd);
       if (this.st > 150) { this.state = this.pickState(g); this.st = 0; }
     } else if (this.state === 'dive') {
@@ -1037,8 +1037,9 @@
         PL.audio.sfx('bolt'); g.shakeQ(5, 16);
       } else if (this.st > 110) { this.charge = 0; this.state = this.pickState(g); this.st = 0; }
     } else if (this.state === 'recover') {
-      this.tx = this.x0 + Math.sin(this.t * 0.03) * 40;
-      this.ty = this.y0 - 10;
+      // the punish window: the moth drifts low and slow so a jump-dash can reach it
+      this.tx = this.x0 + Math.sin(this.t * 0.03) * 44;
+      this.ty = this.y0 + 6;
       this.moveTowards(g, 0.045);
       if (this.st > 54) { this.state = this.pickState(g); this.st = 0; }
     }

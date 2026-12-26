@@ -123,7 +123,7 @@
     this.setState('intro');
   };
   Game.prototype.startRun = function () {
-    this.lives = 5; this.score = 0; this.abi = 0; this.runDeaths = 0;
+    this.lives = 5; this.score = 0; this.abi = 0; this.runDeaths = 0; this.runTime = 0;
     this.got = [false, false, false, false];
     this.newBest = false;
     this.beginLevel(0);
@@ -139,6 +139,11 @@
   };
   Game.prototype.respawnPlayer = function () {
     var p = this.player, s = p.spawn;
+    // dying to Voltrax sends you back to the arena door, not all the way down the spire
+    if (this.bossActive && this.W.boss && !this.W.boss.dead) {
+      var ar = this.W.boss.arena;
+      s = { x: (ar.x + 3) * T, y: (ar.y + ar.h) * T - p.h - 1 };
+    }
     p.reset(s.x, s.y, 84);          // grace frames so a respawn can never be an instant kill
     // give crumbling stone a second chance
     for (var k in this.W.crumble) { this.W.crumble[k].gone = false; this.W.crumble[k].t = 0; }
@@ -267,7 +272,7 @@
     if (inp.hit('pause')) { this.setState('pause'); PL.audio.sfx('pauseIn'); return; }
     if (inp.hit('restart')) { PL.audio.sfx('uiSel'); this.restartLevel(); return; }
 
-    this.levelTime++;
+    this.levelTime++; this.runTime = (this.runTime || 0) + 1;
     W.frame++;
     W.tideUpdate();
 
@@ -293,6 +298,13 @@
     }
     W.ents = W.ents.filter(function (e) { return !e.dead && !e.got; });
     for (i = 0; i < W.checkpoints.length; i++) W.checkpoints[i].update(this);
+    if (W.exit) W.exit.update(this);            // the sun shard: touch it and the level is won
+
+    // stepping into the arena seals the gate and wakes Voltrax
+    if (W.boss && !this.bossActive && !this.bossDown && !W.boss.dead && !this.cut && !p.dead &&
+      p.centerX() > (W.boss.arena.x + 2.5) * T) {
+      this.startBoss();
+    }
 
     // projectiles
     for (i = 0; i < W.shots.length; i++) W.shots[i].update(this);
@@ -319,7 +331,9 @@
 
     // camera
     if (this.bossActive && W.boss && !W.boss.dead) {
-      this.cam.follow(lerp(p.centerX(), W.boss.x + W.boss.w / 2, 0.28), p.centerY(), p.w, p.h);
+      // keep both Pip and the moth on screen: bias the camera toward Voltrax
+      var by = lerp(p.centerY(), W.boss.y + W.boss.h / 2 + 26, 0.34);
+      this.cam.follow(lerp(p.centerX(), W.boss.x + W.boss.w / 2, 0.28), by, p.w, p.h);
     } else {
       this.cam.follow(p.centerX(), p.centerY() + (p.vy > 3 ? 18 : 0), p.w, p.h);
     }
@@ -520,7 +534,7 @@
       var a = W.anim[i], sx = a.x * T - camx, sy = a.y * T - camy;
       if (sx < -24 || sy < -24 || sx > VW + 24 || sy > VH + 24) continue;
       var th = A.tiles(m.theme);
-      if (a.k === 'conv') b.drawImage(th.conv[a.d].c, sx, sy);
+      if (a.k === 'conv') b.drawImage(th.conv[a.d][Math.floor(W.frame / 5) % 3].c, sx, sy);
       else if (a.k === 'crumb') {
         var st = W.crumble[a.y * W.w + a.x];
         if (!st || !st.gone) {
@@ -1023,9 +1037,11 @@
     // wind indicator
     if (m.wind) {
       var wk = Math.sin(W.frame * TAU / m.wind.period);
-      var wx = VW / 2, wy = VH - 26;
+      // dodge the Voltrax health bar sitting in the same strip
+      var bossBar = (this.bossActive || this.bossDown) && W.boss;
+      var wx = bossBar ? 6 : VW / 2, wy = VH - 26;
       b.save(); b.globalAlpha = 0.7;
-      F.text(b, (wk > 0 ? '>>>' : '<<<') + ' WIND ' + (Math.abs(wk) > 0.6 ? 'STRONG' : 'SOFT'), wx, wy, '#cfe4ff', 1, { align: 'center' });
+      F.text(b, (wk > 0 ? '>>>' : '<<<') + ' WIND ' + (Math.abs(wk) > 0.6 ? 'STRONG' : 'SOFT'), wx, wy, '#cfe4ff', 1, { align: bossBar ? 'left' : 'center' });
       b.restore();
     }
     // boss bar
@@ -1038,15 +1054,15 @@
       F.text(b, m.tip, VW / 2, VH - 44, PAL.paper, 1, { align: 'center', shadow: PAL.ink });
       b.restore();
     }
-    // banner
-    if (this.bannerMsg) {
+    // banner (never behind a menu: it would collide with the options text)
+    if (this.bannerMsg && this.state === 'play') {
       var bm = this.bannerMsg, a2 = bm.t < 12 ? bm.t / 12 : bm.t > bm.life - 30 ? (bm.life - bm.t) / 30 : 1;
       b.save(); b.globalAlpha = clamp(a2, 0, 1);
       F.text(b, bm.text, VW / 2, 58, bm.col, 2, { align: 'center', shadow: PAL.ink, shadowDy: 1 });
       b.restore();
     }
     // checkpoint hint at the bottom
-    if (this.state === 'play' && this.levelTime < 200) {
+    if (this.state === 'play' && this.levelTime < 200 && !this.bossActive) {
       b.globalAlpha = clamp((200 - this.levelTime) / 60, 0, 1) * 0.8;
       F.text(b, 'ESC/START PAUSE   R RESTART   M MUTE', VW / 2, VH - 12, PAL.dim, 1, { align: 'center' });
       b.globalAlpha = 1;
@@ -1452,7 +1468,7 @@
       ['FINAL SCORE', pad6(this.score)],
       ['BEST', pad6(this.best)],
       ['DEATHS ON THE WALK', String(this.runDeaths)],
-      ['TIME ON THE WALK', fmtTime(this.levelTime)]
+      ['TIME ON THE WALK', fmtTime(this.runTime || this.levelTime)]
     ];
     for (var i = 0; i < rows.length; i++) {
       F.text(b, rows[i][0], VW / 2 - 16, 96 + i * 15, PAL.dim, 1, { align: 'right' });

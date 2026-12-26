@@ -17,7 +17,6 @@
 
   ready(function () {
     var cv = document.getElementById('game');
-    var wrap = document.getElementById('wrap');
     var boot = document.getElementById('boot');
     if (!cv) return;
     cv.width = PL.VW; cv.height = PL.VH;
@@ -34,8 +33,6 @@
       if (availW < PL.VW || availH < PL.VH) s = Math.max(0.5, Math.min(availW / PL.VW, availH / PL.VH));
       var w = Math.round(PL.VW * s), h = Math.round(PL.VH * s);
       cv.style.width = w + 'px'; cv.style.height = h + 'px';
-      if (wrap) wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
-      document.documentElement.style.setProperty('--scale', String(s));
     }
     window.addEventListener('resize', resize);
     resize();

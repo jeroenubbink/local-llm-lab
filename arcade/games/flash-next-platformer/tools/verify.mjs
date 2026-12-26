@@ -33,7 +33,7 @@ const finish = async (code) => {
 const TIMEOUT = +(process.env.VERIFY_TIMEOUT || 240);
 setTimeout(() => { console.log("TIMEOUT after " + TIMEOUT + "s"); finish(1); }, TIMEOUT * 1000);
 
-if (/^https?:/.test(target)) url = target;
+if (/^https?:/.test(target) || /^file:/.test(target)) url = target;
 else {
   const file = path.resolve(target), root = path.dirname(file);
   if (!fs.existsSync(file)) { console.error("No such file: " + file); process.exit(2); }
@@ -87,7 +87,7 @@ await cdp("Page.addScriptToEvaluateOnNewDocument", {
   /* --- play bot: drives PL.input.keys exactly like a human pressing keys --- */
   const K={};
   function set(k,v){ K[k]=v; Object.assign(window.EMBERLING.input.keys,K); }
-  function clr(){ Object.keys(window.EMBERLING.input.keys).forEach(k=>window.EMBERLING.input.keys[k]=false); }
+  function clr(){ Object.keys(K).forEach(k=>K[k]=false); Object.keys(window.EMBERLING.input.keys).forEach(k=>window.EMBERLING.input.keys[k]=false); }
   const rf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
   window.__bot=async function(frames,opts){
     opts=opts||{};
@@ -107,22 +107,26 @@ await cdp("Page.addScriptToEvaluateOnNewDocument", {
       const cx=p.centerX();
       const tx=Math.floor(cx/16), ty=Math.floor((p.y+6)/16), fy=Math.floor((p.y+p.h-1)/16);
       const dyn=W.dyn();
-      const sol=(x,y)=> W.isSolid(x,y) || dyn.some(s=> x*16+8>s.x && x*16+8<s.x+s.w && y*16+8>s.y && y*16+8<s.y+s.h);
+      const sol=(x,y)=> W.isSolid(x,y) || W.tile(x,y)==='=' || dyn.some(s=> x*16+8>s.x && x*16+8<s.x+s.w && y*16+8>s.y && y*16+8<s.y+s.h);
       const sup=(x,y)=> sol(x,y) && !W.isHazard(x,y);
       const water=W.inWater(p.x+1,p.y+6)||W.inWater(p.x+p.w-1,p.y+p.h-1);
       const want={l:false,r:false,j:false,d:false};
       want[dir>0?"r":"l"]=true;
 
-      /* boss: chase it, drop on it, dash through it, back off when it charges */
+      /* boss: chase it, hop at it, dash through it, dodge the dive */
       const boss=W.boss && W.boss.hp>0 && !W.boss.dead ? W.boss : null;
       if(boss && g.bossActive){
-        const dx=boss.x+boss.w/2-cx;
-        want.r=dx>0; want.l=dx<0;
-        if(Math.abs(dx)<74 && Math.abs(boss.y-p.y)<44){
-          if(boss.y<p.y-12 && p.onGround) want.j=true;
-          else if(p.dashCd<=0) want.d=true;
-        } else if(!p.onGround && p.vy>2 && p.can(2) && p.jumps<2) want.j=true;
-        if(boss.strike>0||boss.warn>0){ const back=dx>0?"l":"r"; want.r=want.l=false; want[back]=true; }
+        const bcx=boss.x+boss.w/2, bcy=boss.y+boss.h/2;
+        const dx=bcx-cx, dy=bcy-(p.y+p.h/2), adx=Math.abs(dx), ady=Math.abs(dy);
+        want.r=dx>10; want.l=dx<-10;
+        if(adx<40){ want.r=want.l=false; }
+        if(adx<140 && ady<180){
+          if(boss.y<p.y-14) want.j=true;
+          if(!p.onGround && p.can(2) && p.jumps<2 && boss.y<p.y+12) want.j=true;
+          if(adx<150 && ady<84 && p.dashCd<=0 && p.dashT<=0) want.d=true;
+        }
+        if(boss.state==='dive' && adx<170 && dy>4){ want.r=want.l=false; want[dx>0?'l':'r']=true; }
+        if(!p.onGround && p.vy>1.2 && adx<48 && boss.y>p.y+6 && boss.y-p.y<70) want.j=false;
       }
 
       /* water: bob up and paddle sideways */
@@ -152,9 +156,9 @@ await cdp("Page.addScriptToEvaluateOnNewDocument", {
           const lipX=ahead(pitD)*16;
           const slack=dir>0?(lipX-(p.x+p.w)):(p.x-(lipX+16));
           const far=landD?(landD-pitD):99;
-          if(slack<12 && (p.onGround||p.coyote>0)) want.j=true;
-          if(!p.onGround && p.vy>1.4 && far>=3 && p.can(2) && p.jumps<2) want.j=true;
-          if(!p.onGround && far>=4 && p.can(3) && p.dashCd<=0 && p.dashT<=0) want.d=true;
+          if(slack<20 && (p.onGround||p.coyote>0)) want.j=true;
+          if(!p.onGround && p.vy>0.4 && far>=3 && p.can(2) && p.jumps<2) want.j=true;
+          if(!p.onGround && far>=3 && p.can(3) && p.dashCd<=0 && p.dashT<=0) want.d=true;
         }
         if(wall && p.onGround && !ceil) want.j=true;
         if(wall && !p.onGround && p.can(2) && p.jumps<2 && p.vy>-1) want.j=true;
@@ -168,7 +172,7 @@ await cdp("Page.addScriptToEvaluateOnNewDocument", {
       lastX=p.x;
       if(stuck>40 && p.onGround && !wall && !mob) want.r=want.l=false;
       if(stuck>95){ want.j=true; if(p.can(3)) want.d=true; }
-      if(stuck>200){ dir=-dir; stuck=0; }
+      if(stuck>200){ if(opts.fr){ dir=1; stuck=60; } else { dir=-dir; stuck=0; } }
       if(p.x>best) best=p.x;
 
       clr();
@@ -211,9 +215,29 @@ for (const step of argv) {
   } else if (kind === "padaxis") {
     const [x, y] = arg.split(",").map(Number);
     await evaluate(`__padaxis(${x},${y})`);
+  } else if (kind === "goto") {
+    // goto:N  — jump straight to level N (1-based) with the abilities it should have
+    const n = (+arg || 1) - 1;
+    const r = await evaluate(`(()=>{const g=EMBERLING.game;
+      g.abi=${n}; for(let i=0;i<4;i++) g.got[i]=i<${n};
+      g.lives=Math.max(g.lives,3); g.beginLevel(${n});
+      return 'level '+(g.levelIndex+1)+' state '+g.state+' ability '+g.player.ability;})()`);
+    console.log("goto =>", r);
+    await sleep(200);
+  } else if (kind === "warp") {
+    // warp:x,y  — drop the player on top of the tile at column x, row y (dev test aid)
+    const [wx, wy] = arg.split(",").map(Number);
+    const r = await evaluate(`(()=>{const g=EMBERLING.game,p=g.player;
+      if(!p) return 'no player';
+      p.reset(${wx} * 16 + 3, ${wy} * 16 + 4, 60);
+      g.cam.follow(p.centerX(), p.centerY(), p.w, p.h, true);
+      return 'warp ' + Math.round(p.x) + ',' + Math.round(p.y) + ' state ' + g.state;})()`);
+    console.log("warp =>", r);
+    await sleep(120);
   } else if (kind === "bot") {
-    const [frames, flags] = arg.split(":");
-    const r = await evaluate(`__bot(${+frames || 3000}, {god:${/god/.test(flags || "")}, dj:${!/nodj/.test(flags || "")}})`);
+    const parts = arg.split(":");
+    const frames = +parts[0] || 3000, flags = parts.slice(1).join(",");
+    const r = await evaluate(`__bot(${frames}, {god:${/god/.test(flags)}, dj:${!/nodj/.test(flags)}, fr:${/fr/.test(flags)}, drop:${/drop/.test(flags)}})`);
     console.log("BOT " + JSON.stringify(r));
   } else console.log("Unknown step: " + step);
 }

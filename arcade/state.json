@@ -46,9 +46,10 @@
    "model": "basalt/flash-next",
    "task": "platformer",
    "status": "done",
-   "seconds": 3600.0,
-   "pauses": 0,
-   "note": "reached the time limit"
+   "seconds": 7901.6,
+   "pauses": 1,
+   "note": "continued without a time limit",
+   "first_run_seconds": 3600.0
   }
  ]
 }

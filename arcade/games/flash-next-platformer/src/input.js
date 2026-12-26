@@ -39,13 +39,16 @@
   };
 
   // standard-gamepad button indexes per action
+  // standard Gamepad API indexes: 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT,
+  // 8 Select, 9 Start, 12-15 d-pad up/down/left/right
   var PAD = {
     jump: [0],
     dash: [2, 3, 4, 5, 6, 7],
     pause: [9],
     confirm: [0, 9],
     back: [1],
-    mute: [8]
+    mute: [8],
+    up: [12], down: [13], left: [14], right: [15]
   };
 
   var ACTIONS = Object.keys(MAP);
@@ -142,6 +145,12 @@
       var rx = gp.axes[2] || 0, ry = gp.axes[3] || 0;
       if (!ax && Math.abs(rx) > DEAD) ax = rx > 0 ? 1 : -1;
       if (!ay && Math.abs(ry) > DEAD) ay = ry > 0 ? 1 : -1;
+      // some pads report the hat as extra axes instead of buttons 12-15
+      if (gp.axes.length > 9) {
+        var hx = gp.axes[9] || 0, hy = gp.axes[8] || 0;
+        if (!ax && Math.abs(hx) > DEAD) ax = hx > 0 ? 1 : -1;
+        if (!ay && Math.abs(hy) > DEAD) ay = hy > 0 ? 1 : -1;
+      }
     }
     axisX = ax; axisY = ay;
     if ((ax || ay) && gp) lastSource = 'pad';

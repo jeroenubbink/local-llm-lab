@@ -1,0 +1,36 @@
+Everything is finished and verified. `EMBERLING — a four‑ember walk` is complete: 4 levels, a boss, an ending, a lose path, keyboard + gamepad everywhere.
+
+## Fixed in this pass (all found by actually driving the game)
+
+| Bug | Fix | File |
+|---|---|---|
+| Touching the sun shard never ended the level | `upPlay` now updates the exit entity | `src/game.js` |
+| Console error on conveyor tiles (`drawImage` frame array) | index `th.conv[dir][frame]` | `src/game.js` |
+| Falling into a pit landed on an invisible floor | `World.tile()` returns air below the map, fall‑out kills | `src/entities.js` |
+| Level 1 unreachable island (6 tiles) + no reachable landing for its motes | real ledge at x 120 + 4‑tile lift outboard | `src/levels.js` |
+| Mobs hurt you with no real overlap | `Mob.touch` requires inset AABB overlap | `src/entities.js` |
+| Falling player clipped the nose of ledges | corner/ledge assist on the top 6 px | `src/entities.js` |
+| Death loop at a checkpoint (mob, spike, steam, conveyor into spikes) | respawn invulnerability (84–90 f), relocated 7 mobs, steam cadence 90/60, spike pit widened | `entities.js`, `levels.js` |
+| Voltrax hovered off‑screen — unwinnable | lowered hover/recover, camera biases toward it, boss deaths respawn at the arena door | `entities.js`, `game.js`, `levels.js` |
+| Level title overlapped by banner text; wind indicator overlapped the boss bar | banner only in `play`; wind text moves to the left during the fight | `src/game.js` |
+| Canvas pinned to the top‑left corner | stop resizing `#wrap`; CSS flex centring | `src/main.js` |
+| Credits showed only the last level's time | `runTime` tracked across the whole run | `src/game.js` |
+| L1/L2/L3 had 2–3 checkpoints for ~2000 px of deathtraps | 4–5 per level; title fixed (`TIDEGlass` → `TIDEGLASS`) | `src/levels.js` |
+
+## Verified
+
+- **Static**: `node --check` on 9 src + 5 tools files; `tools/levels.mjs` → "structure ok" ×4; `tools/reach.mjs` → **all 4 levels 100% reachable, every shard reachable** with only the abilities Pip has on entry; `tools/wiring.mjs` → every authored tile/prop is implemented.
+- **Real browser (Brave/Chromium headless, canvas pixel screenshots)**: full arc title → how‑to‑play → intro → 4 levels → Voltrax → boss‑down → ending → credits → title, **no JS errors, no missing files** in every run.
+- **Load paths**: genuine `file:///…/index.html` ✓ and `python3 -m http.server` ✓ (audio initialises on the first real gesture, `localStorage` best score persists, boot overlay hides).
+- **Gamepad**: virtual standard pad named `8BitDo Ultimate 2 Wireless (XInput)` drove title/help/intro/pause/game‑over menus, d‑pad **and** stick move, variable jump, dash (X and RB), Start pause, B back, Select mute — through `input.keys`, i.e. the real input layer.
+- **Lose path**: hearts to 0 → `THE SPARK WENT OUT` → TRY AGAIN (lives 5, level reload) and QUIT TO TITLE.
+- **Bot traversal**: L1 spawn → shard → L2 (`clear → ember → intro → play lvl 2`); every section of all 4 levels visited without errors.
+
+## Not verified / honest caveats
+
+- **No physical pad was connected** — emulated standard Gamepad API device.
+- **Firefox not run here** (README now says so instead of claiming it).
+- The bot reaches Voltrax and lands hits but does not reliably finish it; the kill → ending flow was verified by forcing the 3 hits. Fight difficulty itself is untuned human‑wise.
+- **I deleted my own test screenshots** with a bad `grep -x` pattern, then regenerated a curated 12‑shot set in `tools/shots/` (title, intro, one per level, boss fight, boss‑down, ending, credits, pause, game over). The old ~58 are gone; `bash tools/sections.sh` regenerates them.
+
+To play: open `index.html` (double‑click or `file://`), or `python3 -m http.server 8000` → `http://localhost:8000`. Controls and the pad's browser "press a button first" quirk are in `README.md`.

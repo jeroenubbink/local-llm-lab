@@ -112,7 +112,7 @@
     mote(L, 45, 8, 2);
 
     // --- drop onto a beetle run
-    seg(L, 50, 64, 15);
+    seg(L, 49, 64, 15);
     put(L, 'P', 50, 14);
     deco(L, 56, 11, 4);
     put(L, 'b', 56, 10);
@@ -145,12 +145,11 @@
     mote(L, 119, 11, 2);
     mote(L, 125, 11, 3);
     mote(L, 131, 12, 2);
-    seg(L, 134, 146, 15);
-    put(L, 'P', 134, 14);
-    put(L, 'g', 140, 14);
-    spikes(L, 140, 14, 3);
+    seg(L, 133, 146, 15);
+    put(L, 'P', 135, 14);
+    spikes(L, 139, 14, 3);
     put(L, 'g', 144, 14);
-    deco(L, 135, 11, 3);
+    deco(L, 136, 11, 3);
 
     // --- the hollow climb: crumbling stone and a hidden core
     ledge(L, 149, 13, 3);
@@ -224,6 +223,7 @@
     gearOn(L, 76, 15, 26, -0.012);
     gearOn(L, 81, 15, 14, 0.028);
     mote(L, 66, 13, 3);
+    ledge(L, 68, 12, 3);
     ledge(L, 73, 8, 4);
     mote(L, 74, 6, 3);
     P(L, { t: 'sign', x: 66, y: 14, lines: ['SOMETHING IN HERE IS', 'STILL COUNTING.'] });
@@ -260,7 +260,7 @@
     conv(L, 162, 15, 8, 1);
     gearOn(L, 166, 15, 22, 0.018);
     gearOn(L, 173, 15, 16, -0.03);
-    put(L, 'd', 173, 14);
+    put(L, 'd', 177, 14);
     mote(L, 163, 13, 6);
     put(L, 'P', 145, 10);
     put(L, 'P', 181, 14);
@@ -280,7 +280,7 @@
      ===================================================================== */
   function level3() {
     var L = mkLevel(204, 24, {
-      id: 3, name: 'TIDEGlass CAVERNS', theme: 'tide', song: 'l3', amb: 'bubble',
+      id: 3, name: 'TIDEGLASS CAVERNS', theme: 'tide', song: 'l3', amb: 'bubble',
       verse: 'THE SEA DOWN HERE STILL BREATHES',
       sub: 'SO YOU MUST TOO',
       tip: 'HOLD JUMP TO SWIM. FIND AIR POCKETS',
@@ -405,7 +405,7 @@
       tip: 'GUSTS ARRIVE IN WAVES. RIDE THEM UP',
       hint: 'DO NOT STAND STILL ON CRACKED STONE',
       wind: { amp: 0.05, period: 420 },
-      ember: { name: 'STORM EMBER', ability: 'THE SUNFORGE', line: 'THE LAST EMBER WAS NEVER THE MOth\u2019S' }
+      ember: { name: 'STORM EMBER', ability: 'THE SUNFORGE', line: 'THE LAST EMBER WAS NEVER THE MOTH\u2019S' }
     });
 
     // --- foot of the spire
@@ -477,7 +477,7 @@
     ledge(L, 131, 17, 4);
     ledge(L, 137, 13, 5);
     ledge(L, 145, 17, 4);
-    P(L, { t: 'boss', x: 139, y: 8, arena: { x: 128, y: 1, w: 24, h: 21 } });
+    P(L, { t: 'boss', x: 139, y: 11, arena: { x: 128, y: 1, w: 24, h: 21 } });
     P(L, { t: 'sign', x: 125, y: 21, lines: ['SOMETHING LARGE NESTS ABOVE.', '- P'] });
     return L;
   }

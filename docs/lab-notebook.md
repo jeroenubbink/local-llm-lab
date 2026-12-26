@@ -196,3 +196,10 @@ Changed lines vs base: 244 / 222 / 189 / 223. Flash-Next: fewer tokens, finishes
   mistral-nano: LUMEN//RUN maze 11.5 min/72K/1401 lines (bundled Lato OFL); Moonward platformer 13.5 min/90K/1947 lines (4 chapters).
   flash-next: OVERCLOCK maze 37.6 min/162K/2586 lines (own maze validator); platformer (4 worlds, ~4300 lines, own test bot) hit the 60 min
   limit: no README, canvas not centred; its last fix (enemy hitbox overlap) did land.
+- 2026-12-26 user playtest: Mistral best in both (Moonward all 4 levels completable; LUMEN//RUN most playable maze), Flash-Next platformer
+  has story + only background music, Qwen4 platformer physics broken, all mazes too hard. Both Qwen models named a hero "Ember":
+  checked, no copying (sandbox showed only their own folder, no web calls).
+- 2026-12-26 published: https://github.com/jeroenubbink/local-llm-lab (public), games page https://jeroenubbink.github.io/local-llm-lab/
+  (Pages via .github/workflows/pages.yml, deploys arcade/index.html + games + tasks + AGENTS.md). NOTES.md became docs/lab-notebook.md;
+  docs/results.md and README.md added; setup/ holds the service, llm-gpu and pi config (routstr key replaced by a placeholder).
+- 2026-12-26 Flash-Next platformer (EMBERLING) continued without a time limit: CONTINUE_MSG=... LIMIT=999999 arcade/run resume.

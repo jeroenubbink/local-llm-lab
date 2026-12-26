@@ -8,7 +8,7 @@ import json, os, pathlib, signal, subprocess, sys, time, urllib.request
 A = pathlib.Path(__file__).resolve().parent; R = A.parent; STATE = A / "state.json"; LIMIT = int(os.environ.get("LIMIT", 3600))
 AGENT = pathlib.Path.home() / ".pi/agent"; URL = "http://127.0.0.1:9960"
 PLAN = [(f"{m}-{t}", f"basalt/{m}", t) for m in ("qwen4", "mistral-nano", "flash-next") for t in ("maze", "platformer")]
-AGAIN = ("You were interrupted: the computer was restarted. Your files are as you left them, but background processes and files in "
+AGAIN = os.environ.get("CONTINUE_MSG") or ("You were interrupted: the computer was restarted. Your files are as you left them, but background processes and files in "
          "/tmp may be gone. Continue the task where you left off and finish it.")
 def load():
     s = json.loads(STATE.read_text()) if STATE.exists() else {"pid": None, "runs": []}; have = {r["name"] for r in s["runs"]}
