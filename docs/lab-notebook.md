@@ -203,3 +203,5 @@ Changed lines vs base: 244 / 222 / 189 / 223. Flash-Next: fewer tokens, finishes
   (Pages via .github/workflows/pages.yml, deploys arcade/index.html + games + tasks + AGENTS.md). NOTES.md became docs/lab-notebook.md;
   docs/results.md and README.md added; setup/ holds the service, llm-gpu and pi config (routstr key replaced by a placeholder).
 - 2026-12-26 Flash-Next platformer (EMBERLING) continued without a time limit: CONTINUE_MSG=... LIMIT=999999 arcade/run resume.
+- 2026-12-26 EMBERLING done: 71.7 more minutes (131.7 total, 326K tokens, 5,164 lines), 12 bugs fixed by playing, README written, canvas
+  centred. Pushed; games page redeployed. Not playtested by the user yet.
