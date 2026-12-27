@@ -129,16 +129,19 @@ that showed only its own folder, with 60 minutes per game. Runner: [`arcade/run`
 | Mistral 5 Nano | LUMEN//RUN: 12 min, 72K tokens | Moonward: 14 min, 90K tokens |
 | Flash-Next | OVERCLOCK: 38 min, 162K tokens | EMBERLING: hit the 60-minute limit unfinished; continued without a limit, done after 132 min in total, 326K tokens |
 
-All six started with the controller and had sound. The human playtest (one run each):
+All six started with the controller, and all but Moonward had sound. The human playtest (one run each):
 
 - **Maze games:** none was really playable. Flash-Next's was frantic, with many dead ends and enemies that go straight for
   you. Qwen4's enemies were too smart, with long single lanes and dead ends. Mistral's was by far the best, but still had too few
   intersections.
 - **Platformers:** Qwen4's physics were broken (clipping through floors, walking off-screen without dying); no level could be
   finished. Flash-Next's had a story and the only background music; items were glitchy and it was hard, but level 1 was beatable
-  (this was the version cut off at 60 minutes; the finished version, with 12 more bugs fixed, has not been playtested yet).
+  (this was the version cut off at 60 minutes). The finished version, with 12 more bugs fixed, got further: level 2 is reachable
+  and adds new mechanics per level, but it is still glitchy and punishing.
   Mistral's had backstory and a puzzle element, and all 4 levels were completable with rising difficulty, including a water level
-  with water physics and a vertical level.
+  with water physics and a vertical level. Moonward had no sound at all.
+- **Overall:** the graphics are close to modern, but the play is early-80s: punishing, unpredictable and linear. The models
+  know the feature recipe of a modern game, not the small forgiving tricks that make it feel fair.
 
 ## 6. pi add-on overhead
 
