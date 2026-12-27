@@ -1,0 +1,23 @@
+Implemented round 2 of **Moonward** in `/home/jeroen/dev/local_model/arcade/games/mistral-nano-platformer-2`.
+
+### Changes
+- **`audio.js`** — original procedural music for the title, all four realms, and ending; reactive danger/goal/climb/underwater audio; comprehensive sound effects; separate persisted music/effects volumes and mute.
+- **`game.js`** — browser-safe audio unlocking, keyboard/gamepad menus and gameplay, checkpoint retry/respawning, improved camera and collision behavior, hazard warnings, and title-theme transitions.
+- **`levels.js`** — safer routes, additional checkpoints, teaching signs, optional starlight, slower enemies, timed vents, underwater swimming, and the vertical lighthouse climb.
+- **`index.html` / `style.css`** — audio-enable gate and responsive presentation.
+- **`README.md` / `RESEARCH.md`** — startup, controls, fairness/audio decisions, and research sources.
+
+### Verified
+- All four chapter routes completed in real-browser scripted playtests.
+- Checkpoint damage, falls, defeat, retry, and collected-light preservation passed.
+- Keyboard, mouse, touch, and synthetic standard-gamepad input passed menu, settings, pause, retry, and gameplay checks.
+- Audio settings survived reload; a gamepad press did not unlock Web Audio.
+- Direct `file://` startup reached gameplay with four levels loaded and no browser errors or missing files.
+- Progression saved and unlocked Cog & Comet through chapter select.
+- Final `node --check` and Biome checks pass.
+- Screenshots were reviewed for gameplay, recovery, menus, ending, and chapter transitions.
+
+### Not verified
+- A physical **8BitDo Ultimate 2 Wireless** was unavailable; controller testing used synthetic standard Gamepad API input.
+- Subjective listening was not performed because the test browser was muted.
+- Direct-file testing used the harness’s test-only `--no-sandbox` flag because Brave’s installed sandbox helper is misconfigured; no system permissions were changed.

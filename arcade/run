@@ -3,11 +3,16 @@
   arcade/run resume   start or continue (runs until done; Ctrl+C also pauses; blocks sleep while it runs)
   arcade/run pause    stop, keep all progress and unload the model
   arcade/run status   show progress
+ROUND=2 arcade/run ...   round 2 of the platformers (tasks/round2), with its own state-2.json; GAME=maze for the maze games
 Each game is made in arcade/games/NAME, its pi session is in arcade/sessions/NAME. LIMIT (seconds, default 3600) is per game."""
-import json, os, pathlib, signal, subprocess, sys, time, urllib.request
-A = pathlib.Path(__file__).resolve().parent; R = A.parent; STATE = A / "state.json"; LIMIT = int(os.environ.get("LIMIT", 3600))
-AGENT = pathlib.Path.home() / ".pi/agent"; URL = "http://127.0.0.1:9960"
-PLAN = [(f"{m}-{t}", f"basalt/{m}", t) for m in ("qwen4", "mistral-nano", "flash-next") for t in ("maze", "platformer")]
+import json, os, pathlib, shutil, signal, subprocess, sys, time, urllib.request
+A = pathlib.Path(__file__).resolve().parent; R = A.parent; LIMIT = int(os.environ.get("LIMIT", 3600))
+AGENT = pathlib.Path.home() / ".pi/agent"; URL = "http://127.0.0.1:9960"; MODELS = ("qwen4", "mistral-nano", "flash-next")
+ROUND = os.environ.get("ROUND", "1")  # ROUND=2: each model improves its own platformer, copied to NAME-2, after research (tasks/round2)
+if ROUND == "1": STATE = A / "state.json"; PLAN = [(f"{m}-{t}", f"basalt/{m}", t) for m in MODELS for t in ("maze", "platformer")]
+else:  # GAME=maze ROUND=2: the same for the maze games (gets tools/mazecheck.py in its folder)
+    G = os.environ.get("GAME", "platformer"); STATE = A / (f"state-{ROUND}.json" if G == "platformer" else f"state-{G}-{ROUND}.json")
+    PLAN = [(f"{m}-{G}-{ROUND}", f"basalt/{m}", f"round{ROUND}/{m}-{G}-{ROUND}") for m in MODELS]
 AGAIN = os.environ.get("CONTINUE_MSG") or ("You were interrupted: the computer was restarted. Your files are as you left them, but background processes and files in "
          "/tmp may be gone. Continue the task where you left off and finish it.")
 def load():
@@ -18,7 +23,7 @@ def http(path, body=None):
     q = urllib.request.Request(URL + path, body and json.dumps(body).encode(), {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(q, timeout=60))
 def running(s):
-    try: return bool(s["pid"]) and "arcade/run" in pathlib.Path(f"/proc/{s['pid']}/cmdline").read_text()
+    try: return bool(s["pid"]) and "run\0resume" in pathlib.Path(f"/proc/{s['pid']}/cmdline").read_text()
     except OSError: return False
 def unload():
     try:
@@ -49,7 +54,10 @@ def status(s):
         files = sum(1 for f in d.rglob("*") if f.is_file() and "node_modules" not in f.parts) if d.exists() else 0
         print(f"  {r['name']:24} {r['status']:8} {r['seconds'] / 60:5.1f} min {tok:7} tokens {n:4} turns {files:4} files  {r.get('note', '')}")
 def attempt(s, r, stop):
-    d, ses = A / "games" / r["name"], A / "sessions" / r["name"]; d.mkdir(parents=True, exist_ok=True); ses.mkdir(parents=True, exist_ok=True)
+    d, ses = A / "games" / r["name"], A / "sessions" / r["name"]; ses.mkdir(parents=True, exist_ok=True)
+    if not d.exists() and ROUND != "1": shutil.copytree(A / "games" / r["name"].rsplit("-", 1)[0], d)  # start from the earlier round's game
+    if "-maze-" in r["name"]: shutil.copy(A / "tools/mazecheck.py", d)
+    d.mkdir(parents=True, exist_ok=True)
     old = sorted(ses.glob("*.jsonl"), key=lambda f: f.stat().st_mtime); started = bool(old)
     task = (A / "tasks" / f"{r['task']}.md").read_text()
     # Each model sees only its own folder: the project (other games, earlier results) and Claude's scratch space are hidden.

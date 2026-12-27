@@ -143,6 +143,42 @@ All six started with the controller, and all but Moonward had sound. The human p
 - **Overall:** the graphics are close to modern, but the play is early-80s: punishing, unpredictable and linear. The models
   know the feature recipe of a modern game, not the small forgiving tricks that make it feel fair.
 
+### Round 2: research, then improve your own game
+
+Each model got its own game back with the playtest notes, had to research what players enjoy first (RESEARCH.md, with
+sources), and then improve it. Prompts: [`arcade/tasks/round2`](../arcade/tasks/round2); maze rules checked with
+[`arcade/tools/mazecheck.py`](../arcade/tools/mazecheck.py) (dead ends, trap corridors, open areas, corridor length).
+
+| Model | Maze game | Platformer |
+|---|---|---|
+| Qwen4 | 17 min, 273K tokens | 10 min, 158K tokens |
+| Mistral 5 Nano | 18 min, 111K tokens | 28 min, 127K tokens |
+| Flash-Next | 120 min (limit), 314K tokens | 54 min, 142K tokens |
+
+All mazes now pass mazecheck (round 1: up to 75% of the floor in trap corridors). The human playtest of the maze games:
+
+- **GLIMMERLOOP (Qwen4):** playable and well designed now; two levels played, very doable and enjoyable. Varied levels,
+  nice sound and continuous music throughout.
+- **OVERCLOCK (Flash-Next):** from the worst to perhaps the most forgiving hunters; original L-shaped mazes instead of the
+  usual rectangle, and nice 8-bit chiptune music.
+- **LUMEN//RUN (Mistral):** worse than round 1. A repetitive lattice with 11 wrap-around tunnels per maze, so you always have
+  to watch enemies on the opposite side of the screen; no music, very quiet sound. The tunnels were the cheapest way to pass
+  mazecheck, which counted every tunnel as a loop and encouraged them: the checker was gamed, the other two used 1-2.
+
+The platformers:
+
+- **EMBERLING (Flash-Next):** much improved and more forgiving: a hit no longer kills, so levels 1 and 2 could be ploughed
+  through. The step from level 1 to 2 is steep (many new enemies stacked up). Level 3's water is well designed but its physics
+  are impossible: it is unclear whether to swim or avoid it; given up after 10 minutes.
+- **Moonward (Mistral):** the sound is the valuable improvement: music and effects that fit each level, though too quiet.
+  The rest got slightly worse: one-hit deaths (with a close respawn), a game over that means little because you continue
+  from the checkpoint, and scrolling that went from smooth to choppy.
+- **EMBER & the Clockwork King (Qwen4):** a good improvement, playable up to the boss, but it feels the most low-quality of
+  the three. The bats are still very unforgiving, and it is not clear how to beat the boss.
+
+Round 2 in short: Flash-Next and Qwen4 used the research and the rules well; Mistral, the round-1 winner, mostly regressed
+outside the thing it was explicitly asked for (sound).
+
 ## 6. pi add-on overhead
 
 Tokens that each pi add-on adds to *every* request (bare pi: 1.5K), measured with the local Qwen4:

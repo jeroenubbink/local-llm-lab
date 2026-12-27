@@ -1,0 +1,28 @@
+GLIMMERLOOP fairness bot results — 2026-12-27
+commands: node test/bot.js 25   /   node test/bot.js 25 novice
+dt=1/60, per-run seeded RNG (reproducible). 25 runs per maze.
+
+GLIMMERLOOP fairness bot — 25 runs per maze, dt=1/60, mode=competent
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | avgScore avgDotsLeft
+ 1 FIRST LIGHT        25   25 100%   62.1   61.5   44.5 |   54.5   54.5 |    3428          0
+ 2 CINDER WORKS       25   25 100%   64.2   63.5   45.0 |   47.3   47.1 |    3282          0
+ 3 VERDANT LOOP       25   25 100%   62.6   63.5   44.4 |   49.4   54.1 |    3298          0
+ 4 NULL SECTOR        25   25 100%   62.7   61.3   45.1 |   47.6   52.6 |    3262          0
+ 5 CRIMSON CIRCUIT    25   25 100%   63.3   63.6   50.4 |   48.6   54.1 |    3250          0
+
+verdict maze 1 (FIRST LIGHT) [competent bot]:
+  avg session survival 62.1s  (requirement: >= 60s)  -> PASS
+  clears 25/25  (requirement: sometimes)  -> PASS
+
+GLIMMERLOOP fairness bot — 25 runs per maze, dt=1/60, mode=NOVICE (flees at 2.5 tiles, no route planning, slow dot routing)
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | avgScore avgDotsLeft
+ 1 FIRST LIGHT        25   25 100%   51.8   50.5   43.1 |   39.2   38.7 |    3302          0
+ 2 CINDER WORKS       25   25 100%   51.5   50.7   42.5 |   35.8   45.5 |    3528          0
+ 3 VERDANT LOOP       25   25 100%   52.8   52.5   42.9 |   41.1   48.4 |    3756          0
+ 4 NULL SECTOR        25   25 100%   49.4   49.4   42.7 |   33.5   33.5 |    3202          0
+ 5 CRIMSON CIRCUIT    25   25 100%   50.8   50.2   44.3 |   29.7   30.9 |    3184          0
+
+verdict maze 1 (FIRST LIGHT) [novice bot]: avg session 51.8s, clears 25/25.
+  (novice mode demonstrates the difficulty ramp; the >=60s requirement applies to the competent bot)

@@ -1,0 +1,30 @@
+{
+ "pid": null,
+ "runs": [
+  {
+   "name": "qwen4-maze-2",
+   "model": "basalt/qwen4",
+   "task": "round2/qwen4-maze-2",
+   "status": "done",
+   "seconds": 996.2,
+   "pauses": 0
+  },
+  {
+   "name": "mistral-nano-maze-2",
+   "model": "basalt/mistral-nano",
+   "task": "round2/mistral-nano-maze-2",
+   "status": "done",
+   "seconds": 1053.4,
+   "pauses": 0
+  },
+  {
+   "name": "flash-next-maze-2",
+   "model": "basalt/flash-next",
+   "task": "round2/flash-next-maze-2",
+   "status": "done",
+   "seconds": 7200.2,
+   "pauses": 0,
+   "note": "reached the time limit"
+  }
+ ]
+}

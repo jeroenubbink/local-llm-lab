@@ -1,0 +1,18 @@
+Round 2 is complete. Final state of this last work block:
+
+**Fixed this session (all re-verified in a real headless browser):**
+- **Stomp didn't register** — the substep landing could put the player deeper than the old `e.h*0.55` window on the first overlap frame, so falls onto enemies read as side hits. Now a generous window (feet in top 75% of the enemy, `vy > 40`) plus contact ignored while rising. Frame-exact trace confirms: squash, −330 bounce, hitstop, heart drop chance, no phantom damage.
+- **Mute dead everywhere** — `Input.update()` never sampled `state.mute`, and the toggle lived only in menu code. One line in `input.js`, toggle moved into `frame()`. Now toggles in every state, verified both directions.
+- Added `window.EMBER.stats()` / `platforms()` debug hooks used by the audits.
+
+**Verified, not just written:**
+- Sky ferry carries the player (`onPlat=1`, 2px drift over a moving platform).
+- Cloud-sea fall = 1 heart + checkpoint respawn (the old "wrong y" was a false alarm — 1317 is exactly surface-row spawn math).
+- Reachability audit of level 1 obstacles (step, dip, spike hop, pit, bridge step, secret jump) and the full level-3 climb by jump-arc math (max rise 136px vs ≤96px gaps); L1 goal → clear → L2 → clear chain plays through.
+- Gamepad end-to-end: A confirms on title, D-pad navigates menus, B goes back, stick/D-pad moves, Start pauses.
+- Boss telegraphs confirmed in code+play (0.8s slam windup with floor marker + wind sound, 2.4s stun window, audible gears); killBoss → ending with stats.
+- Pause, game-over → Try Again path, title sound-unlock prompt, `node validate.js`, `node --check` on all files, zero console errors / missing files.
+
+**README.md** rewritten: single start command (`python3 -m http.server 8123`, or just open `index.html`), keyboard+gamepad control table incl. drop-through and M-mute, what was made, and a **Round 2 changes** section explaining each fix against the playtest complaints.
+
+**Not verified:** a real 8BitDo on real hardware (only the standard Gamepad API path via simulated pads) and human-feel playtesting — the fairness numbers are engine-verified, but whether it *feels* fun is still your call to play.

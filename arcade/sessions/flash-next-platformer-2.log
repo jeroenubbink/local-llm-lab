@@ -1,0 +1,33 @@
+All checks green. Final state of this round:
+
+## What changed (Round 2)
+
+**Research → `RESEARCH.md`** (404 lines): diagnosis of the old build, then six sections (game feel, fairness, death/respawn, camera, level design, sound, juice) each with the technique, why players read it as "fair", and sources. §8 records what actually shipped with the measured numbers.
+
+**Death model** (`src/entities.js`) — the big one. A hit now costs one heart, shoves Pip back (`KNOCK 3.4 / KNOCK_UP 4.0`), grants 92 i-frames and leaves her standing. Only pit / crush / drown / the last heart respawn, each with its own banner (`BACK TO THE LANTERN`, `CRUSHED`, `UP FOR AIR`). Lanterns refill hearts (`LANTERN LIT - HEARTS BACK UP`), the HUD shows the full row, and checkpoints went 3/4/5/4 → **4/7/6/8**, including one at the boss door.
+
+**Jump** — apex hang (`GRAV 0.55 / GRAV_APEX 0.30 / GRAV_FALL 0.76`), `MAXFALL 12.4`, `COYOTE 8`, `BUFFER 10`, split `AIR_ACCEL 0.46 / AIR_TURN 0.86`, 7 px corner correction, a glide that eases in over 12 frames, plus squash/stretch anchored at the feet.
+
+**Camera** — up to 48 px of smoothed look-ahead, a platform-height anchor so the frame no longer bobs mid-jump, a faster/lower falling mode, and `cam.vy` driving the parallax.
+
+**Fairness** — hurtbox inset from the collision box, spike killboxes inset inside their tile, burr (26 f) and drone (24 f) wind-ups with a glow, a red eye, an aim line and a shared `telegraph` chirp; slower shots (1.95 / 2.2, boss orb 2.3); the moth chirps before dives and boltlines.
+
+**Sound** — found a real bug: mote pickups passed `{pitch:1.1}` into `SFX.mote(n)`, so the frequency went `NaN`, threw, and was swallowed by the `try/catch` — motes had been **silent**. Now they climb a pitch scale with the combo. Landing volume scales with impact, `pulse` heartbeat at one heart, and a detuned low drone rises under the score when the moth is awake / one heart is left / breath is low.
+
+**Levels** (`src/levels.js`) — the two tips that advertised abilities you did not have yet are truthful, escape ledges under the drowned hall, and three optional branches (L1 roof, L3 dry pocket, L4 wind-reach core).
+
+**Assist + quit risk** — four pause-menu switches (no heart loss / 8 hearts / slow motion / climb any wall), saved in `localStorage`, `ASSIST` in the HUD; slow motion scales the frame accumulator in `src/main.js` rather than the physics step. Game over now offers **CONTINUE AT THE LANTERN** (25 % score dock) before restarting the level.
+
+**Tooling** — `tools/reach.mjs` had a hand-typed envelope (`GRAV 0.55 / JUMP 8.4`) that went stale the moment PHYS moved. It now loads `PHYS` and integrates the real arc, and still reports every standable tile and shard reachable in all four levels.
+
+## Verified
+
+- `node --check` on all sources; `tools/levels.mjs`, `tools/wiring.mjs`, `tools/reach.mjs` all clean (100 % + shard in all four levels).
+- Headless Chromium via `tools/verify.mjs`: **no console errors, no missing requests** on title, all four levels, pause, help, game over, boss, ending, and over `file://` directly. 60 fps in play on all four levels.
+- Behaviour probed, not assumed: hit keeps position and drops a heart; pit respawns at the lantern; lantern refills; drowning/crushing banners; core 2→3 hearts; shard → `clear`; assists persist across reload; `timeScale 0.6`; boss path `bossdown → ending`.
+- Same bot, same script: **L1 went from `bestX 1144` / 6 deaths to a full clear** (`bestX 2788`, 0 deaths), L1+L2 from 10 deaths to 2.
+- Screenshots in `tools/shots/` (`r2f-*.png`, `r2-*.png`) — I looked at them: 8-heart HUD, `ASSIST`, checkpoint glow, red low-health vignette, L3 escape ledges, the new game-over menu.
+
+## Not verified
+
+A human's read of the new feel, a physical 8BitDo pad on real hardware, and Firefox (README now says so instead of claiming it).

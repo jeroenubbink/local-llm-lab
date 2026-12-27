@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Moonward — an original, offline four-chapter platforming adventure.">
+  <title>Moonward — a tiny light in a big world</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Moonward game">
+    <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Moonward platformer. Use arrow keys or WASD to move, Space to jump, Enter to confirm, Escape to go back, and P to pause. A standard gamepad is also supported."></canvas>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <p id="instructions" class="sr-only">Moonward has four chapters. Collect three lights in each chapter, then reach its beacon. Keyboard: A/D or arrow keys move, Space or W jumps, Enter confirms, Escape goes back, P pauses, M mutes, R retries from the last lantern. Gamepad: D-pad or left stick moves, A jumps and confirms, B goes back, Start pauses.</p>
+    <section id="audio-gate" class="audio-gate" aria-labelledby="audio-gate-title">
+      <div class="audio-gate-card">
+        <p class="eyebrow">A SMALL LIGHT, WITH SOUND</p>
+        <h1 id="audio-gate-title">Let the moonward sing.</h1>
+        <p>Original music and effects begin after your first interaction. This is a browser audio rule, not a setting.</p>
+        <p class="audio-gate-note">Press any keyboard key, click, or tap to enable sound. Gamepad buttons cannot unlock browser audio; use the keyboard or mouse/touch once first.</p>
+        <button id="audio-enable" type="button">Enable sound &amp; continue</button>
+        <span>Keyboard · mouse · touch · standard Gamepad API</span>
+      </div>
+    </section>
+  </main>
+  <noscript>Moonward needs JavaScript enabled to play.</noscript>
+  <script src="levels.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

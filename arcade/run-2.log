@@ -1,0 +1,7 @@
+=== qwen4-platformer-2 9.7 min 
+=== mistral-nano-platformer-2 27.6 min 
+=== flash-next-platformer-2 53.9 min 
+FINISHED
+  qwen4-platformer-2       done       9.7 min  157675 tokens  103 turns    9 files  
+  mistral-nano-platformer-2 done      27.6 min  127326 tokens  162 turns    7 files  
+  flash-next-platformer-2  done      53.9 min  142299 tokens  210 turns   65 files  

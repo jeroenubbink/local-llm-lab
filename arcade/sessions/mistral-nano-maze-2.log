@@ -1,0 +1,8 @@
+All todos are now marked complete:
+
+- **#2 — Mazes and gameplay:** Four checker-approved mazes; forgiving movement, readable enemy phases, fairness, pacing, and progression verified. `mazecheck.py` reports zero dead ends, trap cells, and open 2×2 blocks; `node test-core.js` passes.
+- **#3 — Headless bot:** Repeated 12-run tests completed on every maze. CIRCUIT averages **164.243 seconds** with **12/12 clears**, exceeding the first-maze target.
+- **#4 — Browser validation:** Keyboard and simulated standard Gamepad API input tested; gameplay and sound-warning screenshots inspected. Direct `file://` loading, offline assets, pause/resume, and sound unlocking verified without browser errors.
+- **#5 — Documentation and final validation:** `README.md` contains startup instructions, controls, design changes, checker results, bot results, and limitations. Python, Node, and Biome lint-only checks pass.
+
+Nothing is waiting on you. The remaining limitation is that the controller was **simulated**, not a physical 8BitDo Ultimate 2, and no full manual playthrough was performed.

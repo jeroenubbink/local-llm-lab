@@ -1,0 +1,17 @@
+Round 2 is complete. Final state of `/home/jeroen/dev/local_model/arcade/games/qwen4-maze-2`:
+
+**What changed this session (on top of the earlier work)**
+- Fixed the victory-HUD showing "SECTOR 6" (clamped to `MAZES.length`).
+- Reset the title-menu selection when backing out of how-to / quitting to title (Enter no longer re-opens the screen you just left).
+- **Caught and fixed a real regression**: re-running `tools/gen_mazes.py` overwrote `js/mazes.js` with the tool's *original* difficulty knobs, wiping the tuned values and dropping the competent bot to 58.9 s (FAIL). The fix was structural: the tuned per-maze `diff` now lives in the tool's `DIFF` config (single source of truth), so regeneration is lossless. Regenerated, re-verified — bot numbers came back **bit-identical** to the verified run, proving grids and tuning are stable and reproducible.
+- Rewrote `README.md`: start command, keyboard + gamepad controls, game description, maze rules + mazecheck output, competent/novice bot tables, file map, round-2 changes, tested/not-tested. Removed all stale `js/maze.js` / fog / 19×19 references.
+- Re-ran everything end to end.
+
+**Verified**
+- `python3 tools/gen_mazes.py && python3 mazecheck.py mazes.json`: all 5 sectors `ok=True`, 0 dead ends / 0 traps / 0 open 2×2, longest corridor 7, junction every ~5–5.8 tiles.
+- `node test/bot.js 25`: maze 1 avg session **62.1 s ≥ 60 s PASS**, 25/25 clears; mazes 2–5 clear 100% with first-death ramp 54 → 47–49 s. Novice variant (51.8 s → 29.7 s) shows the ramp. Saved to `test/bot_results.txt`.
+- Real browser (headless Chromium, zero console errors / missing files on every run): keyboard and simulated-gamepad navigation through title/how-to/pause/endings; D-pad movement at 6.7 tiles/s; wrap-around tunnels in both directions; hunter release order, pen reset after death, death→respawn cycle; sector card, READY, pause, SIGNAL LOST and LOOP CLOSED screens; SOUND LOCKED strip while audio is gesture-locked; `node --check` clean on all JS.
+
+**Not verified**: a physical 8BitDo (harness fakes a standard-mapped pad), audible audio output (headless has no audio device), and human playfeel beyond the bots + screenshots.
+
+One honest caveat: the earlier "62.1 s" and this session's post-regeneration "62.1 s" match exactly, which is the reproducibility guarantee doing its job — but it only held because the grids are seeded; the difficulty knobs now have to live in `gen_mazes.py`, not in `js/mazes.js`, or the next regeneration will silently revert them. The README says so explicitly.

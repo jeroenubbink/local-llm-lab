@@ -1,0 +1,7 @@
+=== qwen4-maze-2 16.6 min 
+=== mistral-nano-maze-2 17.6 min 
+=== flash-next-maze-2 120.0 min reached the time limit
+FINISHED
+  qwen4-maze-2             done      16.6 min  272901 tokens  158 turns   14 files  
+  mistral-nano-maze-2      done      17.6 min  111435 tokens  126 turns   40 files  
+  flash-next-maze-2        done     120.0 min  314143 tokens  301 turns   23 files  reached the time limit

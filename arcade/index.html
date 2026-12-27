@@ -57,24 +57,88 @@
 <body>
 <main>
   <header>
-    <h1>Six games made by local models</h1>
+    <h1>Games made by local models, in two rounds</h1>
     <p>Three language models running on one gaming PC each got the same two prompts: make a maze-chase game, and make a platformer
-      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game.</p>
+      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game. In round 2 each got its own game back with my playtest notes, to research and improve.</p>
     <p>They are part of a larger test of which local models are good at real work: see the
       <a href="https://github.com/jeroenubbink/local-llm-lab">repository</a> and its <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/docs/results.md">results</a>.</p>
     <ul class="facts">
       <li><b>Agent</b> pi coding agent 1.11</li>
       <li><b>Engine</b> Basalt 0.11 on an RTX 5070 Ti 16 GB</li>
       <li><b>Context</b> 131K tokens</li>
-      <li><b>Time limit</b> 60 min per game</li>
-      <li><b>Made</b> 25-26 December 2026</li>
+      <li><b>Time limit</b> 60 min per game, 2 h in round 2</li>
+      <li><b>Made</b> 25-27 December 2026</li>
     </ul>
     <p class="note">The games work with keyboard and a gamepad. Browsers only report a gamepad after its first button press, so press a button once when the game opens.
       The verdicts below come from one playthrough each, by me.</p>
   </header>
 
+  <section aria-labelledby="round2">
+    <h2 id="round2">Round 2: research first, then improve</h2>
+    <p class="sub">Each model got its own game back with my playtest notes. Before changing code it had to search the web for what players
+      enjoy in modern games and write that down with sources (RESEARCH.md), then apply it. The maze games also had to pass a maze checker:
+      no dead ends, no trap corridors, no open rooms. Up to 2 hours per game; the round-1 versions are below.</p>
+    <div class="model">
+      <h3><span class="tag" style="background: var(--qwen)"></span>Qwen4-35B-A3B</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>GLIMMERLOOP</h4>
+          <div class="stats">16.6 min · 273K tokens</div>
+          <p class="verdict"><span class="badge Fixed">good</span>Playable and well designed now: very doable and enjoyable. Varied levels, nice sound, and music that runs continuously through all levels.</p>
+          <div class="links"><a class="play" href="games/qwen4-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-2/RESEARCH.md">Research</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>EMBER &amp; the Clockwork King</h4>
+          <div class="stats">9.7 min · 158K tokens</div>
+          <p class="verdict"><span class="badge Improved">warn</span>Fixed the floor clipping and the walking off-screen: now playable up to the boss. Still the most low-quality of the platformers; the bats are very unforgiving, and it is not clear how to beat the boss.</p>
+          <div class="links"><a class="play" href="games/qwen4-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-platformer-2/RESEARCH.md">Research</a></div>
+        </article>
+      </div>
+    </div>
+    <div class="model">
+      <h3><span class="tag" style="background: var(--mistral)"></span>Mistral 5 Nano</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>LUMEN//RUN</h4>
+          <div class="stats">17.6 min · 111K tokens</div>
+          <p class="verdict"><span class="badge Worse">bad</span>A repetitive lattice with 11 wrap-around tunnels per maze, so you always have to watch the enemies on the other side of the screen. It passed the maze checker by gaming it: the checker counted every tunnel as an escape route. No music, very quiet sound.</p>
+          <div class="links"><a class="play" href="games/mistral-nano-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-2/RESEARCH.md">Research</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>Moonward</h4>
+          <div class="stats">27.6 min · 127K tokens</div>
+          <p class="verdict"><span class="badge Sound added">warn</span>The sound is the valuable improvement: music and effects that fit each level, if too quiet. Everything else got slightly worse: one hit kills (with a close respawn), game over means little because you continue from the checkpoint, and scrolling went from smooth to choppy.</p>
+          <div class="links"><a class="play" href="games/mistral-nano-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-platformer-2/RESEARCH.md">Research</a></div>
+        </article>
+      </div>
+    </div>
+    <div class="model">
+      <h3><span class="tag" style="background: var(--flash)"></span>Qwen3.8-Flash-Next</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>OVERCLOCK</h4>
+          <div class="stats">120 min (limit) · 314K tokens</div>
+          <p class="verdict"><span class="badge From worst to fun">good</span>The hunters may now be the most forgiving of all three. Original maze shapes (L-shapes instead of the usual rectangle) and nice 8-bit chiptune music.</p>
+          <div class="links"><a class="play" href="games/flash-next-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-2/RESEARCH.md">Research</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>EMBERLING</h4>
+          <div class="stats">53.9 min · 142K tokens</div>
+          <p class="verdict"><span class="badge Much improved">good</span>More forgiving: a hit no longer kills, so I ploughed through levels 1 and 2 to level 3. The jump from level 1 to 2 is steep, with many new enemies stacked up. Level 3's water looks nice but its physics are impossible: unclear whether you should swim or avoid it, so I gave up after 10 minutes.</p>
+          <div class="links"><a class="play" href="games/flash-next-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-platformer-2/RESEARCH.md">Research</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="games">
-    <h2 id="games">The games</h2>
+    <h2 id="games">Round 1: the games from scratch</h2>
     <p class="sub">Grouped by the model that made them. Time and tokens are the model's own: how long it worked and how much text it generated.</p>
 
     <div class="model">
@@ -155,6 +219,14 @@
       <pre id="prompt-platformer">Loading…</pre>
     </details>
     <details>
+      <summary>Round 2, platformer <span>(tasks/platformer-2.md; each model's own notes are in tasks/round2)</span></summary>
+      <pre id="prompt-platformer-2">Loading…</pre>
+    </details>
+    <details>
+      <summary>Round 2, maze chase <span>(tasks/maze-2.md; each model's own notes are in tasks/round2)</span></summary>
+      <pre id="prompt-maze-2">Loading…</pre>
+    </details>
+    <details>
       <summary>Working rules <span>(AGENTS.md, loaded into every session)</span></summary>
       <pre id="prompt-agents">Loading…</pre>
     </details>
@@ -168,6 +240,7 @@
         <tr><td>1</td><td>Qwen4-35B-A3B</td><td>10.1 min</td><td>7.7 min</td></tr>
         <tr><td>2</td><td>Mistral 5 Nano</td><td>11.5 min</td><td>13.5 min</td></tr>
         <tr><td>3</td><td>Qwen3.8-Flash-Next</td><td>37.6 min</td><td>60 min (limit), then 71.7 min more with no limit</td></tr>
+        <tr><td>4</td><td>Round 2, all three in the same order</td><td>16.6 · 17.6 · 120 (limit) min</td><td>9.7 · 27.6 · 53.9 min</td></tr>
       </tbody>
     </table>
     <p class="sub" style="margin-top: 14px">One model was loaded at a time. The runner, the sandbox setup and the complete, unedited conversations
@@ -179,7 +252,7 @@
   </footer>
 </main>
 <script>
-  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-agents", "AGENTS.md"]]) {
+  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-platformer-2", "tasks/platformer-2.md"], ["prompt-maze-2", "tasks/maze-2.md"], ["prompt-agents", "AGENTS.md"]]) {
     fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status))
       .then(t => { document.getElementById(id).textContent = t; })
       .catch(() => { document.getElementById(id).textContent = "Could not load " + url + "; it is in the repository."; });

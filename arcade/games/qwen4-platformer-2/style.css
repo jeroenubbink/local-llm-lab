@@ -1,0 +1,30 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b0b12;
+  overflow: hidden;
+  font-family: monospace;
+}
+#frame {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#game {
+  image-rendering: pixelated;
+  background: #000;
+  box-shadow: 0 0 48px rgba(255, 140, 40, 0.15), 0 0 6px rgba(0,0,0,0.8);
+  border: 2px solid #2a2a3a;
+  max-width: 96vw;
+  max-height: 88vh;
+}
+#padhint {
+  color: #565672;
+  font-size: 13px;
+  min-height: 18px;
+  letter-spacing: 1px;
+}
