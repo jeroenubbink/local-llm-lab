@@ -5,7 +5,7 @@
   const Ph = LS.Phys, T = 64;
   const N = (LS.HeroNum = {
     W: 34, H: 62, run: 512, acc: 4600, dec: 6000, turn: 8000, airAcc: 3600, airDec: 1800,
-    jump: 1150, gUp: 3000, gDown: 4600, apexV: 130, apexG: 0.5, cut: 0.45, minJump: 0.05, maxFall: 1120, coyote: 0.1, buffer: 0.13,
+    jump: 1150, gUp: 3000, gDown: 4600, apexV: 130, apexG: 0.5, cut: 0.45, minJump: 0.05, maxFall: 1120, coyote: 0.1, buffer: 0.13, touchCoyote: 0.03, touchBuffer: 0.05, // a glass button gives no click to feel, so presses there come a little later and less even
     head: 14, foot: 12, glideFall: 135, glideFallAssist: 95, glideRun: 450, umbOpen: 0.08, autoGlide: 0.25, autoDrop: 80, windSteer: 230, windAcc: 2400,
     awning: 1350, awningHeld: 1620, stomp: 880, stompHeld: 1230, late: 0.12,
     swim: 340, swimAcc: 2000, swimDrag: 900, stroke: 620, strokeCd: 0.36, sink: 26, waterJump: 1080, air: 22, airHurt: 3,
@@ -49,7 +49,7 @@
       else h.ride = null;
     }
 
-    if (pr.a && h.hurtT <= 0 && !(S.boss && S.boss.near)) h.buffer = N.buffer;
+    if (pr.a && h.hurtT <= 0 && !(S.boss && S.boss.near)) h.buffer = N.buffer + (A.touch ? N.touchBuffer : 0);
     if (pr.x) h.swatBuf = N.swatBuf;
     if (h.inWater) swim(S, h, inp, mx, my, dt); else air(S, h, inp, mx, my, dt, A);
 
@@ -81,7 +81,7 @@
       if (wind && !h.onGround) h.vx += wind.ax * T * 0.9 * dt;
     }
     // jump: buffered, with coyote time; down + jump falls through thin platforms
-    if (h.onGround) h.coyote = N.coyote; else h.coyote = Math.max(0, h.coyote - dt);
+    if (h.onGround) h.coyote = N.coyote + (A.touch ? N.touchCoyote : 0); else h.coyote = Math.max(0, h.coyote - dt);
     if (h.buffer > 0 && (h.onGround || h.coyote > 0 || h.waterCoy > 0)) {
       const thin = h.onGround && (h.ride || Ph.groundUnder(S, h.x, h.y, h.w) === 'oneway');
       if (inp.down && my > 0.5 && thin) { h.y += 3; h.buffer = 0; h.coyote = 0; h.onGround = false; h.ride = null; h.vy = 120; S.emit('drop', h.x, h.y); }

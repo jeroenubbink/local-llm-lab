@@ -6,7 +6,7 @@
   // critically damped spring towards a target, exact enough at 120 Hz
   function damp(o, k, target, time, dt) { const w = 2 / Math.max(0.01, time), x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = o[k] - target, v = o['v' + k] || 0, tmp = (v + w * d) * dt; o['v' + k] = (v - w * tmp) * e; o[k] = target + (d + tmp) * e; }
   function create(S) {
-    const c = { x: 0, y: 0, px: 0, py: 0, zoom: 1, pzoom: 1, shake: 0, shx: 0, shy: 0, look: 0, vlook: 0, fx: 0, dyn: 0, anchor: 0, dirT: 0, lookDir: 1, peek: 0, held: 0,
+    const c = { x: 0, y: 0, px: 0, py: 0, zoom: 1, pzoom: 1, shake: 0, shx: 0, shy: 0, look: 0, vlook: 0, fx: 0, dyn: 0, anchor: 0, dirT: 0, lookDir: 1, peek: 0, held: 0, low: 0, // low: how much deeper the camera may look so that thumbs do not cover the floor (touch only, set by the page)
       addShake(v) { c.shake = Math.min(16, Math.max(c.shake, v)); }, snap() { snap(S, c); }, view() { return { x: c.x - VW / 2 / c.zoom, y: c.y - VH / 2 / c.zoom, w: VW / c.zoom, h: VH / c.zoom }; } };
     return c;
   }
@@ -15,7 +15,7 @@
     const h = S.hero, r = region(S), z = r?.zoom || (S.boss && S.boss.phase >= 0 && S.boss.active ? 0.98 : 1);
     let x = h.x + c.look, y = c.anchor - 120 + c.dyn + c.peek + (r?.dy || 0) * 64;
     if (r?.lock) { x = (r.x + r.x2) / 2; y = (r.y + r.y2) / 2; if (r.lock === 'x') y = c.anchor - 120 + c.dyn; if (r.lock === 'y') x = h.x + c.look; }
-    if (S.boss && S.boss.active) { x = S.boss.x + (h.x - S.boss.x) * 0.25; y = S.boss.floor - 400 + Math.min(0, (h.y - S.boss.floor + 420) * 0.35); }
+    if (S.boss && S.boss.active) { x = S.boss.x + (h.x - S.boss.x) * 0.25; y = S.boss.floor - 400 + c.low + Math.min(0, (h.y - S.boss.floor + 420) * 0.35); }
     return { x, y, z };
   }
   function bound(S, c, t) { const hw = VW / 2 / c.zoom, hh = VH / 2 / c.zoom, L = S.level; t.x = L.pw <= hw * 2 ? L.pw / 2 : clamp(t.x, hw, L.pw - hw); t.y = L.ph <= hh * 2 ? L.ph - hh : clamp(t.y, hh, L.ph - hh); return t; }

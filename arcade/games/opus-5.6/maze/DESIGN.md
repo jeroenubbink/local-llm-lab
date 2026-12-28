@@ -60,7 +60,7 @@ instrument per garden. Layers: *calm* always; *pulse* grows with danger (0..1); 
 Collecting dew plays the next note of a scale in the current chord, so eating a row is a melody.
 
 ## Architecture (classic scripts, no modules, works from file://)
-Global namespace `MW`. Load order: `platform.js, mazes.js, sim.js, bot.js, render/*.js, audio.js, ui.js, main.js`. `mazes.js` and `sim.js` are
+Global namespace `MW`. Load order: `platform.js, touch.js, mazes.js, sim.js, bot.js, render/*.js, audio.js, ui.js, main.js`. `mazes.js` and `sim.js` are
 pure (no DOM; run in node through `vm`/`require`). Fixed step 1/120 s, rendering interpolates.
 
 **Maze source** `MW.Mazes[i] = { id, name, theme:'hedge|glass|koi|root|orrery|moonwell', rows:[...] }`. Chars: `#` wall (also outside), `.` dew,

@@ -1,6 +1,6 @@
-/* Shared browser shell for both games: input (keyboard + gamepad), fixed-step loop, audio core, saving, view, fullscreen.
+/* Shared browser shell for both games: input (keyboard + gamepad + touch, see touch.js), fixed-step loop, audio core, saving, view, fullscreen.
    Source of truth: shared/platform.js. Each game carries an identical copy (js/platform.js), because a game folder must work on
-   its own. After editing: cp shared/platform.js maze/js/ && cp shared/platform.js platformer/js/ */
+   its own. After editing: for g in maze platformer; do cp shared/*.js $g/js/; done */
 (function (root) {
   'use strict';
   const P = (root.Platform = {});
@@ -12,7 +12,8 @@
      Edges are latched from events, so a tap shorter than a frame is never lost. Use exactly one of the two readers per frame:
        Input.tick()  one fixed simulation step -> { left..: held, pressed:{a:true..}, released:{}, moveX, moveY }
        Input.menu()  one rendered frame       -> ['up','down','left','right','ok','back','start','x','y'] with auto-repeat
-     Call Input.flush() when changing screens. */
+     Call Input.flush() when changing screens.
+     Touch (touch.js) comes in through Input.hold(action, down), Input.poke(action) for a press without holding, and Input.thumb (a stick). */
   const KEYS = {
     ArrowLeft: ['left'], KeyA: ['left'], ArrowRight: ['right'], KeyD: ['right'], ArrowUp: ['up'], KeyW: ['up'], ArrowDown: ['down'], KeyS: ['down'],
     Space: ['a'], Enter: ['a'], NumpadEnter: ['a'], KeyZ: ['a'], KeyX: ['x'], KeyJ: ['x'], KeyK: ['x'], KeyC: ['y'], KeyL: ['y'],
@@ -20,21 +21,27 @@
   };
   const STD = ['a', 'b', 'x', 'y', 'lb', 'rb', 'lt', 'rt', 'select', 'start', 'ls', 'rs', 'up', 'down', 'left', 'right'];
   const XPAD = ['a', 'b', 'x', 'y', 'lb', 'rb', 'select', 'start', 'home', 'ls', 'rs']; // unmapped pads through the Linux xpad driver
-  const keyHeld = new Set(), padHeld = new Set();
+  const keyHeld = new Set(), padHeld = new Set(), touchHeld = new Set();
+  // a phone or tablet starts with touch controls; a laptop with a touch screen gets them at its first touch
+  const coarse = /[?&]touch=1/.test(root.location?.search ?? '') || !!root.matchMedia?.('(pointer: coarse)').matches, home = coarse ? 'touch' : 'keyboard';
   let edges = {}, ups = {}, rep = {}, lastPad = null, stick = { x: 0, y: 0 }, stickDir = { x: 0, y: 0 };
   const listeners = { device: [], pad: [], blur: [], anykey: [] };
   const Input = (P.Input = {
-    device: 'keyboard', padConnected: false, padName: '', fourWay: false, rumbleOn: true,
+    device: home, thumb: { x: 0, y: 0 }, padConnected: false, padName: '', fourWay: false, rumbleOn: true,
     on(ev, fn) { listeners[ev].push(fn); },
-    held(a) { return keyHeld.has(a) || padHeld.has(a); },
+    held(a) { return keyHeld.has(a) || padHeld.has(a) || touchHeld.has(a); },
+    hold(a, down) { if (down === touchHeld.has(a)) return; if (down) { touchHeld.add(a); edges[a] = true; } else { touchHeld.delete(a); ups[a] = true; } },
+    poke(a) { edges[a] = true; ups[a] = true; },
+    setDevice(d) { setDevice(d); },
     flush() { edges = {}; ups = {}; rep = {}; },
     tick() {
       const pressed = edges, released = ups; edges = {}; ups = {};
       const h = (a) => Input.held(a) || !!pressed[a];
       const s = { pressed, released, left: h('left'), right: h('right'), up: h('up'), down: h('down'), a: h('a'), b: h('b'), x: h('x'), y: h('y'), lb: h('lb'), rb: h('rb') };
       const kx = (s.right ? 1 : 0) - (s.left ? 1 : 0), ky = (s.down ? 1 : 0) - (s.up ? 1 : 0);
-      s.moveX = Math.abs(stick.x) > 0.25 && !keyHeld.size ? clamp(stick.x * 1.15, -1, 1) : kx;
-      s.moveY = Math.abs(stick.y) > 0.25 && !keyHeld.size ? clamp(stick.y * 1.15, -1, 1) : ky;
+      const th = Input.thumb;
+      s.moveX = th.x || th.y ? th.x : Math.abs(stick.x) > 0.25 && !keyHeld.size ? clamp(stick.x * 1.15, -1, 1) : kx;
+      s.moveY = th.x || th.y ? th.y : Math.abs(stick.y) > 0.25 && !keyHeld.size ? clamp(stick.y * 1.15, -1, 1) : ky;
       return s;
     },
     menu(now = performance.now()) {
@@ -47,6 +54,7 @@
       return out;
     },
     rumble(strong = 0.5, weak = 0.5, ms = 120) {
+      if (Input.rumbleOn && Input.device === 'touch') { try { if (strong + weak > 0.55 && root.navigator.userActivation?.hasBeenActive !== false) root.navigator.vibrate?.(Math.min(60, ms * 0.3 * Math.max(strong, weak))); } catch {} return; } // a phone buzzes hard: only the big moments, and short
       if (!Input.rumbleOn || Input.device !== 'gamepad') return;
       try { lastPad?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: clamp(strong, 0, 1), weakMagnitude: clamp(weak, 0, 1) })?.catch?.(() => {}); } catch {}
     },
@@ -73,7 +81,7 @@
       for (const a of padHeld) if (!now.has(a)) ups[a] = true;
       if (now.size) for (const a of now) if (!padHeld.has(a)) { listeners.pad.forEach((f) => f('press', a)); break; }
       padHeld.clear(); now.forEach((a) => padHeld.add(a));
-      if (!!any !== Input.padConnected) { Input.padConnected = !!any; Input.padName = any?.id ?? ''; listeners.pad.forEach((f) => f(any ? 'connect' : 'disconnect')); if (!any) setDevice('keyboard'); }
+      if (!!any !== Input.padConnected) { Input.padConnected = !!any; Input.padName = any?.id ?? ''; listeners.pad.forEach((f) => f(any ? 'connect' : 'disconnect')); if (!any) setDevice(home); }
     },
   });
   function setDevice(d) { if (Input.device !== d) { Input.device = d; listeners.device.forEach((f) => f(d)); } }
@@ -115,7 +123,7 @@
       const frame = (t) => {
         root.requestAnimationFrame(frame);
         const now = Math.max(t, last); let el = even((now - last) / 1000); last = now; if (el > 0.1) el = 0.1; // never a spiral of death, never a leap
-        Input.poll(); acc += el * P.Loop.scale;
+        Input.poll(); P.Touch?.poll(now, el); acc += el * P.Loop.scale;
         while (acc >= dt) { acc -= dt; if (update(dt) === false) { acc = 0; break; } }
         render(acc / dt, el, now / 1000); P.Loop.frames++;
       };
@@ -170,19 +178,28 @@
   };
 
   /* ---------------------------------------------------------------- view: a 16:9 stage, scaled to the window
-     #stage holds the canvas (any pixel size) and #ui, a 1920x1080 DOM layer scaled as a whole. View.w/h = canvas pixels to use. */
+     #stage holds the canvas (any pixel size) and #ui, a 1920x1080 DOM layer scaled as a whole. View.w/h = canvas pixels to use.
+     With touch: a phone held upright gets the whole page turned a quarter, so the picture is upright once the phone is held sideways, also when its own rotation is
+     locked. On a squarish tablet the picture sits high, which leaves room for the thumbs below it. View.L tells where everything is, in the turned ("logical") pixels:
+     { W, H: page, x, y, w, h: stage, turned, safe: { l, t, r, b } }; View.at(clientX, clientY) -> [x, y] in the same pixels. */
   P.View = {
-    w: 1920, h: 1080, scale: 1, maxPixels: 2560 * 1440, fns: [],
+    w: 1920, h: 1080, scale: 1, maxPixels: 2560 * 1440, touchPixels: 1600 * 900, fns: [], L: null,
     onresize(fn) { P.View.fns.push(fn); },
+    at(cx, cy) { const L = P.View.L; return L?.turned ? [cy, L.H - cx] : [cx, cy]; },
     init(stage, ui) {
+      const body = root.document.body, probe = root.document.createElement('i'); probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; root.document.documentElement.appendChild(probe);
       const fit = () => {
-        const W = root.innerWidth, H = root.innerHeight, s = Math.min(W / 1920, H / 1080), w = Math.round(1920 * s), h = Math.round(1080 * s);
-        Object.assign(stage.style, { position: 'absolute', width: w + 'px', height: h + 'px', left: ((W - w) >> 1) + 'px', top: ((H - h) >> 1) + 'px', overflow: 'hidden' });
+        const iw = root.innerWidth, ih = root.innerHeight, touch = Input.device === 'touch', turned = touch && ih > iw, W = turned ? ih : iw, H = turned ? iw : ih;
+        const c = root.getComputedStyle(probe), px = (k) => parseFloat(c['padding' + k]) || 0, [t, r, b, l] = [px('Top'), px('Right'), px('Bottom'), px('Left')], safe = turned ? { l: t, t: r, r: b, b: l } : { l, t, r, b };
+        Object.assign(body.style, turned ? { position: 'fixed', left: 0, top: 0, width: W + 'px', height: H + 'px', transformOrigin: '0 0', transform: `translate(${iw}px,0) rotate(90deg)` } : { position: '', left: '', top: '', width: '', height: '', transformOrigin: '', transform: '' });
+        const s = Math.min(W / 1920, H / 1080), w = Math.round(1920 * s), h = Math.round(1080 * s), x = (W - w) >> 1, y = Math.round((H - h) * (touch ? 0.25 : 0.5));
+        Object.assign(stage.style, { position: 'absolute', width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px', overflow: 'hidden' });
         if (ui) Object.assign(ui.style, { position: 'absolute', left: 0, top: 0, width: '1920px', height: '1080px', transformOrigin: '0 0', transform: `scale(${w / 1920})` });
-        let pw = w * (root.devicePixelRatio || 1), ph = h * (root.devicePixelRatio || 1); const k = Math.min(1, Math.sqrt(P.View.maxPixels / (pw * ph)));
-        P.View.w = Math.max(320, Math.round(pw * k)); P.View.h = Math.max(180, Math.round(ph * k)); P.View.scale = w / 1920; P.View.fns.forEach((f) => f(P.View.w, P.View.h));
+        const max = touch ? Math.min(P.View.maxPixels, P.View.touchPixels) : P.View.maxPixels, pw = w * (root.devicePixelRatio || 1), ph = h * (root.devicePixelRatio || 1), k = Math.min(1, Math.sqrt(max / (pw * ph)));
+        P.View.w = Math.max(320, Math.round(pw * k)); P.View.h = Math.max(180, Math.round(ph * k)); P.View.scale = w / 1920; P.View.L = { W, H, x, y, w, h, turned, safe };
+        body.classList.toggle('small', touch && w < 960); P.View.fns.forEach((f) => f(P.View.w, P.View.h));
       };
-      root.addEventListener('resize', fit); fit(); P.View.fit = fit;
+      root.addEventListener('resize', fit); root.addEventListener('orientationchange', () => { setTimeout(fit, 120); setTimeout(fit, 500); }); Input.on('device', fit); fit(); P.View.fit = fit;
     },
   };
 
@@ -192,18 +209,20 @@
      Show that to the player ("press any key or click for fullscreen"). */
   let armed = false;
   P.Fullscreen = {
-    get active() { return !!root.document?.fullscreenElement; }, get armed() { return armed; },
+    get active() { return !!(root.document?.fullscreenElement ?? root.document?.webkitFullscreenElement); }, get armed() { return armed; },
+    get able() { const d = root.document; return !!(d?.fullscreenEnabled ?? d?.webkitFullscreenEnabled); }, // no iPhone has it
     async toggle() {
       const d = root.document; armed = false;
-      if (d.fullscreenElement) { try { await d.exitFullscreen(); } catch {} return 'off'; }
-      try { await d.documentElement.requestFullscreen({ navigationUI: 'hide' }); return 'on'; } catch { if (root.navigator.userActivation?.isActive) return 'refused'; armed = true; return 'armed'; }
+      if (P.Fullscreen.active) { try { await (d.exitFullscreen ?? d.webkitExitFullscreen).call(d); } catch {} return 'off'; }
+      try { const e = d.documentElement; await (e.requestFullscreen ?? e.webkitRequestFullscreen).call(e, { navigationUI: 'hide' }); if (Input.device === 'touch') root.screen?.orientation?.lock?.('landscape').catch(() => {}); return 'on'; } catch { if (root.navigator.userActivation?.isActive) return 'refused'; armed = true; return 'armed'; }
     },
     disarm() { armed = false; },
   };
   if (root.document) for (const ev of ['keydown', 'pointerdown']) root.addEventListener(ev, () => { if (armed) P.Fullscreen.toggle().then((r) => { if (r !== 'on') { armed = false; P.Fullscreen.onrefuse?.(); } }); });
 
   /* ---------------------------------------------------------------- glyphs: a prompt that always shows the active device
-     P.glyph('a') -> HTML holding both the keyboard and the gamepad drawing; body[data-device] decides which one is visible. */
+     P.glyph('a') -> HTML holding the keyboard, the gamepad and the touch drawing; body[data-device] decides which one is visible.
+     The touch drawings differ per game: P.touchGlyphs = { a: '<svg..>', move: .. }, set before the menus are built. */
   const KB = { a: 'Space', b: 'Esc', x: 'X', y: 'C', start: 'Esc', lb: 'Q', rb: 'E', ok: 'Enter' };
   const cross = (d) => `<svg viewBox="0 0 40 40"><path class="gd" d="M15 4h10v11h11v10H25v11H15V25H4V15h11z"/>${{ left: '<path class="gh" d="M4 15h11v10H4z"/>', right: '<path class="gh" d="M25 15h11v10H25z"/>', up: '<path class="gh" d="M15 4h10v11H15z"/>', down: '<path class="gh" d="M15 25h10v11H15z"/>', all: '<path class="gh" d="M4 15h11v10H4zM25 15h11v10H25zM15 4h10v11H15zM15 25h10v11H15z"/>', x: '<path class="gh" d="M4 15h11v10H4zM25 15h11v10H25z"/>' }[d] ?? ''}</svg>`;
   P.glyph = function (a, kb) {
@@ -218,7 +237,8 @@
       pad = face ? `<b class="pd face face-${n}">${n.toUpperCase()}</b>` : `<b class="pd pill">${{ start: 'Start', select: 'Select', lb: 'LB', rb: 'RB' }[n] ?? n}</b>`;
       key = `<b class="kb"><kbd>${kb ?? KB[a] ?? a}</kbd></b>`;
     }
-    return `<span class="gl">${key}${pad}</span>`;
+    const tg = P.touchGlyphs ?? {}, tc = tg[a] ?? tg[a.split('-')[0]] ?? '';
+    return `<span class="gl">${key}${pad}<b class="tc">${tc}</b></span>`;
   };
   if (root.document) { const set = (d) => { if (root.document.body) root.document.body.dataset.device = d; }; Input.on('device', set); root.document.addEventListener('DOMContentLoaded', () => set(Input.device)); if (root.document.body) set(Input.device); }
 
@@ -227,9 +247,9 @@
      Menu.show(el, { on:{act(el, value)}, back(), focus:'act' }); feed it Input.menu() once per frame through Menu.input(list).
      Mouse hover focuses, click activates. Menu.sound(kind) is called with move|ok|back|change|error. */
   const Menu = (P.Menu = {
-    el: null, cur: null, on: {}, back: null, sound: () => {}, locked: false,
+    el: null, cur: null, on: {}, back: null, sound: () => {}, locked: false, onshow: null,
     items() { return Menu.el ? [...Menu.el.querySelectorAll('[data-act]')].filter((e) => e.offsetParent !== null && !e.hasAttribute('disabled')) : []; },
-    show(el, { on = {}, back = null, focus = null } = {}) { Menu.focus(null); Menu.el = el; Menu.on = on; Menu.back = back; Input.flush(); if (el) { const it = Menu.items(); Menu.focus(it.find((e) => e.dataset.act === focus || e.dataset.id === focus) ?? it.find((e) => e.hasAttribute('data-first')) ?? it[0] ?? null); } },
+    show(el, { on = {}, back = null, focus = null } = {}) { Menu.focus(null); Menu.el = el; Menu.on = on; Menu.back = back; Input.flush(); if (el) { const it = Menu.items(); Menu.focus(it.find((e) => e.dataset.act === focus || e.dataset.id === focus) ?? it.find((e) => e.hasAttribute('data-first')) ?? it[0] ?? null); } Menu.onshow?.(el); },
     hide() { Menu.show(null); },
     focus(e, loud) { if (Menu.cur === e) return; Menu.cur?.classList.remove('focus'); Menu.cur = e; if (e) { e.classList.add('focus'); const sc = e.closest('[data-scroll]'); if (sc) e.scrollIntoView({ block: 'nearest' }); if (loud) Menu.sound('move'); Menu.onfocus?.(e); } },
     move(d) {
@@ -259,10 +279,10 @@
   if (root.document) {
     const hit = (e) => { const t = e.target.closest?.('[data-act]'); return t && Menu.el?.contains(t) ? t : null; };
     let mx = -1, my = -1, drag = null;
-    const slide = (el, x) => { const tr = el.querySelector('[data-track]') ?? el, r = tr.getBoundingClientRect(), a = +el.dataset.min || 0, b = +(el.dataset.max ?? 10), st = +el.dataset.step || 1, v = clamp(Math.round((a + ((x - r.left) / r.width) * (b - a)) / st) * st, a, b); if (v !== +el.dataset.value) Menu.set(el, v); };
-    root.addEventListener('pointermove', (e) => { if (drag) return slide(drag, e.clientX); if (Math.abs(e.clientX - mx) + Math.abs(e.clientY - my) < 3) return; mx = e.clientX; my = e.clientY; root.document.body?.classList.remove('nomouse'); const t = hit(e); if (t) Menu.focus(t, true); });
-    root.addEventListener('pointerdown', (e) => { const t = hit(e); if (!t || e.button) return; Menu.focus(t); if (t.dataset.kind === 'slider') { drag = t; slide(t, e.clientX); } });
-    root.addEventListener('pointerup', () => { drag = null; });
+    const slide = (el, ev) => { const tr = el.querySelector('[data-track]') ?? el, r = tr.getBoundingClientRect(), a = +el.dataset.min || 0, b = +(el.dataset.max ?? 10), st = +el.dataset.step || 1, q = P.View.L?.turned ? (ev.clientY - r.top) / r.height : (ev.clientX - r.left) / r.width, v = clamp(Math.round((a + q * (b - a)) / st) * st, a, b); if (v !== +el.dataset.value) Menu.set(el, v); };
+    root.addEventListener('pointermove', (e) => { if (drag) return slide(drag, e); if (e.pointerType === 'touch') return; if (Math.abs(e.clientX - mx) + Math.abs(e.clientY - my) < 3) return; mx = e.clientX; my = e.clientY; root.document.body?.classList.remove('nomouse'); const t = hit(e); if (t) Menu.focus(t, true); });
+    root.addEventListener('pointerdown', (e) => { const t = hit(e); if (!t || e.button) return; Menu.focus(t); if (t.dataset.kind === 'slider') { drag = t; slide(t, e); } });
+    for (const ev of ['pointerup', 'pointercancel']) root.addEventListener(ev, () => { drag = null; });
     root.addEventListener('click', (e) => { const t = hit(e); if (t && t.dataset.kind !== 'slider') { mx = e.clientX; my = e.clientY; Menu.press(t); } });
     const hideMouse = () => root.document.body?.classList.add('nomouse'); Input.on('anykey', hideMouse); Input.on('pad', hideMouse);
   }

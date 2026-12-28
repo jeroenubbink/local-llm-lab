@@ -6,7 +6,7 @@ A platformer in four levels. Pim, the smallest courier of the Harbour Post, carr
 the rooftops, through the kite farms and a drowned arcade, up to the lighthouse where the storm lives.
 
 ## Start
-Open `index.html` in a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet needed.
+Open `index.html` in Firefox or a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet needed.
 
 The game asks for **one key press or mouse click** first. Browsers only switch sound on after that, and a controller button does
 not count as one. After that you can play with the controller alone.
@@ -24,6 +24,10 @@ not count as one. After that you can play with the controller alone.
 | Sound on or off | M | volumes in Settings |
 
 Controllers can be connected at any moment. If one drops out, the game pauses.
+
+**On a touch screen:** the left thumb walks (a small slide back turns round, a pull down drops through thin planks, under water it is a stick). The whole
+right side is the jump button: again in the air and hold to glide. The umbrella button swats, and the thumb can roll onto it in mid-jump. Jumps are
+forgiven a little more than with keys. How to open the game on a tablet is in the [README one folder up](../README.md#on-a-tablet-or-phone).
 
 ## How it plays
 - Hold jump longer to jump higher. Land on awnings, jellyfish and most enemies to bounce; hold jump to bounce higher.
@@ -57,5 +61,6 @@ node platformer/tests/levelcheck.mjs          # routes, postboxes, letters, fair
 node platformer/tests/stuck.mjs 1 2 3 4       # is there a way out of every place? (level 2 takes about 7 minutes)
 node platformer/tests/bot.mjs                 # the demo bot plays every level from every postbox
 node platformer/tests/tour.mjs 2              # pictures of a level along the bot's route
+TOUCH=1 GPU=1 LIMIT=300 Q="?level=1&skipgate=1&nostory=1" node tools/play.mjs platformer/index.html js:platformer/tests/touch-page.js "eval:F.run()"   # a level played with fingers
 ```
 Add `?skipgate=1&level=2&bot=1` to the address to watch the bot play a level.

@@ -5,13 +5,39 @@
 | **[Mothwane](maze/)** | A maze chase through six moonlit gardens. Open `maze/index.html`. |
 | **[A Letter for the Storm](platformer/)** | A platformer in four levels, with a storm that needs a letter. Open `platformer/index.html`. |
 
+`index.html` in this folder is a small start page with both games.
+
 ## Play
-Open the `index.html` of a game in a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet
+Open the `index.html` of a game in Firefox or a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet
 needed. Press one key or click once so the browser allows sound; after that, play with the keyboard or a controller.
 
 - **Mothwane:** steer with the arrow keys, WASD, D-pad or stick. Space or A is Flit, a burst through danger.
 - **A Letter for the Storm:** Space or A jumps, again in the air and hold to glide. X swats with the umbrella.
 - **Both:** Esc or Start pauses, F is fullscreen.
+
+## On a tablet or phone
+A tablet cannot open the files directly, so this computer has to hand them out over your own Wi-Fi:
+
+1. In this folder: `python3 -m http.server 8000`. Leave it running while the children play; Ctrl+C stops it.
+2. On the tablet, on the same Wi-Fi, open `http://<address of this computer>:8000`. `hostname -I` shows the address (the first one).
+3. If the page does not load, the firewall is in the way. With `ufw`, allow your own network only, for example
+   `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp` (and `sudo ufw delete allow from ...` with the same words to undo it).
+
+Touch controls appear by themselves. Good to know:
+- **Android:** the first tap switches to fullscreen and holds the screen sideways.
+- **iPhone and iPad:** Share, then *Add to Home Screen*. Started from that icon there are no browser bars. An iPhone has no other way to get rid of them.
+  The silent switch also silences the games.
+- **Upright phone or locked rotation:** the picture turns by itself, just hold the phone sideways.
+- **Small children:** *Guided Access* (iPad, iPhone) or *app pinning* (Android) keeps them inside the game.
+- **Settings** has button size and left-handed; *Mothwane* also has arrows instead of swiping. *Gentle night* and *A little help* make the games easier.
+- `?touch=1` behind the address shows the touch controls on a computer, with the mouse as a finger.
+
+| | Mothwane | A Letter for the Storm |
+|---|---|---|
+| Move | swipe anywhere; the finger may stay down | left thumb: two arrows that follow the thumb; under water a stick |
+| Main button | tap anywhere, or the feather: Flit | the whole right side: jump, again in the air and hold to glide |
+| Second button | | umbrella: swat. The thumb can roll onto it in mid-jump |
+| Down | | flick or pull the left thumb down: drop through thin planks |
 
 ## What makes them feel good
 **Forgiving in ways you do not notice**
@@ -48,10 +74,13 @@ git log has one commit per step.
 After a first round of play a second one followed the same evening: three pits without a way out were found and fixed, and the stutter
 in Firefox was measured and solved.
 
+The next day came the touch controls, after reading up on which touch games are praised for their controls and why (see `PROGRESS.md`).
+
 Tested so far: bots, automatic checks and screenshots, and on a real graphics card (1080p, 60 Hz) in Firefox and Brave: both games hold
-60 frames per second, with 0.1-0.3 % of the frames one beat late in Firefox. Still to be done by a person: a real controller, real
-fullscreen and listening to the sound.
+60 frames per second, with 0.1-0.3 % of the frames one beat late in Firefox. Touch was tested with
+simulated fingers in Brave, Firefox and WebKitGTK (a relative of Safari). Still to be done by a person: a real tablet and phone, a real
+controller, real fullscreen and listening to the sound.
 
 `PLAN.md` is the plan, `PROGRESS.md` the log with decisions and open points, and each game's `DESIGN.md` describes the design and the
-code. `tools/` holds the testers: `check.mjs` and `play.mjs` (run a page, press keys, take pictures), `firefox.mjs` (the same in Firefox, with
+code. `shared/` holds the page code both games use (`platform.js`, `touch.js`); each game has a copy. `tools/` holds the testers: `check.mjs` and `play.mjs` (run a page, press keys, take pictures), `firefox.mjs` (the same in Firefox, with
 frame times), `mazecheck.py` and `loudness.mjs`.

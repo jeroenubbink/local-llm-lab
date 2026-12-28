@@ -64,7 +64,7 @@ Chamber folk: accordion, plucked strings, clarinet, glockenspiel, upright bass, 
 underwater vibraphone (low-pass when submerged), 4 tense 7/8 or driving 4/4 that gains layers with height; boss: the theme in minor with drums, phase layers; ending: the theme, whole, warm.
 
 ## Architecture (classic scripts, no modules, works from file://)
-Global namespace `LS`. Load order: `platform.js, sim/level.js, levels/*.js, sim/physics.js, sim/hero.js, sim/ents.js, sim/boss.js, sim/camera.js, sim/sim.js, render/*.js (r0, r1, r2, r3, painter, r4, r5, render), actors/*.js, audio.js, ui.js, main.js`.
+Global namespace `LS`. Load order: `platform.js, touch.js, sim/level.js, levels/*.js, sim/physics.js, sim/hero.js, sim/ents.js, sim/boss.js, sim/camera.js, sim/sim.js, render/*.js (r0, r1, r2, r3, painter, r4, r5, render), actors/*.js, audio.js, ui.js, main.js`.
 `sim/*` and `levels/*` are pure (no DOM; run in node). Units: world px, y down, 64 px per tile. Fixed step 1/120 s; everything that moves has `px,py` for interpolation (cam too).
 
 **Level** `LS.Levels[i] = { id, name, theme:'harbour|farms|arcade|tower', par: seconds, map:[strings], ents:[{type, x, y, ...}] (tile units, x,y = cell; things stand on the bottom of that cell), regions:[{type,x,y,w,h,...}] tiles, signs, story }`.

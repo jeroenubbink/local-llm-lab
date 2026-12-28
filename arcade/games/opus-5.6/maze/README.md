@@ -6,7 +6,7 @@ A maze chase through six moonlit gardens. You are Luna, a small silver moth. Gat
 garden is whole again. Four Gloams, shadows that grew in the dark, hunt whatever glows.
 
 ## Start
-Open `index.html` in a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet needed.
+Open `index.html` in Firefox or a Chromium-based browser (Chrome, Chromium, Brave, Edge). No server, build step or internet needed.
 
 The game asks for **one key press or mouse click** first. Browsers only switch sound on after that, and a controller button does
 not count as one. After that you can play with the controller alone.
@@ -22,6 +22,10 @@ not count as one. After that you can play with the controller alone.
 | Sound on or off | M | volumes in Settings |
 
 Controllers can be connected at any moment. If one drops out, the game pauses.
+
+**On a touch screen:** swipe anywhere to steer. The swipe counts after a few millimetres, so do it early and leave the finger down if you like.
+Tap anywhere, or on the feather, to Flit. A small arrow beside Luna shows a turn that is still waiting for its opening. *Steer by: Arrows* in Settings
+gives four arrows instead. How to open the game on a tablet is in the [README one folder up](../README.md#on-a-tablet-or-phone).
 
 ## How it plays
 - **Press early.** Luna remembers a direction and takes it at the next opening. A press just after a crossing still counts. She
@@ -50,5 +54,6 @@ node maze/tests/movement.mjs            # turning, buffering, tunnels
 node maze/tests/export.mjs              # runs tools/mazecheck.py on all mazes
 node maze/tests/bots.mjs 500 novice     # clear rates per garden (novice, greedy, careful)
 node maze/tests/fairness.mjs            # could each death have been avoided?
+TOUCH=1 GPU=1 Q="?garden=1&skipgate=1" node tools/play.mjs maze/index.html js:maze/tests/touch-page.js "eval:W.swipes()" "eval:W.play()"   # sloppy swipes; a garden played by swiping
 ```
 After changing a maze or a material, run `node maze/tests/bake.mjs` to renew the pictures for browsers without WebGL2.

@@ -6,7 +6,7 @@
   const lvl = () => ({ done: false, letters: [false, false, false], swift: false, unruffled: false, time: 0, buttons: 0 });
   const store = Store.open('letter-for-the-storm', {
     v: 1, levels: [lvl(), lvl(), lvl(), lvl()], seen: {}, last: 0, ended: false, resume: null,
-    settings: { music: 0.8, sfx: 0.8, shake: true, reduced: false, rumble: true, hearts8: false, nopit: false, slow: false, longglide: false },
+    settings: { music: 0.8, sfx: 0.8, shake: true, reduced: false, rumble: true, hearts8: false, nopit: false, slow: false, longglide: false, buttons: 'Normal', lefty: false }, // the last two: touch only
   });
   const set = store.data.settings;
   const G = (LS.Game = { store, S: null, state: 'boot', level: 0, bot: Q.has('bot'), muted: Q.has('mute'), hold: 0, grace: 0, pending: null, time: 0, card: null });
@@ -62,7 +62,7 @@
     if (G.hold > 0) { G.hold -= DT; if (inp.pressed.a || inp.pressed.x) G.late = { ...G.late, ...inp.pressed }; if (inp.released.a) G.lateUp = true; return; }
     if (G.late) { inp.pressed = { ...G.late, ...inp.pressed }; G.late = null; } if (G.lateUp) { inp.released = { ...inp.released, a: true }; G.lateUp = false; }
     if (G.bot && LS.Bot && !G.reading) { G.botPlayer ??= LS.Bot.create ? LS.Bot.create(S, Q.get('bot')) : LS.Bot; inp = G.botPlayer.think?.(S) ?? inp; } // only for steps the sim really takes: the routes are recorded step by step
-    S.step(inp);
+    S.assist.touch = Input.device === 'touch'; S.cam.low = Math.min(150, Math.max(0, P.Touch.covered() - 140)); S.step(inp);
     if (S.events.length) { const ev = S.events.splice(0); for (const e of ev) handle(e, S); }
     if (S.phase === 'exit' && !G.pending) G.pending = { fn: finished, t: 1.5 };
     if (G.state !== 'play') return false;
@@ -110,6 +110,9 @@
       call(LS.Render, 'resize', w, h); };
     G.renderer = call(LS.Render, 'init', canvas) ?? 'none'; View.onresize(size); size(View.w, View.h); call(LS.Actors, 'init');
     LS.UI.init(G);
+    P.Touch.init({ state: () => (G.state === 'play' ? (G.reading ? 'tap' : 'play') : G.state === 'gate' ? 'gate' : 'menu'), move: () => (G.S?.hero.inWater ? 'stick' : 'arrows'),
+      buttons: [{ id: 'a', r: 0.62, x: 0.62, y: 0.62, svg: LS.UI.jumpButton }, { id: 'x', r: 0.47, x: 1.86, y: 0.5, svg: LS.UI.swatButton }], size: () => ({ Small: 0.82, Normal: 1, Large: 1.2 })[set.buttons] ?? 1, lefty: () => set.lefty, pause: () => G.pause(), layout: LS.UI.touchLayout,
+      pull: (d) => { const S = G.S, h = S?.hero; if (d === 'down' && h?.onGround && !h.inWater && (h.ride || LS.Phys.groundUnder(S, h.x, h.y, h.w) === 'oneway')) Input.poke('a'); } }); // pulling the thumb down is enough to drop through a thin platform
     const ac = Sound.init(); if (ac) call(LS.Audio, 'init', ac, Sound.musicBus, Sound.sfxBus);
     G.applySettings();
     Sound.on((ready) => { LS.UI.sound(ready); if (ready && G.state === 'gate') G.title(); });

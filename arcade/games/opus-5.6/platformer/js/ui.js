@@ -8,6 +8,17 @@
   const NAMES = ['Tin Roof Morning', 'The Kite Farms', 'The Drowned Arcade', 'The Long Stair'];
   const STAMP = [['Delivered', 'Reach the end'], ['Lost Post', 'Find the three lost letters'], ['Swift', 'Be there within '], ['Unruffled', 'Never run out of hearts']];
 
+  /* ---------- touch: the same little drawings on the buttons and in every prompt */
+  const UMB = '<path class="u" d="M20 7C10 7 4 14 3 21q3-3 6 0 3-3 5.500 0 2.500-3 5.500 0 3-3 5.500 0 2.500-3 5.500 0 3-3 6 0C36 14 30 7 20 7z"/><path class="l" d="M20 4v3M20 20v11q0 4 4 4t4-4"/>';
+  const TI = {
+    jump: '<path class="u" d="M20 5l13 14h-7v7H14v-7H7z"/><path class="l" d="M11 34h18"/>', glide: UMB, swim: '<path class="l" d="M4 14q5-5 10 0t10 0 10 0M4 24q5-5 10 0t10 0 10 0"/><path class="u" d="M20 2l6 7H14z"/>',
+    swat: '<g transform="rotate(40 20 20)"><path class="u" d="M20-1q7 9 5.500 21h-11Q13 8 20-1z"/><path class="l" d="M20 20v13q0 4.500 4.500 4.500T29 33"/></g><path class="l" d="M5 22Q5 9 16 4M11 27q-2-9 4-14"/>',
+    pad: (l, r) => `<rect class="p" x="1" y="10" width="38" height="20" rx="10"/><path class="${l ? 'u' : 'v'}" d="M6 20l8-6v12z"/><path class="${r ? 'u' : 'v'}" d="M34 20l-8-6v12z"/>`,
+    down: '<rect class="p" x="1" y="3" width="38" height="17" rx="8.500"/><path class="l" d="M20 9v20"/><path class="u" d="M20 38l-8-10h16z"/>', stick: '<circle class="p" cx="20" cy="20" r="17"/><path class="u" d="M20 5l4 5h-8zM20 35l4-5h-8zM5 20l5-4v8zM35 20l-5-4v8z"/><circle class="u" cx="20" cy="20" r="4.500"/>', tap: '<path class="u" d="M15 34l-5-6q-2-3 1-4 2 0 4 2V11q0-3 2.500-3t2.500 3v8l8 2q4 1 3 5l-2 8z"/><path class="l" d="M10 10q-1-6 7-7 8 0 8 7"/>', pause: '<circle class="p" cx="20" cy="20" r="17"/><path class="l" d="M15 14v12M25 14v12"/>',
+  };
+  const ti = (k, round) => `<svg class="ti" viewBox="${round ? '-7 -7 54 54' : '0 0 40 40'}">${round ? '<circle class="p" cx="20" cy="20" r="25"/>' : ''}${k}</svg>`;
+  P.touchGlyphs = { a: ti(TI.jump, true), x: ti(TI.swat, true), move: ti(TI.stick), 'move-x': ti(TI.pad(1, 1)), left: ti(TI.pad(1, 0)), right: ti(TI.pad(0, 1)), down: ti(TI.down), up: ti(TI.stick), ok: ti(TI.tap), b: '', start: ti(TI.pause) };
+
   /* ---------- the story */
   const CARDS = {
     intro1: ['The storm had been sitting on the lighthouse for a hundred days.', 'Nobody knew why. Everybody had an opinion.'],
@@ -67,14 +78,17 @@
   const foot = (...p) => `<div class="foot">${p.map(([g, t]) => `<span>${g}${t}</span>`).join('')}</div>`, FT = () => foot([glyph('move'), 'Choose'], [glyph('ok'), 'Confirm'], [glyph('b'), 'Back']);
   const rich = (t) => String(t ?? '').replace(/\{key:(\w+)\}/g, (m, k) => ({ move: glyph('move-x'), jump: glyph('a'), swat: glyph('x'), down: glyph('down'), up: glyph('up'), swim: glyph('move') }[k] ?? glyph(k)));
 
-  const UI = (LS.UI = { current: '' }); let G, hud = {}, busy = false, gateHits = 0, toastT = 0, story = null, results = null, L = {}, signEl, signId = null;
+  const choice = (act, label, v, list) => `<div class="item row if-touch" data-act="${act}" data-kind="choice" data-options="${list.join('|')}" data-value="${v}"><span>${label}</span><em data-out>${v}</em></div>`; // touch only
+  const UI = (LS.UI = { current: '', jumpButton: ['jump', 'glide', 'swim'].map((k) => `<svg class="ti i-${k}" viewBox="0 0 40 40">${TI[k]}</svg>`).join(''), swatButton: ti(TI.swat) });
+  UI.touchLayout = function ({ scale, pause, L }) { const over = (L.x + L.w - (pause.x - pause.r - 8)) / scale; document.body.style.setProperty('--rgap', Math.max(34, over).toFixed(0) + 'px'); }; // the letters make room for the pause button
+  let G, hud = {}, busy = false, gateHits = 0, toastT = 0, story = null, results = null, L = {}, signEl, signId = null;
 
   UI.init = function (game) {
     G = game; const root = document.documentElement.style; root.setProperty('--paper', paper('#f7ecd3', 1, 11)); root.setProperty('--kraft', paper('#d8b27c', 1.5, 23)); root.setProperty('--sea', paper('#bcd9d2', 1, 5));
     $('#ui').innerHTML = `
     <div id="hud"><div class="tl"><div id="h-hearts"></div><div class="cnt">${brass}<b id="h-btn">0</b><i id="h-more"></i></div></div>
       <div class="tr"><div id="h-letters">${env + env + env}</div></div><div id="h-air"><b>Air!</b><span>Swim up, or into a glowing bell</span></div><div id="h-boss"><b>Bront</b><div></div></div><div id="sign"></div><div id="caption"></div></div>
-    <section class="scr shade" id="s-gate"><div class="envl"><div class="air"></div><div class="stampbox">${stamp(0, 0, true)}</div>${postmark('TIN ROOF', '1 KEY', 'g')}<h1>Press any key, or click</h1><p class="why">Browsers only turn the sound on after a key press or a mouse click. A controller button does not count, however politely you press it. So we ask once. After that, play with whatever you like.</p><p class="padnote"></p></div></section>
+    <section class="scr shade" id="s-gate"><div class="envl"><div class="air"></div><div class="stampbox">${stamp(0, 0, true)}</div>${postmark('TIN ROOF', Input.device === 'touch' ? '1 TAP' : '1 KEY', 'g')}<h1><span class="if-key">Press any key, or click</span><span class="if-touch">Tap to set out</span></h1><p class="why"><span class="if-key">Browsers only turn the sound on after a key press or a mouse click. A controller button does not count, however politely you press it. So we ask once. After that, play with whatever you like.</span><span class="if-touch">Hold the screen sideways. Left thumb walks, right thumb jumps.</span></p><p class="padnote"></p></div></section>
     <section class="scr" id="s-title"><h1 class="logo"><small>A Letter</small><i>for the</i><b>Storm</b></h1><nav class="menu tag" id="m-title"></nav>${foot([glyph('move'), 'Choose'], [glyph('ok'), 'Confirm'], ['<span class="gl kbonly"><kbd>F</kbd></span>', '<span class="kbonly">Fullscreen</span>'])}</section>
     <section class="scr" id="s-map"></section>
     <section class="scr shade" id="s-settings"><div class="sheet"><div class="air"></div><h2>Settings</h2><div class="set"></div></div>${FT()}</section>
@@ -84,13 +98,13 @@
     <section class="scr shade" id="s-resume"><div class="sheet small"><div class="air"></div><h2 class="rn"></h2><p class="lead">You left your bag at a postbox along the way.</p><nav class="menu">${item('cp', 'Go on from the postbox', 'data-first')}${item('start', 'From the beginning')}</nav></div></section>
     <section class="scr shade" id="s-pause"><div class="sheet small"><div class="air"></div><h2>Tea break</h2><p class="lead why2"></p><nav class="menu">${item('resume', 'Go on', 'data-first')}${item('cp', 'Back to the last postbox')}${item('howto', "Courier's handbook")}${item('settings', 'Settings')}${item('map', 'Leave for the map')}</nav></div></section>
     <section class="scr shade" id="s-results"></section>
-    <section class="scr" id="s-story"><canvas id="cardcv" width="1920" height="1080"></canvas><div class="strip"></div><div class="thel"></div><div class="skip"><svg viewBox="-20 -20 40 40"><circle r="16" pathLength="100"/></svg>${glyph('b')} Hold to skip</div><div class="cont">${glyph('ok')}</div></section>
-    <div id="letter"><div class="thel on"></div><div class="cont on">${glyph('ok')}</div></div><div id="intro"></div><div id="curtain"></div><div id="toast"></div><div id="nosound"><i></i>Sound is still off. Press any key or click once.</div>`;
+    <section class="scr" id="s-story"><canvas id="cardcv" width="1920" height="1080"></canvas><div class="strip"></div><div class="thel"></div><div class="skip"><svg viewBox="-20 -20 40 40"><circle r="16" pathLength="100"/></svg>${glyph('b')} <span class="if-key">Hold to skip</span><span class="if-touch">Skip</span></div><div class="cont">${glyph('ok')}</div></section>
+    <div id="letter"><div class="thel on"></div><div class="cont on">${glyph('ok')}</div></div><div id="intro"></div><div id="curtain"></div><div id="toast"></div><div id="nosound"><i></i>Sound is still off. <span class="if-key">&nbsp;Press any key or click once.</span><span class="if-touch">&nbsp;Tap once.</span></div>`;
     hud = { root: $('#hud'), hearts: $('#h-hearts'), btn: $('#h-btn'), more: $('#h-more'), letters: $$('#h-letters svg'), air: $('#h-air'), boss: $('#h-boss') }; signEl = $('#sign');
     Menu.sound = (k) => LS.Audio?.ui?.(k === 'change' ? 'move' : k);
     Menu.onstart = () => { if (G.state === 'pause' && UI.current === 'pause') { G.resume(); return true; } if (Menu.cur) { Menu.press(Menu.cur); return true; } };
     for (const ev of ['keydown', 'pointerdown']) window.addEventListener(ev, () => { if (G.state === 'gate') setTimeout(() => G.state === 'gate' && G.title(), 500); });
-    window.addEventListener('click', () => { if (G.state === 'story' && story) advance(); });
+    window.addEventListener('click', (e) => { if (G.state !== 'story' || !story) return; if (e.target.closest?.('.skip') && Input.device === 'touch') return skipStory(); advance(); });
   };
 
   /* ---------- screens */
@@ -110,12 +124,13 @@
     $('#s-map').innerHTML = `<div class="mapart">${mapSVG(open)}</div>${NODE.map(([x, y], i) => `<button class="node${i < open ? '' : ' locked'}${d.levels[i].done ? ' done' : ''}" style="left:${x}px;top:${y}px" data-act="lv" data-id="${i}"><b>${i + 1}</b></button>`).join('')}
       <div class="maptitle"><h2>The round</h2><p>${G.total()} of 16 stamps</p></div><aside class="album"></aside>${foot([glyph('move'), 'Choose'], [glyph('ok'), 'Set out'], [glyph('b'), 'Title'])}`;
     Menu.onfocus = (e) => { if (e.dataset.act === 'lv') album(+e.dataset.id, +e.dataset.id < open); };
-    show('map', { focus: String(cur), back: () => { Menu.onfocus = null; UI.curtain(() => G.title()); }, on: { lv: (e, id) => { const i = +id, r = d.resume; if (r && r.level === i && r.cp > 0) { $('.rn').textContent = LS.Levels[i]?.name ?? NAMES[i]; show('resume', { back: () => map(i), on: { cp: () => G.start(i, { resume: r }), start: () => G.start(i) } }); } else G.start(i); } } });
+    show('map', { focus: String(cur), back: () => { Menu.onfocus = null; UI.curtain(() => G.title()); }, on: { go: () => press(+$('.node.sel').dataset.id), lv: (e, id) => { if (!P.Touch.fresh || Input.device !== 'touch') press(+id); } } }); // touch: the first tap on a place shows its page of the album, the second (or the button there) goes
+    function press(i) { const r = d.resume; if (r && r.level === i && r.cp > 0) { $('.rn').textContent = LS.Levels[i]?.name ?? NAMES[i]; show('resume', { back: () => map(i), on: { cp: () => G.start(i, { resume: r }), start: () => G.start(i) } }); } else G.start(i); }
     album(cur, true);
   }
   function album(i, open) {
     const d = G.store.data.levels[i], s = G.stamps(i), Lv = LS.Levels?.[i], par = Lv?.par ?? 0; $$('.node').forEach((n) => n.classList.toggle('sel', +n.dataset.id === i));
-    $('.album').innerHTML = `<div class="air"></div><small>No. ${i + 1}</small><h3>${open ? Lv?.name ?? NAMES[i] : 'Not on the round yet'}</h3><p>${open ? TAG[i] : 'Finish the place before it.'}</p><div class="grid">${[0, 1, 2, 3].map((k) => `<div>${stamp(i, k, s[k])}<q>${k === 2 ? STAMP[2][1] + clock(par) : STAMP[k][1]}${k === 1 && !s[1] && d.letters.some(Boolean) ? ` (${d.letters.filter(Boolean).length} of 3)` : ''}</q></div>`).join('')}</div>${d.done ? `<div class="bestt">Best time <b>${clock(d.time)}</b></div>` : ''}`;
+    $('.album').innerHTML = `<div class="air"></div><small>No. ${i + 1}</small><h3>${open ? Lv?.name ?? NAMES[i] : 'Not on the round yet'}</h3><p>${open ? TAG[i] : 'Finish the place before it.'}</p><div class="grid">${[0, 1, 2, 3].map((k) => `<div>${stamp(i, k, s[k])}<q>${k === 2 ? STAMP[2][1] + clock(par) : STAMP[k][1]}${k === 1 && !s[1] && d.letters.some(Boolean) ? ` (${d.letters.filter(Boolean).length} of 3)` : ''}</q></div>`).join('')}</div>${d.done ? `<div class="bestt">Best time <b>${clock(d.time)}</b></div>` : ''}${open ? '<button class="item if-touch setout" data-act="go"><span>Set out</span></button>' : ''}`;
   }
   function mapSVG(open) {
     const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="fl g1" d="M0 0c-16-2-20-16-11-24-3-12 8-20 14-14 10-4 17 8 11 16 8 8 0 22-14 22z"/><path d="M1 0v13"/></g>`, house = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="fl wall" d="M0 0h44v30H0z"/><path class="fl ${c}" d="M-6 2l28-24L50 2z"/><path class="fl dk" d="M17 12h10v18H17z"/><path d="M33-10v-14h7v20"/></g>`, mill = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="fl wall" d="M-14 60L-9 0H9l5 60z"/><path class="fl red" d="M-11 0q11-18 22 0z"/><path d="M0-3l34-20-6-10zM0-3l-34 20 6 10zM0-3l-20-34-10 6zM0-3l20 34 10-6z" class="fl sail"/></g>`, wave = (x, y, w = 60) => `<path class="wv" d="M${x} ${y}q${w / 8}-9 ${w / 4} 0t${w / 4} 0 ${w / 4} 0 ${w / 4} 0"/>`;
@@ -136,9 +151,9 @@
       </g><path class="route" d="M300 760C420 700 420 560 520 530S620 520 660 470"/><path class="route${open > 2 ? '' : ' off'}" d="M660 470C780 480 900 560 900 640S960 740 1010 770"/><path class="route${open > 3 ? '' : ' off'}" d="M1010 770C1130 760 1190 690 1180 600S1130 520 1138 452"/></svg>`;
   }
   function settings(back, focus) {
-    const s = G.store.data.settings, v = (x) => Math.round(x * 10); $('.set').innerHTML = `<nav class="menu">${slider('music', 'Music', v(s.music))}${slider('sfx', 'Effects', v(s.sfx))}<div class="item row" data-act="full"><span>Fullscreen</span><em class="fs">${P.Fullscreen.active ? 'On' : 'Off'}</em></div>${toggle('shake', 'Screen shake', s.shake)}${toggle('reduced', 'Calm screen', s.reduced, 'No flashes, less movement')}${toggle('rumble', 'Controller rumble', s.rumble)}${item('help', 'A little help')}${item('erase', 'Empty the album')}${item('back', 'Done')}</nav>`;
+    const s = G.store.data.settings, v = (x) => Math.round(x * 10); $('.set').innerHTML = `<nav class="menu">${slider('music', 'Music', v(s.music))}${slider('sfx', 'Effects', v(s.sfx))}${P.Fullscreen.able ? `<div class="item row" data-act="full"><span>Fullscreen</span><em class="fs">${P.Fullscreen.active ? 'On' : 'Off'}</em></div>` : ''}${choice('buttons', 'Buttons', s.buttons, ['Normal', 'Large', 'Small'])}${toggle('lefty', 'Left-handed', s.lefty).replace('item row', 'item row if-touch')}${toggle('shake', 'Screen shake', s.shake)}${toggle('reduced', 'Calm screen', s.reduced, 'No flashes, less movement')}${toggle('rumble', '<span class="if-key">Controller rumble</span><span class="if-touch">Buzz along</span>', s.rumble).replace('item row', 'item row' + (navigator.vibrate ? '' : ' if-key'))}${item('help', 'A little help')}${item('erase', 'Empty the album')}${item('back', 'Done')}</nav>`;
     $$('.set [data-kind]').forEach((e) => Menu.paint(e, e.dataset.value)); const b = (k) => (e, x) => { s[k] = x === '1'; G.applySettings(); }, again = (f) => () => settings(back, f);
-    show('settings', { focus, back, on: { back, music: (e, x) => { s.music = x / 10; G.applySettings(); }, sfx: (e, x) => { s.sfx = x / 10; G.applySettings(); LS.Audio?.ui?.('ok'); }, full: () => G.fullscreen(), shake: b('shake'), reduced: b('reduced'), rumble: (e, x) => { b('rumble')(e, x); Input.rumble(0.6, 0.6, 200); }, help: () => help(again('help')), erase: () => show('erase', { back: again('erase'), on: { no: again('erase'), yes: () => { G.store.reset(); location.reload(); } } }) } });
+    show('settings', { focus, back, on: { back, music: (e, x) => { s.music = x / 10; G.applySettings(); }, sfx: (e, x) => { s.sfx = x / 10; G.applySettings(); LS.Audio?.ui?.('ok'); }, full: () => G.fullscreen(), buttons: (e, x) => { s.buttons = x; G.applySettings(); P.Touch.layout(); }, lefty: (e, x) => { b('lefty')(e, x); P.Touch.layout(); }, shake: b('shake'), reduced: b('reduced'), rumble: (e, x) => { b('rumble')(e, x); Input.rumble(0.6, 0.6, 200); }, help: () => help(again('help')), erase: () => show('erase', { back: again('erase'), on: { no: again('erase'), yes: () => { G.store.reset(); location.reload(); } } }) } });
   }
   function help(back) {
     const s = G.store.data.settings, b = (k) => (e, x) => { s[k] = x === '1'; G.applySettings(); }; $('.set2').innerHTML = `<nav class="menu">${toggle('hearts8', 'Eight hearts', s.hearts8, 'Instead of four')}${toggle('nopit', 'Falling is free', s.nopit, 'Pits and thorns put you back, but cost no heart')}${toggle('slow', 'Slower weather', s.slow, 'The whole game runs at 80% speed')}${toggle('longglide', 'Bigger umbrella', s.longglide, 'You sink more slowly when you glide')}${item('back', 'Done')}</nav>${G.S ? '<p class="note">Hearts, falling and umbrella change the next time you enter a place.</p>' : ''}`;
@@ -146,12 +161,12 @@
   }
   function howto(back) {
     const c = (g, t, d) => `<div><div class="pic">${g}</div><b>${t}</b><p>${d}</p></div>`;
-    $('.how').innerHTML = `<div class="g6">${c(glyph('move-x'), 'Run', 'The stick works too.')}${c(glyph('a'), 'Jump', 'Hold it longer to jump higher.')}${c(glyph('a') + '<u>again, hold</u>', 'Glide', 'Press jump again in the air and hold. Wind will carry you.')}${c(glyph('x'), 'Swat', 'Swing the umbrella at crabs, bells, levers, and anything thrown at you.')}${c(glyph('a') + '<u>hold</u>', 'Bounce', 'Land on awnings, jellies and most enemies. Hold jump to go higher.')}${c(glyph('move'), 'Swim', `Any direction. ${glyph('a')} is a strong stroke. The bubbles around you are your air.`)}</div>
+    $('.how').innerHTML = `<div class="g6">${c(glyph('move-x'), 'Run', '<span class="if-key">The stick works too.</span><span class="if-touch">Left thumb. Slide it back to turn round, pull it down to drop through thin planks.</span>')}${c(glyph('a'), 'Jump', '<span class="if-touch">The whole right side is this button. </span>Hold it longer to jump higher.')}${c(glyph('a') + '<u>again, hold</u>', 'Glide', 'Press jump again in the air and hold. Wind will carry you.')}${c(glyph('x'), 'Swat', 'Swing the umbrella at crabs, bells, levers, and anything thrown at you.<span class="if-touch"> Your thumb can roll onto it in mid-jump.</span>')}${c(glyph('a') + '<u>hold</u>', 'Bounce', 'Land on awnings, jellies and most enemies. Hold jump to go higher.')}${c(glyph('move'), 'Swim', `Any direction. ${glyph('a')} is a strong stroke. The bubbles around you are your air.`)}</div>
       <div class="g3"><div>${env}<p>Three <b>lost letters</b> are hidden in every place.</p></div><div>${brass}<p>Fifty <b>buttons</b> sew on one more heart.</p></div><div>${seal}<p>A <b>postbox</b> remembers you. Out of hearts, you wake up there.</p></div></div><nav class="menu">${item('back', 'Done', 'data-first')}</nav>`;
     show('howto', { back, on: { back } });
   }
   function pause(why) {
-    $('.why2').textContent = why === 'pad' ? 'The controller lost its connection. Reconnect it, or use the keyboard.' : why === 'blur' ? 'You looked away, so the weather is waiting.' : LS.Levels?.[G.level]?.name ?? ''; const again = (f) => () => menu(f); menu();
+    $('.why2').textContent = why === 'pad' ? (Input.device === 'touch' ? 'The controller lost its connection. The screen works too.' : 'The controller lost its connection. Reconnect it, or use the keyboard.') : why === 'blur' ? 'You looked away, so the weather is waiting.' : LS.Levels?.[G.level]?.name ?? ''; const again = (f) => () => menu(f); menu();
     function menu(focus) { show('pause', { focus, back: () => G.resume(), on: { resume: () => G.resume(), cp: () => { const S = G.S; G.start(G.level, { resume: { cp: S.checkpoint | 0, letters: [0, 1, 2].map((k) => !!S.letters?.[k]), buttons: S.buttons, time: S.playTime, deaths: S.deaths } }); }, howto: () => howto(again('howto')), settings: () => settings(again('settings')), map: () => UI.curtain(() => G.map(G.level)) } }); }
   }
   function showResults(d) {
@@ -180,8 +195,9 @@
     const s = story; if (!s) return; s.t += dt; const want = Math.min(s.lines.length, Math.floor((s.t - 0.5) / s.gap) + 1); while (s.n < want) s.lines[s.n++].classList.add('on'); $('.cont').classList.toggle('on', s.n >= s.lines.length && s.t > 0.8);
     const holding = Input.held('b') || Input.held('esc'); s.hold = holding ? s.hold + dt : Math.max(0, s.hold - dt * 3); $('.skip circle').style.strokeDasharray = `${Math.min(100, (s.hold / HOLD) * 100)} 100`; $('.skip').classList.toggle('on', s.t > 0.4 || s.hold > 0);
     const cv = $('#cardcv'), x = cv.getContext('2d'), id = s.cards[s.i]; if (LS.Actors?.card && !s.failed[id]) { try { x.save(); LS.Actors.card(x, id, s.t, 1920, 1080); x.restore(); } catch (e) { s.failed[id] = 1; console.error('[card ' + id + ']', e?.stack ?? e); } } else { x.fillStyle = '#23324a'; x.fillRect(0, 0, 1920, 1080); }
-    if (s.hold >= HOLD) { story = null; s.cards.forEach((c) => (G.store.data.seen[c] = 1)); s.then?.(); }
+    if (s.hold >= HOLD) skipStory();
   }
+  function skipStory() { const s = story; story = null; s.cards.forEach((c) => (G.store.data.seen[c] = 1)); s.then?.(); }
 
   /* the letter, read on the spot: called every simulation step while main.js has G.reading; returns the input for the sim */
   UI.reading = function (inp, dt) {
@@ -221,6 +237,8 @@
     put('hearts', h.hearts + '/' + h.maxHearts, () => (hud.hearts.innerHTML = Array.from({ length: h.maxHearts }, (_, i) => seal.replace('class="seal"', `class="seal${i < h.hearts ? '' : ' gone'}"`)).join(''))); hud.hearts.classList.toggle('low', h.hearts === 1);
     put('btn', S.buttons | 0, (v) => { hud.btn.textContent = v; hud.more.textContent = v < 50 ? '/ 50' : ''; }); put('let', [0, 1, 2].map((k) => +!!S.letters?.[k]).join(''), (v) => hud.letters.forEach((s, i) => s.classList.toggle('got', v[i] === '1')));
     put('air', !!h.inWater && (h.air ?? 1) < 0.3, (v) => hud.air.classList.toggle('on', v));
+    if (Input.device === 'touch') { const c = S.cam, z = c.zoom || 1; P.Touch.behind([[(h.x - c.x) * z + 960, (h.y - 45 - c.y) * z + 540]]); }
+    if (Input.device === 'touch') put('jump', h.inWater ? 'swim' : h.onGround || h.coyote > 0 ? 'jump' : 'glide', (v) => { const e = $('.t-a'); if (e) e.dataset.i = v; });
     const b = S.boss, bon = !!b && b.active && b.phase >= 1 && b.phase <= 3; put('boss', bon ? b.phase + ':' + (b.hits ?? b.hp ?? 0) : '', (v) => { hud.boss.classList.toggle('on', !!v); if (v) hud.boss.querySelector('div').innerHTML = [1, 2, 3].map((p) => `<span class="${p < b.phase ? 'past' : p === b.phase ? 'now' : ''}">${[0, 1, 2].map((k) => `<i class="${p < b.phase || (p === b.phase && k < (b.hits ?? 0)) ? 'f' : ''}"></i>`).join('')}</span>`).join(''); });
     // sign bubble over the sign in reach (S.sign); texts of a region go to the caption at the bottom
     const sg = S.sign && S.sign.type !== 'text' ? S.sign : null, sk = sg ? sg.uid ?? sg.x : null; if (sk !== signId) { signId = sk; if (sg) { signEl.innerHTML = `<div>${sg.boss ? glyph('a') + ' ' : ''}${rich(sg.text)}</div>`; UI.sign = { x: sg.x, y: sg.y }; } signEl.classList.toggle('on', !!sg && !!signEl.textContent.trim()); }

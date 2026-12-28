@@ -20,7 +20,11 @@
   function ridge(W, base, amp, seed, freq = 3) { const p = []; for (let x = 0; x <= W; x += 8) { const t = (x / W) * 6.28318; let y = 0; for (let k = 1; k <= 5; k++) y += Math.sin(t * Math.max(1, Math.round(k * freq / 2)) + H(k, seed) * 6.28) * (amp / (k * 1.25)) * (0.5 + H(k, seed, 2)); p.push([x, base + y * 0.7]); } return p; }
   const fillRidge = (g, p, HH, col) => { g.beginPath(); g.moveTo(0, HH); p.forEach((q) => g.lineTo(q[0], q[1])); g.lineTo(p[p.length - 1][0], HH); g.closePath(); g.fillStyle = Array.isArray(col) || (typeof col === 'string' && col[0] === '#') ? css(col) : col; g.fill(); };
   const rAt = (p, x) => p[U.clamp(Math.round(x / 8), 0, p.length - 1)][1];
-  function blur(src, px, res = 0.25) { const c = U.canvas(src.width * res, src.height * res), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.filter = `blur(${px * res}px)`; g.drawImage(src, 0, 0, c.width, c.height); g.filter = 'none'; c.lw = src.lw ?? src.width; c.lh = src.lh ?? src.height; return c; }
+  const hasFilter = 'filter' in CanvasRenderingContext2D.prototype && !/noblur/.test(location.search);
+  // Safari has no canvas filter: average seven shifted copies across, then down, twice. Two box blurs of this width look the same as the real thing
+  function softly(c, sig) { const n = 7, w = sig * Math.sqrt(6), t = U.canvas(c.width, c.height), tg = t.getContext('2d'), cg = c.getContext('2d');
+    for (let k = 0; k < 4; k++) { const [from, g] = k % 2 ? [t, cg] : [c, tg]; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 / n; for (let i = 0; i < n; i++) { const d = (i / (n - 1) - 0.5) * w; g.drawImage(from, k % 2 ? 0 : d, k % 2 ? d : 0); } g.restore(); } }
+  function blur(src, px, res = 0.25) { const c = U.canvas(src.width * res, src.height * res), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; if (hasFilter) g.filter = `blur(${px * res}px)`; g.drawImage(src, 0, 0, c.width, c.height); if (hasFilter) g.filter = 'none'; else softly(c, px * res); c.lw = src.lw ?? src.width; c.lh = src.lh ?? src.height; return c; }
 
   function house(g, r, x, b, w, h, P, o = {}) {
     const wall = U.rgb(r.pick(P.walls)), roof = U.rgb(r.pick(P.roofs)), ink = P.ink, t = b - h, k = r(), lw = o.lw ?? 2;

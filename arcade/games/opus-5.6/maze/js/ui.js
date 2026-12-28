@@ -17,6 +17,14 @@
   };
   const GIFTS = { honeybell: ['Honeybell', 'Sweet, and worth a lot'], veil: ['Silk Veil', 'Unseen for a while'], frost: ['Hoarfrost', 'The Gloams go stiff with cold'], honey: ['Wild Honey', 'One more moth'] };
 
+  /* ---------- touch: what the prompts show, and the Flit button with its own charge */
+  const hand = (inner) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  P.touchGlyphs = {
+    move: hand('<path d="M16 31l-5-6q-2-3 1-4 2 0 4 2V11q0-3 2.500-3t2.500 3v8l7 1.500q4 1 3.500 5L30 32z" fill="rgba(200,218,255,.25)"/><path d="M8 13H2m0 0l3-3M2 13l3 3M29 13h7m0 0l-3-3m3 3l-3 3"/>'),
+    a: hand('<circle cx="20" cy="20" r="17" fill="rgba(110,150,235,.45)"/><path d="M12 25c2-9 9-13 17-13-2 8-8 14-17 13zm-1 4c4-6 8-9 13-13" fill="rgba(200,222,255,.35)"/>'),
+    start: hand('<circle cx="20" cy="20" r="17"/><path d="M15.500 13v14M24.500 13v14" stroke-width="4"/>'),
+  };
+
   /* ---------- drawings */
   const mothSVG = (cls = '') => `<svg class="moth ${cls}" viewBox="0 0 64 48"><g id="w"><path class="wing" d="M31 21C27 7 12 1 3 6c-1 11 9 21 27 20z"/><path class="wing low" d="M30 26c-11-1-18 6-15 16 8 2 15-4 16-13z"/><circle class="spot" cx="14" cy="13" r="3.4"/></g><g transform="matrix(-1 0 0 1 64 0)"><path class="wing" d="M31 21C27 7 12 1 3 6c-1 11 9 21 27 20z"/><path class="wing low" d="M30 26c-11-1-18 6-15 16 8 2 15-4 16-13z"/><circle class="spot" cx="14" cy="13" r="3.4"/></g><path class="feel" d="M31 16C29 9 25 6 21 5M33 16c2-7 6-10 10-11"/><ellipse class="body" cx="32" cy="24" rx="4.2" ry="9"/></svg>`;
   const flowerSVG = (cls = '') => `<svg class="flower ${cls}" viewBox="-32 -32 64 64">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path d="M0-5C-9-13-8-25 0-30 8-25 9-13 0-5z" transform="rotate(${i * 45})"/>`).join('')}<circle r="5.5"/></svg>`;
@@ -79,11 +87,16 @@
   const item = (act, label, extra = '') => `<button class="item" data-act="${act}" ${extra}><i class="mk"></i><span>${label}</span></button>`;
   const slider = (act, label, v) => `<div class="item row" data-act="${act}" data-kind="slider" data-min="0" data-max="10" data-step="1" data-value="${v}"><i class="mk"></i><span>${label}</span><div class="trk" data-track><i></i><b></b></div><em data-out>${v}</em></div>`;
   const toggle = (act, label, on, note = '') => `<div class="item row" data-act="${act}" data-kind="toggle" data-value="${on ? 1 : 0}"><i class="mk"></i><span>${label}${note ? `<small>${note}</small>` : ''}</span><div class="sw"></div><em data-out>${on ? 'On' : 'Off'}</em></div>`;
+  const choice = (act, label, v, list) => `<div class="item row if-touch" data-act="${act}" data-kind="choice" data-options="${list.join('|')}" data-value="${v}"><i class="mk"></i><span>${label}</span><em data-out>${v}</em></div>`; // touch only
   const foot = (...p) => `<div class="foot">${p.map(([g, t]) => `<span>${g}${t}</span>`).join('')}</div>`;
   const head = (t, sub = '') => `<header><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</header>`;
   const FT = () => foot([glyph('move'), 'Choose'], [glyph('ok'), 'Confirm'], [glyph('b'), 'Back']);
 
   const UI = (MW.UI = { current: '', moonShown: 0 });
+  UI.flitButton = `<svg class="tflit" viewBox="-50 -50 100 100"><circle class="fg" r="59" pathLength="100" transform="rotate(-90)"/><g transform="scale(2.100)"><path class="ic" d="M-14 8C-10-8 2-16 16-16 12-2 2 10-14 8zM-16 14C-8 4 0-2 8-8"/></g><circle class="ch" cx="-13" cy="42" r="6"/><circle class="ch" cx="13" cy="42" r="6"/></svg>`;
+  UI.touchLayout = function ({ scale, pause, L }) { // the pause button may sit on the picture: the column below it moves down
+    const over = pause.x - pause.r < L.x + L.w, y = (pause.y + pause.r + 8 - L.y) / scale; document.body.style.setProperty('--rtop', Math.max(40, over ? y : 0).toFixed(0) + 'px'); hud.last = {};
+  };
   let G, ui, hud = {}, curtainBusy = false, hint = null, gateHits = 0, tally = null, toastT = 0, planCache = {};
 
   UI.init = function (game) {
@@ -99,14 +112,14 @@
       </div>
       <div class="side right">
         <div class="block"><label>Moths</label><div id="h-lives" class="lives"></div></div>
-        <div class="block"><label>Flit ${glyph('a')}</label><div id="h-flit" class="flit">${[0, 1].map(() => `<svg viewBox="-32 -32 64 64"><circle class="bg" r="27"/><circle class="fg" r="27" pathLength="100" transform="rotate(-90)"/><path class="ic" d="M-14 8C-10-8 2-16 16-16 12-2 2 10-14 8zM-16 14C-8 4 0-2 8-8"/></svg>`).join('')}</div></div>
+        <div class="block kflit"><label>Flit ${glyph('a')}</label><div id="h-flit" class="flit">${[0, 1].map(() => `<svg viewBox="-32 -32 64 64"><circle class="bg" r="27"/><circle class="fg" r="27" pathLength="100" transform="rotate(-90)"/><path class="ic" d="M-14 8C-10-8 2-16 16-16 12-2 2 10-14 8zM-16 14C-8 4 0-2 8-8"/></svg>`).join('')}</div></div>
         <div class="block pow" id="h-bloom"><div class="ring"><svg viewBox="-50 -50 100 100"><circle class="bg" r="45"/><circle class="fg" r="45" pathLength="100" transform="rotate(-90)"/></svg>${flowerSVG()}</div><b>Full Bloom</b><small>Touch them</small></div>
         <div class="block pow" id="h-gift"><div class="ring"><svg viewBox="-50 -50 100 100"><circle class="bg" r="45"/><circle class="fg" r="45" pathLength="100" transform="rotate(-90)"/></svg><svg class="gi" viewBox="0 0 64 64"></svg></div><b></b><small></small></div>
         <div class="pausehint">${glyph('start')} Pause</div>
       </div>
       <div id="hint"></div>
     </div>
-    <section class="scr veil" id="s-gate"><div class="gate">${sprig(420, 110, false, 7)}<h1>Press any key, or click</h1><p class="why">Browsers only switch sound on after a key press or a mouse click, and a controller button does not count as one. So we ask once. After that, play however you like.</p><p class="padnote"></p></div></section>
+    <section class="scr veil" id="s-gate"><div class="gate">${sprig(420, 110, false, 7)}<h1><span class="if-key">Press any key, or click</span><span class="if-touch">Tap to begin</span></h1><p class="why"><span class="if-key">Browsers only switch sound on after a key press or a mouse click, and a controller button does not count as one. So we ask once. After that, play however you like.</span><span class="if-touch">Hold the screen sideways, and steer with a thumb.</span></p><p class="padnote"></p></div></section>
     <section class="scr" id="s-title"><div class="ttl"><h1 class="logo"><span>M</span><canvas class="lm" width="360" height="360"></canvas><span>THWANE</span></h1><p class="tag">The moon fell into the garden. Bring it home before dawn.</p></div>
       <nav class="menu" id="m-title"></nav>${foot([glyph('move'), 'Choose'], [glyph('ok'), 'Confirm'], [`<span class="gl kbonly"><kbd>F</kbd></span>`, '<span class="kbonly">Fullscreen</span>'])}</section>
     <section class="scr veil" id="s-select">${head('Choose a garden', 'Every garden you have reached. The score starts at zero.')}<div class="gardens"></div>${FT()}</section>
@@ -119,8 +132,8 @@
     <section class="scr dim" id="s-over"><div class="tally"></div></section>
     <section class="scr" id="s-ending"><div class="poem"></div></section>
     <div id="intro"></div><div id="curtain"></div><div id="toast"></div>
-    <div id="nosound"><i></i>Sound is still off. Press any key or click once.</div>`;
-    hud = { root: $('#hud'), moon: $('#moon'), pct: $('.pct'), score: $('#h-score'), best: $('#h-best'), lives: $('#h-lives'), flit: $$('#h-flit svg'), bloom: $('#h-bloom'), gift: $('#h-gift'), num: $('.num'), nm: $('.nm'), hint: $('#hint') };
+    <div id="nosound"><i></i>Sound is still off. <span class="if-key">&nbsp;Press any key or click once.</span><span class="if-touch">&nbsp;Tap once.</span></div>`;
+    hud = { root: $('#hud'), moon: $('#moon'), pct: $('.pct'), score: $('#h-score'), best: $('#h-best'), lives: $('#h-lives'), flit: $$('#h-flit svg'), bloom: $('#h-bloom'), gift: $('#h-gift'), num: $('.num'), nm: $('.nm'), hint: $('#hint'), last: {} };
     drawMoon($('.lm'), 1, 1.1);
     Menu.sound = (k) => MW.Audio?.ui?.(k === 'change' ? 'move' : k);
     Menu.onstart = () => { if (G.state === 'pause') { G.resume(); return true; } if (G.state === 'title' && UI.current === 'title') { Menu.press(Menu.cur); return true; } if (Menu.cur) { Menu.press(Menu.cur); return true; } };
@@ -168,8 +181,8 @@
   };
   const portrait = (id, c) => `<svg class="gloam" viewBox="0 0 96 72" style="color:${c}">${BODY[id]}</svg>`;
   function howto(back) {
-    $('.howto').innerHTML = `<div class="how3"><div><div class="pic">${glyph('move')}</div><b>Steer</b><p>Press a direction early and Luna takes the next opening. She never stops by herself, and she can always turn right around.</p></div>
-      <div><div class="pic">${glyph('a')}</div><b>Flit</b><p>A quick burst straight through any Gloam. Forty drops of dew charge one, and you can save two.</p></div>
+    $('.howto').innerHTML = `<div class="how3"><div><div class="pic">${glyph('move')}</div><b>Steer</b><p class="if-key">Press a direction early and Luna takes the next opening. She never stops by herself, and she can always turn right around.</p><p class="if-touch">Slide a thumb anywhere, and keep it down if you like. Do it early: Luna takes the next opening. She can always turn right around.</p></div>
+      <div><div class="pic">${glyph('a')}</div><b>Flit</b><p><span class="if-touch">Tap anywhere, or use the button. </span>A quick burst straight through any Gloam. Forty drops of dew charge one, and you can save two.</p></div>
       <div><div class="pic">${flowerSVG()}</div><b>Moonflower</b><p>Full Bloom: now they are afraid of you. Touch them one after another, each is worth double.</p></div></div>
       <div class="how4">${Object.entries(GLOAMS).map(([id, g]) => `<div style="--c:${g.color}">${portrait(id, g.color)}<b>${g.name}</b><p>${g.how}</p></div>`).join('')}</div>
       <p class="how5">A streak of light in front of a Gloam shows which way it will go. Gather all the dew and the moon is whole again. Extra moth at 10,000 points, then every 30,000.</p><nav class="menu mid">${item('back', 'Back', 'data-first')}</nav>`;
@@ -178,17 +191,18 @@
   function settings(back, focus) {
     const s = G.store.data.settings, v = (x) => Math.round(x * 10);
     $('.set').innerHTML = `<nav class="menu wide">${slider('music', 'Music', v(s.music))}${slider('sfx', 'Effects', v(s.sfx))}
-      <div class="item row" data-act="full"><i class="mk"></i><span>Fullscreen</span><em class="fs">${P.Fullscreen.active ? 'On' : 'Off'}</em></div>
-      ${toggle('gentle', 'Gentle night', s.gentle, 'Slower Gloams and five moths. From the next garden on.')}${toggle('shake', 'Screen shake', s.shake)}${toggle('reduced', 'Calm screen', s.reduced, 'Fewer flashes and less movement')}${toggle('rumble', 'Controller rumble', s.rumble)}
+      ${P.Fullscreen.able ? `<div class="item row" data-act="full"><i class="mk"></i><span>Fullscreen</span><em class="fs">${P.Fullscreen.active ? 'On' : 'Off'}</em></div>` : ''}
+      ${choice('steer', 'Steer by', s.steer, ['Swipe', 'Arrows'])}${choice('buttons', 'Buttons', s.buttons, ['Normal', 'Large', 'Small'])}${toggle('lefty', 'Left-handed', s.lefty).replace('item row', 'item row if-touch')}
+      ${toggle('gentle', 'Gentle night', s.gentle, 'Slower Gloams and five moths. From the next garden on.')}${toggle('shake', 'Screen shake', s.shake)}${toggle('reduced', 'Calm screen', s.reduced, 'Fewer flashes and less movement')}${toggle('rumble', '<span class="if-key">Controller rumble</span><span class="if-touch">Buzz along</span>', s.rumble).replace('item row', 'item row' + (navigator.vibrate ? '' : ' if-key'))}
       ${item('erase', 'Erase saved data')}${item('back', 'Done')}</nav>`;
     $$('.set [data-kind]').forEach((e) => Menu.paint(e, e.dataset.value)); const b = (k) => (e, val) => { s[k] = val === '1'; G.applySettings(); };
     show('settings', { focus, back, on: {
       music: (e, x) => { s.music = x / 10; G.applySettings(); }, sfx: (e, x) => { s.sfx = x / 10; G.applySettings(); MW.Audio?.ui?.('ok'); },
-      full: () => G.fullscreen(), gentle: b('gentle'), shake: b('shake'), reduced: b('reduced'), rumble: (e, x) => { b('rumble')(e, x); P.Input.rumble(0.6, 0.6, 200); }, back,
+      full: () => G.fullscreen(), steer: (e, x) => { s.steer = x; G.applySettings(); }, buttons: (e, x) => { s.buttons = x; G.applySettings(); P.Touch.layout(); }, lefty: (e, x) => { b('lefty')(e, x); P.Touch.layout(); }, gentle: b('gentle'), shake: b('shake'), reduced: b('reduced'), rumble: (e, x) => { b('rumble')(e, x); P.Input.rumble(0.6, 0.6, 200); }, back,
       erase: () => show('erase', { back: () => settings(back, 'erase'), on: { no: () => settings(back, 'erase'), yes: () => { G.store.reset(); location.reload(); } } }) } });
   }
   function pause(why) {
-    $('.why2').textContent = why === 'pad' ? 'The controller lost its connection. Reconnect it, or use the keyboard.' : why === 'blur' ? 'You looked away for a moment. Nothing moved.' : gname(G.garden);
+    $('.why2').textContent = why === 'pad' ? P.Input.device === 'touch' ? 'The controller lost its connection. The screen works too.' : 'The controller lost its connection. Reconnect it, or use the keyboard.' : why === 'blur' ? 'You looked away for a moment. Nothing moved.' : gname(G.garden);
     const again = (f) => () => pauseMenu(f); show('pause', null); pauseMenu();
     function pauseMenu(focus) { show('pause', { focus, back: () => G.resume(), on: { resume: () => G.resume(), restart: () => { const l = G.loop; G.newRun(G.garden, l); }, howto: () => howto(again('howto')), settings: () => settings(again('settings')), quit: () => { const S = G.S; G.bank({ score: S.score, garden: G.garden, loop: G.loop, date: Date.now() }); G.store.data.best = Math.max(G.store.data.best, S.score); G.store.save(); UI.curtain(() => G.quit()); } } }); }
   }
@@ -234,9 +248,9 @@
   function setHint(id, html) { if (hint === id) return; hint = id; if (html) hud.hint.innerHTML = html; hud.hint.classList.toggle('on', !!id); }
   function hints(S) {
     const h = G.store.data.hints, p = S.player; if (G.bot || (G.garden > 0 && h.flit > 2) || S.phase !== 'play') return setHint(null);
-    if (h.steer < 6) return setHint('steer', `${glyph('move')} Steer Luna. Press early, she takes the next opening.`);
+    if (h.steer < 6) return setHint('steer', P.Input.device === 'touch' && G.store.data.settings.steer === 'Swipe' ? `${glyph('move')} Slide a thumb anywhere. Early is fine.` : `${glyph('move')} Steer Luna. Press early, she takes the next opening.`);
     const near = S.gloams.some((g) => g.mode === 'hunt' && Math.hypot(g.x - p.x, g.y - p.y) < 5);
-    if (h.flit < 2 && p.flitCharges > 0 && (near || S.time > 25) && !(p.bloomT > 0)) return setHint('flit', `${glyph('a')} <b>Flit</b> straight through a Gloam`);
+    if (h.flit < 2 && p.flitCharges > 0 && (near || S.time > 25) && !(p.bloomT > 0)) return setHint('flit', `${glyph('a')} ${P.Input.device === 'touch' ? '<b>Tap</b> to flit' : '<b>Flit</b>'} straight through a Gloam`);
     if (h.flower < 1 && S.time > 8) return setHint('flower', `${flowerSVG()} A <b>moonflower</b> turns the hunt around`);
     if (p.bloomT > 0 && h.flower < 2) return setHint('bloom', 'They are afraid of you now. <b>Touch them!</b>');
     setHint(null);
@@ -256,11 +270,13 @@
     if (tally) { tally.t += dt; const k = clamp((tally.t - 0.25) / 0.9, 0, 1), q = 1 - Math.pow(1 - k, 3); tally.els.forEach((e) => (e.textContent = fmt(+e.dataset.n * q))); if (k >= 1) tally = null; }
     if (!S || !hud.root.classList.contains('on')) return;
     const L = (hud.last = hud.last ?? {}), p = S.player, put = (k, v, f) => { if (L[k] !== v) { L[k] = v; f(v); } };
+    if (P.Input.device === 'touch' && MW.Render.layout) { const l = MW.Render.layout(S); P.Touch.behind([p, ...S.gloams.filter((g) => Math.abs(g.x - p.x) + Math.abs(g.y - p.y) < 9)].map((q) => [l.x + (q.x + 0.5) * l.tile, l.y + (q.y + 0.5) * l.tile])); } // Luna and whoever is close to her stay visible behind a button
     const f = S.dewTotal ? 1 - S.dewLeft / S.dewTotal : 0; UI.moonShown += (f - UI.moonShown) * Math.min(1, dt * 5); const bl = p.bloomDur ? clamp(p.bloomT / p.bloomDur, 0, 1) : 0;
     put('moon', Math.round(UI.moonShown * 400) + ':' + (bl > 0 ? 1 : 0), () => drawMoon(hud.moon, UI.moonShown, bl > 0 ? 1.7 : 1)); put('pct', S.dewLeft, (v) => (hud.pct.textContent = v ? `${v} drops to go` : 'Whole again'));
     L.sc = (L.sc ?? S.score) + (S.score - (L.sc ?? S.score)) * Math.min(1, dt * 14); put('score', Math.abs(S.score - L.sc) < 3 ? S.score : Math.round(L.sc / 10) * 10, (v) => (hud.score.textContent = fmt(v))); put('best', Math.max(G.store.data.best, S.score), (v) => { hud.best.textContent = fmt(v); hud.best.parentNode.classList.toggle('new', S.score > 0 && S.score >= G.store.data.best); });
     put('lives', S.lives, (v) => (hud.lives.innerHTML = Array.from({ length: Math.min(6, Math.max(0, v)) }, () => mothSVG()).join('') + (v > 6 ? `<em>+${v - 6}</em>` : '')));
     put('flit', p.flitCharges + ':' + Math.round((p.flitMeter || 0) * 40), () => hud.flit.forEach((s, i) => { const v = i < p.flitCharges ? 100 : i === p.flitCharges ? (p.flitMeter || 0) * 100 : 0; s.classList.toggle('full', v >= 100); s.querySelector('.fg').style.strokeDasharray = `${v} 100`; }));
+    put('tflit', p.flitCharges + ':' + Math.round((p.flitMeter || 0) * 40), () => { const e = $('.tflit'); if (!e) return; e.parentNode.parentNode.classList.toggle('full', p.flitCharges > 0); e.querySelector('.fg').style.strokeDasharray = `${p.flitCharges > 1 ? 100 : (p.flitMeter || 0) * 100} 100`; e.querySelectorAll('.ch').forEach((c, i) => c.classList.toggle('on', i < p.flitCharges)); });
     put('bloomOn', bl > 0, (v) => hud.bloom.classList.toggle('on', v)); if (bl > 0) { hud.bloom.querySelector('.fg').style.strokeDasharray = `${bl * 100} 100`; put('bw', p.bloomT < 2, (v) => hud.bloom.classList.toggle('warn', v)); }
     const go = hud.giftOn, giftOn = go ? go.t < go.max : false; if (go && G.state === 'play') go.t += dt; if (go?.type === 'veil' && p.veilT >= 0) go.t = go.max - p.veilT;
     put('gift', giftOn ? go.type : '', (v) => { hud.gift.classList.toggle('on', !!v); if (v) { hud.gift.querySelector('.gi').innerHTML = giftSVG[v] ?? ''; hud.gift.querySelector('b').textContent = GIFTS[v][0]; hud.gift.querySelector('small').textContent = GIFTS[v][1]; } }); if (giftOn) hud.gift.querySelector('.fg').style.strokeDasharray = `${100 - (go.t / go.max) * 100} 100`;

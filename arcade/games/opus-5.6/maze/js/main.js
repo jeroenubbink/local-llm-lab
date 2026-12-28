@@ -5,7 +5,7 @@
   const Q = new URLSearchParams(location.search), DT = 1 / 120;
   const store = Store.open('mothwane', {
     v: 1, best: 0, unlocked: 1, finished: false, loopBest: 0, scores: [], gardens: {}, hints: { steer: 0, flower: 0, flit: 0, wrap: 0 },
-    settings: { music: 0.8, sfx: 0.8, shake: true, reduced: false, rumble: true, gentle: false },
+    settings: { music: 0.8, sfx: 0.8, shake: true, reduced: false, rumble: true, gentle: false, steer: 'Swipe', buttons: 'Normal', lefty: false }, // the last three: touch only
   });
   const set = store.data.settings;
   const G = (MW.Game = {
@@ -72,7 +72,7 @@
   function wishFrom(inp) {
     const pl = G.S.player; let fresh = -1;
     for (let d = 0; d < 4; d++) if (inp.pressed[NAMES[d]] && (fresh < 0 || d !== pl.dir)) fresh = d;
-    if (fresh >= 0) G.wish = fresh;
+    if (fresh >= 0) { G.wish = fresh; G.asked = true; }
     // the tapped turn was taken and its key is up again, while another direction is still held: that one counts again
     else if (G.wish >= 0 && pl.dir === G.wish && !inp[NAMES[G.wish]]) for (let d = 0; d < 4; d++) if (inp[NAMES[d]]) G.wish = d;
     return G.wish;
@@ -83,11 +83,11 @@
     if (inp.pressed.start) { G.pause(); return false; }
     if (G.bot && MW.Bot) { G.botPlayer ??= MW.Bot.create('careful', Q.has('seed') ? +Q.get('seed') : 1); const b = G.botPlayer.think(S) ?? {}; input.dir = b.dir ?? -1; input.flit = !!b.flit; input.held = !!b.held; }
     // held: the wished direction is physically down right now, so pressing the same direction again after an automatic bend counts
-    else { input.dir = wishFrom(inp); input.held = G.wish >= 0 && !!inp[NAMES[G.wish]]; input.flit = !!(inp.pressed.a || inp.pressed.x); }
+    else { input.dir = wishFrom(inp); input.held = G.wish >= 0 && (!!inp[NAMES[G.wish]] || G.asked); /* asked: pressed or swiped just now, also when that fell in a moment of stillness */ input.flit = !!(inp.pressed.a || inp.pressed.x); }
     if (G.grace > 0) { G.grace -= DT; if (input.flit) Input.flush(); return; }
-    if (G.hold > 0) { G.hold -= DT; if (input.flit) G.lateFlit = true; return; }
+    if (G.hold > 0) { G.hold -= DT; if (input.flit && G.hold < 0.5) G.lateFlit = true; return; } // a tap while the garden is still being introduced does not spend a Flit
     if (G.lateFlit) { input.flit = true; G.lateFlit = false; }
-    S.step(input); if (S.phase === 'play') G.t0 += DT;
+    S.step(input); G.asked = false; if (S.phase === 'play') G.t0 += DT;
     if (S.events.length) { const ev = S.events.splice(0); for (const e of ev) handle(e, S); }
     if (G.state !== 'play') return false;
   }
@@ -129,6 +129,8 @@
       call(MW.Render, 'resize', w, h); };
     G.renderer = call(MW.Render, 'init', canvas) ?? 'none'; View.onresize(size); size(View.w, View.h);
     MW.UI.init(G);
+    P.Touch.init({ state: () => (G.state === 'play' ? 'play' : G.state === 'gate' ? 'gate' : 'menu'), move: () => (set.steer === 'Swipe' ? 'swipe' : 'dpad'), tap: true, padY: 0.95,
+      buttons: [{ id: 'a', r: 0.62, x: 0.62, y: 0.62, svg: MW.UI.flitButton }], size: () => ({ Small: 0.82, Normal: 1, Large: 1.22 })[set.buttons] ?? 1, lefty: () => set.lefty, pause: () => G.pause(), layout: MW.UI.touchLayout });
     const ac = Sound.init(); if (ac) call(MW.Audio, 'init', ac, Sound.musicBus, Sound.sfxBus);
     G.applySettings();
     Sound.on((ready) => { MW.UI.sound(ready); if (ready && G.state === 'gate') G.set('title'); });
