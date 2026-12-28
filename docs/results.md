@@ -179,6 +179,20 @@ The platformers:
 Round 2 in short: Flash-Next and Qwen4 used the research and the rules well; Mistral, the round-1 winner, mostly regressed
 outside the thing it was explicitly asked for (sound).
 
+### Reference: a cloud model makes the same two games
+To see what to aim for, Claude Opus 5.6 (extra-high thinking, in Claude Code) got one plan
+([`arcade/games/opus-5.6/PLAN.md`](../arcade/games/opus-5.6/PLAN.md)) with both games, the requirements and every mistake from the
+playtests above. It made both in one session of about an hour, with eight subagents in parallel, and fixed three pits without a way out
+and stutter in Firefox after a first play. The games are in [`arcade/games/opus-5.6`](../arcade/games/opus-5.6).
+
+- **Mothwane** (maze chase, six gardens): the steering is awkward, with a quasi-random auto-steer, but not so bad once used to it.
+  The music and graphics are phenomenal.
+- **A Letter for the Storm** (platformer, four levels and a boss): exceptional and entertaining. Really well-done music; graphics unlike
+  anything I have seen before.
+- **The gap is mostly method:** the rules run headless, so bots play hundreds of games to set the difficulty; a planner proves every route
+  and that every spot has a way out; all textures and music are generated in code and levelled to one loudness.
+
+
 ## 6. pi add-on overhead
 
 Tokens that each pi add-on adds to *every* request (bare pi: 1.5K), measured with the local Qwen4:

@@ -43,7 +43,7 @@ Qwen3.8-27B), are in **[docs/results.md](docs/results.md)**.
 | [`setup/`](setup) | The systemd user service, the `llm-gpu` helper and the everyday pi configuration |
 | [`evals/`](evals) | Test sets, checks, runners and raw results ([`evals/results`](evals/results)) |
 | [`compare/`](compare) | The game-comparison task, its starting game, every model's result and session |
-| [`arcade/`](arcade) | The arcade prompts, runner, the six games and the full model sessions |
+| [`arcade/`](arcade) | The arcade prompts, runner, the games and the full model sessions; `games/opus-5.6` is the cloud reference |
 | [`tools/`](tools) | Download and test-chain scripts |
 | [`status`](status) | Like `ollama ps`: what is loaded, speed, VRAM |
 | [`docs/`](docs) | [Results](docs/results.md) and the [lab notebook](docs/lab-notebook.md) |

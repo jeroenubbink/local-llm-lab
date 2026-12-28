@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games made by local models</title>
-<meta name="description" content="Six browser games made from scratch by three local language models (Qwen4, Mistral 5 Nano, Qwen3.8-Flash-Next) running on one gaming PC.">
+<meta name="description" content="Browser games made by three local language models (Qwen4, Mistral 5 Nano, Qwen3.8-Flash-Next) on one gaming PC, in two rounds, with two games by a cloud model (Claude Opus 5.6) as a reference.">
 <style>
   :root {
     --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6e9ee; --muted: #9aa4b2;
     --accent: #7cc4ff; --good: #7ddc9a; --warn: #f2c66d; --bad: #f28b82;
-    --qwen: #a78bfa; --mistral: #fb923c; --flash: #38bdf8;
+    --qwen: #a78bfa; --mistral: #fb923c; --flash: #38bdf8; --opus: #e0a36b;
   }
   * { box-sizing: border-box; }
   html { color-scheme: dark; }
@@ -59,7 +59,7 @@
   <header>
     <h1>Games made by local models, in two rounds</h1>
     <p>Three language models running on one gaming PC each got the same two prompts: make a maze-chase game, and make a platformer
-      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game. In round 2 each got its own game back with my playtest notes, to research and improve.</p>
+      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game. In round 2 each got its own game back with my playtest notes, to research and improve. For comparison, a cloud model made the same two games from scratch: see <a href="#reference">the reference</a>.</p>
     <p>They are part of a larger test of which local models are good at real work: see the
       <a href="https://github.com/jeroenubbink/local-llm-lab">repository</a> and its <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/docs/results.md">results</a>.</p>
     <ul class="facts">
@@ -85,14 +85,14 @@
           <div class="kind">Maze chase</div>
           <h4>GLIMMERLOOP</h4>
           <div class="stats">16.6 min · 273K tokens</div>
-          <p class="verdict"><span class="badge Fixed">good</span>Playable and well designed now: very doable and enjoyable. Varied levels, nice sound, and music that runs continuously through all levels.</p>
+          <p class="verdict"><span class="badge good">Fixed</span>Playable and well designed now: very doable and enjoyable. Varied levels, nice sound, and music that runs continuously through all levels.</p>
           <div class="links"><a class="play" href="games/qwen4-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-2/RESEARCH.md">Research</a></div>
         </article>
         <article class="card">
           <div class="kind">Platformer</div>
           <h4>EMBER &amp; the Clockwork King</h4>
           <div class="stats">9.7 min · 158K tokens</div>
-          <p class="verdict"><span class="badge Improved">warn</span>Fixed the floor clipping and the walking off-screen: now playable up to the boss. Still the most low-quality of the platformers; the bats are very unforgiving, and it is not clear how to beat the boss.</p>
+          <p class="verdict"><span class="badge warn">Improved</span>Fixed the floor clipping and the walking off-screen: now playable up to the boss. Still the most low-quality of the platformers; the bats are very unforgiving, and it is not clear how to beat the boss.</p>
           <div class="links"><a class="play" href="games/qwen4-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-platformer-2/RESEARCH.md">Research</a></div>
         </article>
       </div>
@@ -104,14 +104,14 @@
           <div class="kind">Maze chase</div>
           <h4>LUMEN//RUN</h4>
           <div class="stats">17.6 min · 111K tokens</div>
-          <p class="verdict"><span class="badge Worse">bad</span>A repetitive lattice with 11 wrap-around tunnels per maze, so you always have to watch the enemies on the other side of the screen. It passed the maze checker by gaming it: the checker counted every tunnel as an escape route. No music, very quiet sound.</p>
+          <p class="verdict"><span class="badge bad">Worse</span>A repetitive lattice with 11 wrap-around tunnels per maze, so you always have to watch the enemies on the other side of the screen. It passed the maze checker by gaming it: the checker counted every tunnel as an escape route. No music, very quiet sound.</p>
           <div class="links"><a class="play" href="games/mistral-nano-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-2/RESEARCH.md">Research</a></div>
         </article>
         <article class="card">
           <div class="kind">Platformer</div>
           <h4>Moonward</h4>
           <div class="stats">27.6 min · 127K tokens</div>
-          <p class="verdict"><span class="badge Sound added">warn</span>The sound is the valuable improvement: music and effects that fit each level, if too quiet. Everything else got slightly worse: one hit kills (with a close respawn), game over means little because you continue from the checkpoint, and scrolling went from smooth to choppy.</p>
+          <p class="verdict"><span class="badge warn">Sound added</span>The sound is the valuable improvement: music and effects that fit each level, if too quiet. Everything else got slightly worse: one hit kills (with a close respawn), game over means little because you continue from the checkpoint, and scrolling went from smooth to choppy.</p>
           <div class="links"><a class="play" href="games/mistral-nano-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-platformer-2/RESEARCH.md">Research</a></div>
         </article>
       </div>
@@ -123,14 +123,14 @@
           <div class="kind">Maze chase</div>
           <h4>OVERCLOCK</h4>
           <div class="stats">120 min (limit) · 314K tokens</div>
-          <p class="verdict"><span class="badge From worst to fun">good</span>The hunters may now be the most forgiving of all three. Original maze shapes (L-shapes instead of the usual rectangle) and nice 8-bit chiptune music.</p>
+          <p class="verdict"><span class="badge good">From worst to fun</span>The hunters may now be the most forgiving of all three. Original maze shapes (L-shapes instead of the usual rectangle) and nice 8-bit chiptune music.</p>
           <div class="links"><a class="play" href="games/flash-next-maze-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-2/RESEARCH.md">Research</a></div>
         </article>
         <article class="card">
           <div class="kind">Platformer</div>
           <h4>EMBERLING</h4>
           <div class="stats">53.9 min · 142K tokens</div>
-          <p class="verdict"><span class="badge Much improved">good</span>More forgiving: a hit no longer kills, so I ploughed through levels 1 and 2 to level 3. The jump from level 1 to 2 is steep, with many new enemies stacked up. Level 3's water looks nice but its physics are impossible: unclear whether you should swim or avoid it, so I gave up after 10 minutes.</p>
+          <p class="verdict"><span class="badge good">Much improved</span>More forgiving: a hit no longer kills, so I ploughed through levels 1 and 2 to level 3. The jump from level 1 to 2 is steep, with many new enemies stacked up. Level 3's water looks nice but its physics are impossible: unclear whether you should swim or avoid it, so I gave up after 10 minutes.</p>
           <div class="links"><a class="play" href="games/flash-next-platformer-2/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-platformer-2">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-platformer-2/RESEARCH.md">Research</a></div>
         </article>
       </div>
@@ -206,6 +206,37 @@
     <p class="note">Both Qwen models, which share a maker and much of their training data, named their platformer hero after an ember. They could not see each other's work: each ran in a sandbox that showed only its own folder, and neither used the web.</p>
   </section>
 
+  <section aria-labelledby="reference">
+    <h2 id="reference">Reference: a cloud model makes the same two games</h2>
+    <p class="sub">To see what to aim for, Claude Opus 5.6 (extra-high thinking, in Claude Code) got one plan with the same two games,
+      the requirements, and every mistake the local models made in my playtests. No time limit, but small steps that can be resumed.
+      It worked in a single session of about an hour, with eight subagents working side by side on separate files, then fixed what I found
+      in a first play (three pits with no way out, stutter in Firefox). Not a fair race: a far larger model, on someone else's hardware.</p>
+    <div class="model">
+      <h3><span class="tag" style="background: var(--opus)"></span>Claude Opus 5.6 <span class="about" style="margin:0">cloud, extra-high thinking</span></h3>
+      <div class="grid">
+        <article class="card">
+          <div class="kind">Maze chase</div>
+          <h4>Mothwane</h4>
+          <div class="stats">6 moonlit gardens · ~380 KB of code · 47 files</div>
+          <p class="verdict"><span class="badge good">Phenomenal art and music</span>The steering is awkward: it helps by steering for you, which feels a little random. Once used to it, it is actually not so bad. The music and graphics are absolutely phenomenal.</p>
+          <div class="links"><a class="play" href="games/opus-5.6/maze/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/opus-5.6/maze">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/opus-5.6/maze/DESIGN.md">Design</a></div>
+        </article>
+        <article class="card">
+          <div class="kind">Platformer</div>
+          <h4>A Letter for the Storm</h4>
+          <div class="stats">4 levels and a boss · ~830 KB of code · 63 files</div>
+          <p class="verdict"><span class="badge good">Exceptional</span>Exceptional and entertaining. The music is really well done, and the graphics are unlike anything I have seen before.</p>
+          <div class="links"><a class="play" href="games/opus-5.6/platformer/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/opus-5.6/platformer">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/opus-5.6/platformer/DESIGN.md">Design</a></div>
+        </article>
+      </div>
+    </div>
+    <p class="note">What sets them apart is mostly method. The game rules run without graphics, so bots play hundreds of games in seconds to set the
+      difficulty; a planner checks every route and every spot for a way out; all textures are generated in code and lit, and all music is
+      synthesised and levelled to the same loudness. Its own summary is in the <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/arcade/games/opus-5.6/README.md">README</a>,
+      the log of decisions in <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/arcade/games/opus-5.6/PROGRESS.md">PROGRESS.md</a>.</p>
+  </section>
+
   <section aria-labelledby="prompts">
     <h2 id="prompts">The full prompts</h2>
     <p class="sub">Each model received the task below as its only message. It also had pi's standard system prompt, these working rules (AGENTS.md),
@@ -227,6 +258,10 @@
       <pre id="prompt-maze-2">Loading…</pre>
     </details>
     <details>
+      <summary>Reference, cloud model <span>(PLAN.md, given to Claude Opus 5.6; written by Claude Code from the playtests)</span></summary>
+      <pre id="prompt-opus">Loading…</pre>
+    </details>
+    <details>
       <summary>Working rules <span>(AGENTS.md, loaded into every session)</span></summary>
       <pre id="prompt-agents">Loading…</pre>
     </details>
@@ -241,6 +276,7 @@
         <tr><td>2</td><td>Mistral 5 Nano</td><td>11.5 min</td><td>13.5 min</td></tr>
         <tr><td>3</td><td>Qwen3.8-Flash-Next</td><td>37.6 min</td><td>60 min (limit), then 71.7 min more with no limit</td></tr>
         <tr><td>4</td><td>Round 2, all three in the same order</td><td>16.6 · 17.6 · 120 (limit) min</td><td>9.7 · 27.6 · 53.9 min</td></tr>
+        <tr><td>Reference</td><td>Claude Opus 5.6 (cloud)</td><td colspan="2">Both games in one session of about an hour, eight subagents in parallel; then a second round after a first play</td></tr>
       </tbody>
     </table>
     <p class="sub" style="margin-top: 14px">One model was loaded at a time. The runner, the sandbox setup and the complete, unedited conversations
@@ -248,11 +284,11 @@
   </section>
 
   <footer>
-    Games made by local models through pi coding agent; this page and the test harness by Claude Code.
+    Games made by local models through pi coding agent, and the reference games by Claude Opus 5.6 in Claude Code; this page and the test harness by Claude Code.
   </footer>
 </main>
 <script>
-  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-platformer-2", "tasks/platformer-2.md"], ["prompt-maze-2", "tasks/maze-2.md"], ["prompt-agents", "AGENTS.md"]]) {
+  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-platformer-2", "tasks/platformer-2.md"], ["prompt-maze-2", "tasks/maze-2.md"], ["prompt-opus", "games/opus-5.6/PLAN.md"], ["prompt-agents", "AGENTS.md"]]) {
     fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status))
       .then(t => { document.getElementById(id).textContent = t; })
       .catch(() => { document.getElementById(id).textContent = "Could not load " + url + "; it is in the repository."; });

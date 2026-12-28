@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Letter for the Storm</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='19' rx='2' fill='%23fbf3df' stroke='%232b2a3a' stroke-width='2'/%3E%3Cpath d='M3 8l13 11L29 8' fill='none' stroke='%232b2a3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4.5' fill='%23c8323c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-device="keyboard">
+<div id="stage">
+  <canvas id="view"></canvas>
+  <div id="ui"></div>
+</div>
+<noscript>A Letter for the Storm needs JavaScript.</noscript>
+<!-- load order matters; see DESIGN.md, Architecture. Agents: add or rename your own module's tags inside your block. -->
+<script src="js/platform.js"></script>
+<!-- sim -->
+<script src="js/sim/level.js"></script>
+<script src="js/levels/level1.js"></script>
+<script src="js/levels/level2.js"></script>
+<script src="js/levels/level3.js"></script>
+<script src="js/levels/level4.js"></script>
+<script src="js/sim/physics.js"></script>
+<script src="js/sim/hero.js"></script>
+<script src="js/sim/ents.js"></script>
+<script src="js/sim/boss.js"></script>
+<script src="js/sim/camera.js"></script>
+<script src="js/sim/sim.js"></script>
+<script src="js/bot.js"></script>
+<!-- /sim -->
+<!-- render -->
+<script src="js/render/r0-util.js"></script>
+<script src="js/render/r1-materials.js"></script>
+<script src="js/render/r2-gl.js"></script>
+<script src="js/render/r3-terrain.js"></script>
+<script src="js/render/painter.js"></script>
+<script src="js/render/r4-scenes.js"></script>
+<script src="js/render/r5-objects.js"></script>
+<script src="js/render/render.js"></script>
+<!-- /render -->
+<!-- actors -->
+<script src="js/actors/ink.js"></script>
+<script src="js/actors/pim.js"></script>
+<script src="js/actors/creatures.js"></script>
+<script src="js/actors/folk.js"></script>
+<script src="js/actors/bront.js"></script>
+<script src="js/actors/fx.js"></script>
+<script src="js/actors/cards.js"></script>
+<script src="js/actors/actors.js"></script>
+<!-- /actors -->
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

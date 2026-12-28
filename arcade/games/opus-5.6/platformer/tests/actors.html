@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>actors contact sheet</title><style>html,body{margin:0;background:#cfe0d8;font:14px sans-serif}canvas{display:block}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../js/actors/ink.js"></script><script src="../js/actors/pim.js"></script><script src="../js/actors/creatures.js"></script><script src="../js/actors/bront.js"></script><script src="../js/actors/folk.js"></script><script src="../js/actors/fx.js"></script><script src="../js/actors/actors.js"></script><script src="../js/actors/cards.js"></script>
+<script>
+/* ?sheet=pim|run|creatures|bront|folk|fx|cards|portraits & z=zoom & t=start time & card=intro1 */
+const q=new URLSearchParams(location.search),sheet=q.get('sheet')||'pim',Z=+q.get('z')||2,cv=document.getElementById('c'),c=cv.getContext('2d');LS.Ink.init();LS.Actors&&LS.Actors.init();
+let T=0;const label=(s,x,y)=>{c.fillStyle='#334';c.font='13px sans-serif';c.fillText(s,x,y)};
+const bg=()=>{c.setTransform(1,0,0,1,0,0);const g=c.createLinearGradient(0,0,0,1080);g.addColorStop(0,q.get('bg')||'#bcd8d6');g.addColorStop(1,q.get('bg2')||'#e9d9b4');c.fillStyle=g;c.fillRect(0,0,1920,1080)};
+const S={};window.sheetStep=null;
+S.pim=()=>{const states=[['idle',0,0],['run',512,0],['run',180,0],['skid',300,0],['jump',300,-900],['jump',300,-150],['fall',300,300],['fall',100,1000],['glide',300,130],['glide',0,130],['land',200,0],['bounce',100,-1200],['hurt',-200,-300],['swim',300,0],['swim',150,-250],['swim',0,0],['stroke',480,100],['swat',0,0],['talk',0,0],['give',0,0],['cheer',0,0],['blown',-600,-300],['dead',-600,-300],['sit',0,0]];
+ const pims=states.map((s,i)=>new LS.Pim(i+1));let sw=0;const cw=1920/8;
+ return dt=>{sw+=dt;const reset=sw>0.6;if(reset)sw=0;states.forEach((s,i)=>{const p=pims[i],h={state:s[0],vx:s[1],vy:s[2],face:1,onGround:!/jump|fall|glide|bounce|hurt|dead|blown/.test(s[0]),inWater:/swim|stroke/.test(s[0]),x:0,y:0,air:1};if(s[0]==='swat'&&reset)p.swat();p.update(dt,h);const x=(i%8)*cw+cw/2,y=Math.floor(i/8)*350+300;c.setTransform(Z,0,0,Z,x,y);c.fillStyle='rgba(60,40,70,.18)';c.beginPath();c.ellipse(0,2,24,4,0,0,7);c.fill();p.draw(c,0,0);c.setTransform(1,0,0,1,0,0);label(s.join(' '),x-60,y+30)})}};
+S.run=()=>{const N=10,ps=[];for(let i=0;i<N*2;i++){const p=new LS.Pim(1),v=i<N?512:200;for(let k=0;k<60+ (i%N)*(i<N?2.4:5);k++)p.update(1/120,{state:'run',vx:v,vy:0,face:1,onGround:true,x:0,y:0});ps.push(p)}return()=>ps.forEach((p,i)=>{c.setTransform(Z,0,0,Z,(i%N)*190+100,400+Math.floor(i/N)*450);c.fillStyle='#8a7';c.fillRect(-60,0,120,2);p.draw(c,0,0)})};
+for(const k of['creatures','bront','folk','fx','cards','portraits'])S[k]=()=>LS.Sheets&&LS.Sheets[k]?LS.Sheets[k](c,q,label,Z):()=>{};
+const fn=S[sheet]();let last=0,run=!q.get('freeze');function step(dt){T+=dt;bg();fn(dt,T)}for(let i=0;i<(+q.get('t')||0)*60;i++){T+=1/60;if(i%2==0||1)step(1/60)}
+window.state={sheet};window.costs=[];(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0.016);last=n;if(run){const a=performance.now();step(dt);costs.push(performance.now()-a);if(costs.length>200)costs.shift()}})(0);
+</script></body></html>

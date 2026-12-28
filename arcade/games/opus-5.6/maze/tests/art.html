@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Mothwane art harness</title>
+<!-- Renderer harness. Open through file:// (FILE=1 tools/play.mjs). ?garden=1..6 &scene=play|title|ending &bake -->
+<link rel="stylesheet" href="../assets/fonts.css"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script src="../js/platform.js"></script><script src="../js/mazes.js"></script><script src="../js/sim.js"></script>
+<script src="../js/render/gl.js"></script><script src="../js/render/materials.js"></script><script src="../js/render/scenes.js"></script><script src="../js/render/sprites.js"></script><script src="../js/render/fx.js"></script><script src="../js/render/render.js"></script><script src="../js/render/baked.js"></script>
+<script>
+const Q = new URLSearchParams(location.search); MW.Render.assetBase = '../'; const cv = document.getElementById('c'); let w = innerWidth, h = innerHeight;
+MW.Render.hq = Q.has("hq"); const mode = MW.Render.init(cv); MW.Render.resize(w, h); let S = null, now = 1, auto = !Q.has('still'), scene = Q.get('scene') || 'play';
+window.H = { bake(i) { auto = false; if (typeof i === 'string') { for (let k = 0; k < 40; k++) MW.Render.draw(null, 1, 1 / 30, (now += 1 / 30), { scene: i, bare: true }); return i; } S = MW.Sim.create({ garden: i, seed: 3 }); S.events.length = 0; S.phase = 'play'; MW.Render.loadGarden(S); for (let k = 0; k < 3; k++) MW.Render.draw(S, 1, 0.05, (now += 0.05), { scene: 'play', bare: true }); return [S.maze.theme, MW.Render.hash(S)]; }, init2(i) { auto = false; const ms = H.load(i); for (let k = 0; k < 2; k++) H.draw(1 / 60); return ms; },
+  mode, get S() { return S; }, get now() { return now; }, load(i) { S = MW.Sim.create({ garden: i, seed: 3 }); S.events.length = 0; return Math.round(MW.Render.loadGarden(S)); },
+  step(sec, inp) { for (let i = 0; i < sec * 120; i++) { S.step(inp || { dir: -1 }); for (const e of S.events) MW.Render.event(e, S); S.events.length = 0; if (i % 2) this.draw(1 / 60, true); } },
+  draw(dt = 1 / 60, quick) { now += dt; if (quick) { MW.FX.frame(S, 1, dt, now, { lay: MW.Render.layout(S), field: H.fieldOf(), look: MW.Looks[S.maze.theme] }, false, true); return; } MW.Render.draw(S, 1, dt, now, { scene }); },
+  fieldOf() { return (H._f && H._fs === S) ? H._f : ((H._fs = S), (H._f = MW.GLX.field(S, MW.Render.layout(S)))); },
+  ev(e) { MW.Render.event(e, S); }, scene(s) { scene = s; auto = true; }, still() { auto = false; },
+};
+if (scene === 'play') H.loadMs = H.load((+Q.get('garden') || 1) - 1);
+let last = performance.now(); (function f(t) { requestAnimationFrame(f); if (!auto) return; const d = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; now += d; MW.Render.draw(scene === 'play' ? S : null, 1, d, now, { scene }); })(last);
+</script>

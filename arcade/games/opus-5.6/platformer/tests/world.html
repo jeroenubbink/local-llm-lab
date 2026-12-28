@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><title>world renderer harness</title><style>body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style><body>
+<!-- ?l=0..3 level, x,y = camera centre in tiles, t = clock, n = frames to run (still picture), scene=title|map|story, noact=1, live=1 keeps running, flags=a,b sets flags, boss=1, tour=1 -->
+<link rel="stylesheet" href="../assets/fonts.css">
+<script src="../js/platform.js"></script><script src="../js/sim/level.js"></script>
+<script src="../js/levels/level1.js"></script><script src="../js/levels/level2.js"></script><script src="../js/levels/level3.js"></script><script src="../js/levels/level4.js" onerror="0"></script>
+<script src="../js/bot.js"></script><script src="../js/sim/physics.js"></script><script src="../js/sim/hero.js"></script><script src="../js/sim/ents.js"></script><script src="../js/sim/boss.js"></script><script src="../js/sim/camera.js"></script><script src="../js/sim/sim.js"></script>
+<script src="../js/render/r0-util.js"></script><script src="../js/render/r1-materials.js"></script><script src="../js/render/r2-gl.js"></script><script src="../js/render/r3-terrain.js"></script><script src="../js/render/painter.js"></script><script src="../js/render/r4-scenes.js" onerror="0"></script><script src="../js/render/r5-objects.js" onerror="0"></script><script src="../js/render/render.js"></script>
+<script>const Q=new URLSearchParams(location.search);if(!Q.has('noact'))for(const f of ['ink','pim','creatures','folk','bront','fx','cards','actors'])document.write('<script src="../js/actors/'+f+'.js"><\/script>');</script>
+<script>
+const c=document.createElement('canvas');document.body.append(c);window.T={};
+const W=innerWidth,H=Math.round(W*9/16);c.style.width=W+'px';
+function go(){const q=(k,d)=>Q.has(k)?+Q.get(k):d;T.mode=LS.Render.init(c);LS.Render.resize(W,H);const sc=Q.get('scene');let S=null;let now=q('t',10);
+if(!sc){S=LS.Sim.create(q('l',0),{seed:1});for(const f of (Q.get('flags')||'').split(',').filter(Boolean))S.flags[f]=true;const run=q('run',0);for(let i=0;i<run*120;i++)S.step({pressed:{},released:{},moveX:0,moveY:0});
+const cam=S.cam;const put=()=>{if(Q.has('x')){cam.x=cam.px=q('x',10)*64;cam.y=cam.py=q('y',10)*64;}cam.zoom=cam.pzoom=q('z',cam.zoom||1);};put();if(Q.has('hx')){S.hero.x=S.hero.px=q('hx')*64;S.hero.y=S.hero.py=q('hy')*64;}
+const t=performance.now();LS.Render.loadLevel(S);T.load=Math.round(performance.now()-t);window.S=S;const cs=[];
+const n=q('n',4);for(let i=0;i<n;i++){now+=1/60;if(Q.has('step')){S.step({pressed:{},released:{},moveX:0,moveY:0});S.step({pressed:{},released:{},moveX:0,moveY:0});for(const e of S.events.splice(0)){LS.Render.event(e,S);LS.Actors?.event?.(e,S);}}put();LS.Actors?.update?.(1/60,S);const a=performance.now();LS.Render.draw(S,1,1/60,now,{scene:'play'});cs.push(performance.now()-a);}T.cpu=cs.map(v=>Math.round(v));}
+else for(let i=0;i<q('n',3);i++){now+=1/60;LS.Render.draw(null,1,1/60,now,{scene:sc,card:Q.get('card')});}
+if(Q.has('live')){let l=performance.now();(function f(){requestAnimationFrame(f);const n2=performance.now(),d=(n2-l)/1000;l=n2;now+=d;LS.Render.draw(S,1,d,now,{scene:sc||'play'});})();}
+const r=c.width&&LS.Render.canvas;window.ok=true;
+// tour: the demo bot plays; T.to(sec) runs the sim that far without drawing, then draws a few frames (see tests/tour.mjs)
+if(S&&Q.has('tour')){const bot=LS.Bot.create(S);let at=now;T.to=(sec)=>{let n=0;const none={pressed:{},released:{},moveX:0,moveY:0};while(S.time<sec&&n++<120*60&&S.phase!=='exit'){S.step(bot.think(S)??none);const near=S.time>sec-1.2;for(const e of S.events.splice(0))if(near||/lever|gate|boss|mill|crumb|swap/i.test(e.t)){LS.Render.event(e,S);LS.Actors?.event?.(e,S);}if(near&&n%2===0){at+=1/60;LS.Actors?.update?.(1/60,S);}}
+for(let i=0;i<3;i++){at+=1/60;LS.Render.draw(S,1,1/60,at,{scene:'play'});}const h=S.hero;return S.time.toFixed(1)+'s tile '+Math.floor(h.x/64)+','+Math.floor(h.y/64)+' '+S.phase+' hearts '+S.hearts;};}}
+document.fonts.load("20px 'Storm Display'").finally(go);
+</script>
