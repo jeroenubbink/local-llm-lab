@@ -62,6 +62,7 @@
     if (G.hold > 0) { G.hold -= DT; if (inp.pressed.a || inp.pressed.x) G.late = { ...G.late, ...inp.pressed }; if (inp.released.a) G.lateUp = true; return; }
     if (G.late) { inp.pressed = { ...G.late, ...inp.pressed }; G.late = null; } if (G.lateUp) { inp.released = { ...inp.released, a: true }; G.lateUp = false; }
     if (G.bot && LS.Bot && !G.reading) { G.botPlayer ??= LS.Bot.create ? LS.Bot.create(S, Q.get('bot')) : LS.Bot; inp = G.botPlayer.think?.(S) ?? inp; } // only for steps the sim really takes: the routes are recorded step by step
+    if (G.drop > 0) { G.drop -= DT; if (LS.Phys.canDrop(S)) inp = { ...inp, down: true, moveY: 1, a: true, pressed: { ...inp.pressed, a: true, down: true } }; } // the "down" button on a touch screen is down and jump in one
     S.assist.touch = Input.device === 'touch'; S.cam.low = Math.min(150, Math.max(0, P.Touch.covered() - 140)); S.step(inp);
     if (S.events.length) { const ev = S.events.splice(0); for (const e of ev) handle(e, S); }
     if (S.phase === 'exit' && !G.pending) G.pending = { fn: finished, t: 1.5 };
@@ -71,6 +72,7 @@
     call(LS.Render, 'event', e, S); call(LS.Actors, 'event', e, S); call(LS.Audio, 'event', e, S); LS.UI.event(e, S);
     const hs = set.reduced ? 0 : 1; // the sim has its own hit-stop for hits; here only for a death and a new boss phase
     switch (e.t) {
+      case 'drop': G.drop = 0; break;
       case 'swatHit': Input.rumble(0.3, 0.5, 80); break;
       case 'enemyDown': Input.rumble(0.4, 0.4, 100); break;
       case 'hurt': Input.rumble(0.8, 0.6, 220); break;
@@ -111,8 +113,9 @@
     G.renderer = call(LS.Render, 'init', canvas) ?? 'none'; View.onresize(size); size(View.w, View.h); call(LS.Actors, 'init');
     LS.UI.init(G);
     P.Touch.init({ state: () => (G.state === 'play' ? (G.reading ? 'tap' : 'play') : G.state === 'gate' ? 'gate' : 'menu'), move: () => (G.S?.hero.inWater ? 'stick' : 'arrows'),
-      buttons: [{ id: 'a', r: 0.62, x: 0.62, y: 0.62, svg: LS.UI.jumpButton }, { id: 'x', r: 0.47, x: 1.86, y: 0.5, svg: LS.UI.swatButton }], size: () => ({ Small: 0.82, Normal: 1, Large: 1.2 })[set.buttons] ?? 1, lefty: () => set.lefty, pause: () => G.pause(), layout: LS.UI.touchLayout,
-      pull: (d) => { const S = G.S, h = S?.hero; if (d === 'down' && h?.onGround && !h.inWater && (h.ride || LS.Phys.groundUnder(S, h.x, h.y, h.w) === 'oneway')) Input.poke('a'); } }); // pulling the thumb down is enough to drop through a thin platform
+      buttons: [{ id: 'a', r: 0.62, x: 0.62, y: 0.62, svg: LS.UI.jumpButton }, { id: 'x', r: 0.47, x: 1.86, y: 0.5, svg: LS.UI.swatButton },
+        { id: 'd', r: 0.52, x: 0.62, y: 1.94, svg: LS.UI.downButton, on: () => !!G.S && LS.Phys.canDrop(G.S), press: () => { G.drop = 0.3; } }], size: () => ({ Small: 0.82, Normal: 1, Large: 1.2 })[set.buttons] ?? 1, lefty: () => set.lefty, pause: () => G.pause(), layout: LS.UI.touchLayout,
+      pull: (d) => { if (d !== 'down' || !G.S || !LS.Phys.canDrop(G.S)) return false; G.drop = 0.3; return true; } }); // pulling the thumb down does the same as the "down" button
     const ac = Sound.init(); if (ac) call(LS.Audio, 'init', ac, Sound.musicBus, Sound.sfxBus);
     G.applySettings();
     Sound.on((ready) => { LS.UI.sound(ready); if (ready && G.state === 'gate') G.title(); });

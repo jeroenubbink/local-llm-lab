@@ -14,10 +14,10 @@
     jump: '<path class="u" d="M20 5l13 14h-7v7H14v-7H7z"/><path class="l" d="M11 34h18"/>', glide: UMB, swim: '<path class="l" d="M4 14q5-5 10 0t10 0 10 0M4 24q5-5 10 0t10 0 10 0"/><path class="u" d="M20 2l6 7H14z"/>',
     swat: '<g transform="rotate(40 20 20)"><path class="u" d="M20-1q7 9 5.500 21h-11Q13 8 20-1z"/><path class="l" d="M20 20v13q0 4.500 4.500 4.500T29 33"/></g><path class="l" d="M5 22Q5 9 16 4M11 27q-2-9 4-14"/>',
     pad: (l, r) => `<rect class="p" x="1" y="10" width="38" height="20" rx="10"/><path class="${l ? 'u' : 'v'}" d="M6 20l8-6v12z"/><path class="${r ? 'u' : 'v'}" d="M34 20l-8-6v12z"/>`,
-    down: '<rect class="p" x="1" y="3" width="38" height="17" rx="8.500"/><path class="l" d="M20 9v20"/><path class="u" d="M20 38l-8-10h16z"/>', stick: '<circle class="p" cx="20" cy="20" r="17"/><path class="u" d="M20 5l4 5h-8zM20 35l4-5h-8zM5 20l5-4v8zM35 20l-5-4v8z"/><circle class="u" cx="20" cy="20" r="4.500"/>', tap: '<path class="u" d="M15 34l-5-6q-2-3 1-4 2 0 4 2V11q0-3 2.500-3t2.500 3v8l8 2q4 1 3 5l-2 8z"/><path class="l" d="M10 10q-1-6 7-7 8 0 8 7"/>', pause: '<circle class="p" cx="20" cy="20" r="17"/><path class="l" d="M15 14v12M25 14v12"/>',
+    down: '<path class="l" d="M3 13h7M30 13h7"/><path class="u" d="M20 36L7 22h7V5h12v17h7z"/>', stick: '<circle class="p" cx="20" cy="20" r="17"/><path class="u" d="M20 5l4 5h-8zM20 35l4-5h-8zM5 20l5-4v8zM35 20l-5-4v8z"/><circle class="u" cx="20" cy="20" r="4.500"/>', tap: '<path class="u" d="M15 34l-5-6q-2-3 1-4 2 0 4 2V11q0-3 2.500-3t2.500 3v8l8 2q4 1 3 5l-2 8z"/><path class="l" d="M10 10q-1-6 7-7 8 0 8 7"/>', pause: '<circle class="p" cx="20" cy="20" r="17"/><path class="l" d="M15 14v12M25 14v12"/>',
   };
   const ti = (k, round) => `<svg class="ti" viewBox="${round ? '-7 -7 54 54' : '0 0 40 40'}">${round ? '<circle class="p" cx="20" cy="20" r="25"/>' : ''}${k}</svg>`;
-  P.touchGlyphs = { a: ti(TI.jump, true), x: ti(TI.swat, true), move: ti(TI.stick), 'move-x': ti(TI.pad(1, 1)), left: ti(TI.pad(1, 0)), right: ti(TI.pad(0, 1)), down: ti(TI.down), up: ti(TI.stick), ok: ti(TI.tap), b: '', start: ti(TI.pause) };
+  P.touchGlyphs = { a: ti(TI.jump, true), x: ti(TI.swat, true), move: ti(TI.stick), 'move-x': ti(TI.pad(1, 1)), left: ti(TI.pad(1, 0)), right: ti(TI.pad(0, 1)), down: ti(TI.down, true), up: ti(TI.stick), ok: ti(TI.tap), b: '', start: ti(TI.pause) };
 
   /* ---------- the story */
   const CARDS = {
@@ -76,10 +76,10 @@
   const slider = (act, label, v) => `<div class="item row" data-act="${act}" data-kind="slider" data-min="0" data-max="10" data-step="1" data-value="${v}"><span>${label}</span><div class="trk" data-track><i></i><b></b></div><em data-out>${v}</em></div>`;
   const toggle = (act, label, on, note = '') => `<div class="item row" data-act="${act}" data-kind="toggle" data-value="${on ? 1 : 0}"><span>${label}${note ? `<small>${note}</small>` : ''}</span><div class="sw"></div><em data-out>${on ? 'On' : 'Off'}</em></div>`;
   const foot = (...p) => `<div class="foot">${p.map(([g, t]) => `<span>${g}${t}</span>`).join('')}</div>`, FT = () => foot([glyph('move'), 'Choose'], [glyph('ok'), 'Confirm'], [glyph('b'), 'Back']);
-  const rich = (t) => String(t ?? '').replace(/\{key:(\w+)\}/g, (m, k) => ({ move: glyph('move-x'), jump: glyph('a'), swat: glyph('x'), down: glyph('down'), up: glyph('up'), swim: glyph('move') }[k] ?? glyph(k)));
+  const rich = (t) => String(t ?? '').replace(/\{key:(\w+)\}/g, (m, k) => ({ move: glyph('move-x'), jump: glyph('a'), swat: glyph('x'), down: glyph('down'), drop: glyph('down') + `<span class="if-key">${glyph('a')}</span>`, up: glyph('up'), swim: glyph('move') }[k] ?? glyph(k)));
 
   const choice = (act, label, v, list) => `<div class="item row if-touch" data-act="${act}" data-kind="choice" data-options="${list.join('|')}" data-value="${v}"><span>${label}</span><em data-out>${v}</em></div>`; // touch only
-  const UI = (LS.UI = { current: '', jumpButton: ['jump', 'glide', 'swim'].map((k) => `<svg class="ti i-${k}" viewBox="0 0 40 40">${TI[k]}</svg>`).join(''), swatButton: ti(TI.swat) });
+  const UI = (LS.UI = { current: '', jumpButton: ['jump', 'glide', 'swim'].map((k) => `<svg class="ti i-${k}" viewBox="0 0 40 40">${TI[k]}</svg>`).join(''), swatButton: ti(TI.swat), downButton: ti(TI.down) });
   UI.touchLayout = function ({ scale, pause, L }) { const over = (L.x + L.w - (pause.x - pause.r - 8)) / scale; document.body.style.setProperty('--rgap', Math.max(34, over).toFixed(0) + 'px'); }; // the letters make room for the pause button
   let G, hud = {}, busy = false, gateHits = 0, toastT = 0, story = null, results = null, L = {}, signEl, signId = null;
 
@@ -161,7 +161,7 @@
   }
   function howto(back) {
     const c = (g, t, d) => `<div><div class="pic">${g}</div><b>${t}</b><p>${d}</p></div>`;
-    $('.how').innerHTML = `<div class="g6">${c(glyph('move-x'), 'Run', '<span class="if-key">The stick works too.</span><span class="if-touch">Left thumb. Slide it back to turn round, pull it down to drop through thin planks.</span>')}${c(glyph('a'), 'Jump', '<span class="if-touch">The whole right side is this button. </span>Hold it longer to jump higher.')}${c(glyph('a') + '<u>again, hold</u>', 'Glide', 'Press jump again in the air and hold. Wind will carry you.')}${c(glyph('x'), 'Swat', 'Swing the umbrella at crabs, bells, levers, and anything thrown at you.<span class="if-touch"> Your thumb can roll onto it in mid-jump.</span>')}${c(glyph('a') + '<u>hold</u>', 'Bounce', 'Land on awnings, jellies and most enemies. Hold jump to go higher.')}${c(glyph('move'), 'Swim', `Any direction. ${glyph('a')} is a strong stroke. The bubbles around you are your air.`)}</div>
+    $('.how').innerHTML = `<div class="g6">${c(glyph('move-x'), 'Run', '<span class="if-key">The stick works too.</span><span class="if-touch">Left thumb. Slide it back to turn round.</span>')}${c(glyph('a'), 'Jump', `<span class="if-touch">The whole right side is this button. </span>Hold it longer to jump higher.<span class="if-touch"> On thin planks ${glyph('down')} appears: tap it to drop through.</span>`)}${c(glyph('a') + '<u>again, hold</u>', 'Glide', 'Press jump again in the air and hold. Wind will carry you.')}${c(glyph('x'), 'Swat', 'Swing the umbrella at crabs, bells, levers, and anything thrown at you.<span class="if-touch"> Your thumb can roll onto it in mid-jump.</span>')}${c(glyph('a') + '<u>hold</u>', 'Bounce', 'Land on awnings, jellies and most enemies. Hold jump to go higher.')}${c(glyph('move'), 'Swim', `Any direction. ${glyph('a')} is a strong stroke. The bubbles around you are your air.`)}</div>
       <div class="g3"><div>${env}<p>Three <b>lost letters</b> are hidden in every place.</p></div><div>${brass}<p>Fifty <b>buttons</b> sew on one more heart.</p></div><div>${seal}<p>A <b>postbox</b> remembers you. Out of hearts, you wake up there.</p></div></div><nav class="menu">${item('back', 'Done', 'data-first')}</nav>`;
     show('howto', { back, on: { back } });
   }

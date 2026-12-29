@@ -1,5 +1,5 @@
 /* Swiping, tested in the page itself.
-   TOUCH=1 GPU=1 LIMIT=400 Q="?garden=1&skipgate=1" node tools/play.mjs maze/index.html js:maze/tests/touch-page.js "eval:W.swipes()" "eval:W.play()"
+   TOUCH=1 GPU=1 LIMIT=400 Q="?garden=1&skipgate=1" node tools/play.mjs maze/index.html js:maze/tests/touch-page.js wait:4000 "eval:W.swipes()" "eval:W.play()"
    W.swipes(): hundreds of sloppy swipes and taps (crooked, short, slow, in a bow, one finger that never lifts) against what was meant.
    W.play():   the careful bot plays a garden; its wishes reach the game only as swipes and taps. */
 (() => {

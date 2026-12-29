@@ -83,6 +83,13 @@
     for (let c = Math.floor((x - w / 2 + EPS) / T); c <= Math.floor((x + w / 2 - EPS) / T); c++) { if (solidCell(S, c, r) && !solidCell(S, c, r - 1)) return 'solid'; if (onewayCell(S, c, r)) one = true; }
     return one ? 'oneway' : null;
   }
+  /* does Pim stand on something thin, with a safe place to land straight below? The touch controls show their "down" button then */
+  function canDrop(S) {
+    const h = S.hero, L = S.level; if (S.phase !== 'play' || !h.onGround || h.inWater || h.hurtT > 0 || !(h.ride || groundUnder(S, h.x, h.y, h.w) === 'oneway')) return false;
+    const c0 = Math.floor((h.x - h.w / 2 + EPS) / T), c1 = Math.floor((h.x + h.w / 2 - EPS) / T);
+    for (let r = Math.floor((h.y + 1) / T) + 1; r < L.h; r++) { let land = false; for (let c = c0; c <= c1; c++) { if (HAZ[L.cells[r * L.w + c]]) return false; if (solidCell(S, c, r) || onewayCell(S, c, r) || isWater(S, c * T + T / 2, r * T + T / 2)) land = true; } if (land) return true; }
+    return false;
+  }
   // hazard tiles: a small box in the middle of the thorns, and only when not already moving away from them
   function hazardHit(S, x, y, w, h, vx, vy) {
     const L = S.level, x0 = Math.floor((x - w / 2) / T), x1 = Math.floor((x + w / 2) / T), y0 = Math.floor((y - h) / T), y1 = Math.floor((y - EPS) / T);
@@ -102,5 +109,5 @@
     return false;
   }
   function waterTop(S, x, y) { let t = Math.floor(y / T) * T; while (t > 0 && isWater(S, x, t - 1)) t -= T; for (const g of S.waters) if (x >= g.x && x < g.x2 && y >= g.y && y < g.y2 && !isWater(S, x, g.y - 1)) return g.y; return t; }
-  LS.Phys = { solidCell, onewayCell, solidAt, boxHits, move, groundUnder, hazardHit, isWater, waterTop, HAZ };
+  LS.Phys = { solidCell, onewayCell, solidAt, boxHits, move, groundUnder, canDrop, hazardHit, isWater, waterTop, HAZ };
 })(typeof window !== 'undefined' ? window : globalThis);

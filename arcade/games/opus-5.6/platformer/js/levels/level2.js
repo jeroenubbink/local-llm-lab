@@ -129,7 +129,7 @@
       {"type":"lever","x":78,"y":9,"opens":"m1"},
       {"type":"sign","x":76,"y":9,"text":"{key:swat}","icon":"lever"},
       {"type":"prop","x":58,"y":9,"kind":"tree"},
-      {"type":"sign","x":98,"y":37,"text":"{key:down}{key:jump}","icon":"dive"},
+      {"type":"sign","x":98,"y":37,"text":"{key:drop}","icon":"dive"},
       {"type":"prop","x":101,"y":39,"kind":"rope"},
       {"type":"prop","x":102,"y":46,"kind":"lamp"},
       {"type":"prop","x":107,"y":46,"kind":"barrels"},

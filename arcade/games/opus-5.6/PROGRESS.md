@@ -81,3 +81,9 @@ Code: `shared/touch.js` (its first comment explains the modes and the options), 
 
 Tested with simulated fingers: all four levels and gardens 1, 2 and 6 finished through touch events only (level 2 on an upright, turned phone); 98 to 100 % of 1000 sloppy swipes per screen size read as meant; 60 fps in Brave (also with the processor slowed down six times) and Firefox; WebKitGTK 2.52 plays both; canvases and textures at most about 230 MB. Existing tests rerun, desktop picture unchanged.
 **Not tested:** a real phone or tablet, real Safari, how it feels to a child. Firefox crashed once in 19 runs of its headless test; the other 18 were fine and the cause is unknown.
+
+### The missing "down" (29 December 2026)
+Found by a child on level 2: the sign at the planks asked for down + jump, and a touch screen had no down. Only a flick of about 0.12 s did it; anything slower walked Pim off the planks first.
+- Now: a yellow button with an arrow down above the jump button, there whenever Pim stands on something thin with a safe landing below (`LS.Phys.canDrop`). One tap = down and jump in one (`G.drop` in main.js). `touch.js` buttons can have `on()` and `press()` for this.
+- Why the test had missed it: `tests/touch-page.js` corrected the direction of every step to the recorded one, down included. Now only the drawn button can cause a drop there; the run fails when it does not appear.
+- A tablet keeps old files: the script and style links carry `?v=DATE`. After a change that tablets must get, raise it in both `index.html` files and in the start page: `sed -i "s/?v=[0-9]*/?v=$(date +%Y%m%d%H)/g" index.html maze/index.html platformer/index.html`.

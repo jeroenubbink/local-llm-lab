@@ -14,9 +14,10 @@
    P.Touch.init({
      state()   'play' (fingers steer) | 'tap' (any tap = main button) | 'menu' | 'gate'
      move()    see above            tap: true = a quick tap while swiping is the main button
-     buttons   [{ id: 'a', r, x, y, svg }, ...]  r, x, y in button sizes, measured from the lower corner; the first is the main button
+     buttons   [{ id: 'a', r, x, y, svg }, ...]  r, x, y in button sizes, measured from the lower corner; the first is the main button.
+               With on() and press() a button is only there while on() is true, and a tap on it calls press(); thumbs do not roll onto it
      size()    1 = normal           lefty() true = mirrored
-     pause()   the pause button     pull(dir) a quick pull 'up' | 'down' while walking
+     pause()   the pause button     pull(dir) a pull 'up' | 'down' while walking; returns true if the game did something with it: then the walking stops
      P.Touch.behind([[x, y], ...])  every frame: figures a control must not hide        P.Touch.covered()  height of the stage behind the controls
      layout(info)  after every change of size: { u, scale, pause: { x, y, r }, L }
    }); css variables --t-bg --t-line --t-ink --t-lit colour the buttons. ?touch=1 shows them on a computer, a mouse then works as a finger. */
@@ -40,6 +41,7 @@
   #touch svg{display:block;width:100%;height:100%;overflow:visible}
   .t-b{border-radius:50%;background:var(--t-bg);box-shadow:inset 0 0 0 2.5px var(--t-line);color:var(--t-ink)}.t-b>span{position:absolute;inset:16%;transition:transform .08s}
   #touch.play .t-b.dn{opacity:1;background:var(--t-lit)}.t-b.dn>span{transform:scale(1.12)}
+  #touch .t-b.off{opacity:0!important;visibility:hidden!important}#touch.play .t-b.now{background:var(--t-lit);opacity:.96}.t-b.now::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--t-lit);animation:t-ring 1.2s ease-out infinite}.t-b.now>span{animation:t-bob 1.2s ease-in-out infinite}@keyframes t-ring{from{transform:none;opacity:.9}to{transform:scale(1.34);opacity:0}}@keyframes t-bob{0%,100%{transform:translateY(-4%)}50%{transform:translateY(7%)}}
   .t-pad>div{position:absolute;inset:0;display:none}.t-pad[data-m=arrows] .m-arrows,.t-pad[data-m=stick] .m-stick,.t-pad[data-m=dpad] .m-dpad{display:block}#touch.play .t-pad.dn{opacity:.9}
   .t-pad .f{fill:var(--t-bg);stroke:var(--t-line);stroke-width:2.5;stroke-linejoin:round}.t-pad .g{fill:var(--t-ink);transition:fill .06s}.t-pad .hl{fill:transparent;transition:fill .06s}
   .t-pad[data-d~=left] .hl.left,.t-pad[data-d~=right] .hl.right,.t-pad[data-d~=up] .hl.up,.t-pad[data-d~=down] .hl.down{fill:var(--t-lit)}
@@ -56,7 +58,7 @@
   /* ---------------------------------------------------------------- set-up and sizes */
   T.init = function (c) {
     cfg = c; const st = doc.createElement('style'); st.textContent = CSS; doc.head.prepend(st); el = doc.createElement('div'); el.id = 'touch';
-    el.innerHTML = `<div class="t-pad t-play"><div class="m-arrows">${PAD.arrows}</div><div class="m-stick">${PAD.stick}<i class="t-knob"></i></div><div class="m-dpad">${PAD.dpad}</div></div>${cfg.buttons.map((b) => `<div class="t-b t-play t-${b.id}"><span>${b.svg}</span></div>`).join('')}<div class="t-b t-play t-pause"><span>${PAUSE}</span></div><div class="t-b t-back"><span>${BACK}</span></div><div class="t-mark"><svg viewBox="0 0 40 40"><path d="M12 8l14 12-14 12" fill="none" stroke="var(--t-mark,#fff)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+    el.innerHTML = `<div class="t-pad t-play"><div class="m-arrows">${PAD.arrows}</div><div class="m-stick">${PAD.stick}<i class="t-knob"></i></div><div class="m-dpad">${PAD.dpad}</div></div>${cfg.buttons.map((b) => `<div class="t-b t-play t-${b.id}${b.on ? ' now off' : ''}"><span>${b.svg}</span></div>`).join('')}<div class="t-b t-play t-pause"><span>${PAUSE}</span></div><div class="t-b t-back"><span>${BACK}</span></div><div class="t-mark"><svg viewBox="0 0 40 40"><path d="M12 8l14 12-14 12" fill="none" stroke="var(--t-mark,#fff)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
     doc.body.appendChild(el); const q = (s) => el.querySelector(s); pad = q('.t-pad'); knob = q('.t-knob'); mark = q('.t-mark'); btn = { pause: q('.t-pause'), back: q('.t-back') }; for (const b of cfg.buttons) btn[b.id] = q('.t-' + b.id);
     const o = { capture: true }; root.addEventListener('pointerdown', down, o); root.addEventListener('pointermove', move, o); root.addEventListener('pointerup', up, o); root.addEventListener('pointercancel', up, o);
     // the browser must do nothing of its own with a finger: no scrolling, zooming, text loupe, going back from the edge, late clicks
@@ -76,7 +78,7 @@
   /* the game tells where its important figures are, in stage pixels (1920 x 1080): a control in front of one of them goes see-through */
   T.behind = function (pts) {
     if (!el || Input.device !== 'touch') return; const L = View.L, k = L.w / 1920, at = pts.map(([x, y]) => [L.x + x * k, L.y + y * k]), hit = (x, y, w, h) => at.some(([X, Y]) => Math.abs(X - x) < w && Math.abs(Y - y) < h);
-    const set = (e, on) => { if (e.thin !== on) { e.thin = on; e.classList.toggle('thin', on); } }; for (const b of cfg.buttons) { const s = spot[b.id]; set(btn[b.id], hit(s.x, s.y, s.r + 14, s.r + 14)); }
+    const set = (e, on) => { if (e.thin !== on) { e.thin = on; e.classList.toggle('thin', on); } }; for (const b of cfg.buttons) if (!b.on) { const s = spot[b.id]; set(btn[b.id], hit(s.x, s.y, s.r + 14, s.r + 14)); }
     const flat = mode === 'arrows'; set(pad, mode !== 'swipe' && hit(vis.x, vis.y, 1.05 * u + 14, (flat ? 0.55 : 1) * u + 14));
   };
   T.covered = () => { const L = View.L; return el && L && Input.device === 'touch' ? clamp(((L.y + L.h - (home.y - 0.5 * u)) / L.w) * 1920, 0, 540) : 0; }; // how much of the lower edge of the stage lies behind the controls, in stage pixels
@@ -94,19 +96,21 @@
   function grab(f) { // what this finger is going to do
     const m = cfg.move(), left = cfg.lefty?.() ? f.x > View.L.W * 0.55 : f.x < View.L.W * 0.45; f.keys = new Set();
     if (near(f, spot.pause, 1.45)) { f.role = 'pause'; btn.pause.classList.add('dn'); return; }
-    const hit = cfg.buttons.find((b, i) => i && near(f, spot[b.id], 1.35)) ?? cfg.buttons.find((b) => near(f, spot[b.id], 1.25)); if (hit) { f.role = 'btn'; return press(f, hit.id); }
+    const now = cfg.buttons.find((b) => b.shown && near(f, spot[b.id], 1.2)); if (now) { f.role = 'now'; f.b = btn[now.id]; f.b.classList.add('dn'); buzz(); now.press(); return; }
+    const hit = cfg.buttons.find((b, i) => i && !b.on && near(f, spot[b.id], 1.35)) ?? cfg.buttons.find((b) => !b.on && near(f, spot[b.id], 1.25)); if (hit) { f.role = 'btn'; return press(f, hit.id); }
     if (m === 'swipe') { f.role = 'swipe'; f.pts = [[f.x, f.y, f.t0]]; f.last = -1; f.swiped = false; return; }
     if (!left) { f.role = 'btn'; return press(f, cfg.buttons[0].id); }
     for (const o of fingers.values()) if (o.role === 'move') o.role = 'none'; f.role = 'move'; pad.classList.add('dn'); vis.idle = 0; start(f, m);
   }
   function move(e) {
     const f = fingers.get(e.pointerId); if (!f) return; f.seen = performance.now(); f.t = e.timeStamp || f.seen; [f.x, f.y] = View.at(e.clientX, e.clientY); f.far = Math.max(f.far, hyp(f.x - f.sx, f.y - f.sy)); if (cfg.state() !== 'play') return;
-    if (f.role === 'swipe') swipe(f); else if (f.role === 'move') steer(f); else if (f.role === 'btn') for (const b of cfg.buttons) { const on = near(f, spot[b.id], 1.12); if (on && !f.keys.has(b.id)) press(f, b.id); else if (!on && b.id !== cfg.buttons[0].id && f.keys.has(b.id) && f.keys.size > 1) let_(f, b.id); }
+    if (f.role === 'swipe') swipe(f); else if (f.role === 'move') steer(f); else if (f.role === 'btn') for (const b of cfg.buttons) if (!b.on) { const on = near(f, spot[b.id], 1.12); if (on && !f.keys.has(b.id)) press(f, b.id); else if (!on && b.id !== cfg.buttons[0].id && f.keys.has(b.id) && f.keys.size > 1) let_(f, b.id); }
   }
   function up(e) {
     const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(f.id); const off = e.type === 'pointercancel', st = cfg.state(); if (!off) [f.x, f.y] = View.at(e.clientX, e.clientY);
     if (f.role === 'pause') { btn.pause.classList.remove('dn'); if (!off && st === 'play' && near(f, spot.pause, 2)) cfg.pause(); return; }
     if (f.role === 'back') { btn.back.classList.remove('dn'); if (!off && near(f, spot.back, 1.8)) Menu.input(['back']); return; }
+    if (f.role === 'now') { f.b.classList.remove('dn'); return; }
     if (f.role === 'btn') { for (const k of [...f.keys]) let_(f, k); return; } if (f.role === 'move') return drop();
     if (f.role === 'swipe') { if (!off && cfg.tap && !f.swiped && f.far < 14 && performance.now() - f.t0 < 280 && st === 'play') { Input.poke('a'); show(f.x, f.y, -1); buzz(); } return; }
     if (f.role !== 'menu' || off || f.far > 26 || e.pointerType === 'mouse') return; if (f.item?.dataset.act === 'full') auto = !Fullscreen.active; else full();
@@ -150,7 +154,7 @@
   function steer(f) {
     if (f.m === 'arrows') {
       const r = 0.2 * u, h = 0.07 * u; if (!f.dir) { if (Math.abs(f.x - f.ax) > r) f.dir = Math.sign(f.x - f.ax); } if (f.dir) { if ((f.x - f.ax) * f.dir > r) f.ax = f.x - f.dir * r; else if ((f.x - f.ax) * f.dir < -h) { f.dir = -f.dir; f.ax = f.x - f.dir * r; } }
-      const dy = f.y - f.ay; if (!f.pull && Math.abs(dy) > 0.36 * u) { f.pull = Math.sign(dy); f.top = f.y; if (performance.now() - f.t0 < 260 && Math.abs(f.x - f.sx) < Math.abs(dy) * 0.7) { f.dir = 0; f.ax = f.x; } /* a quick flick straight down: no walking */ cfg.pull?.(f.pull > 0 ? 'down' : 'up'); } else if (f.pull) { f.top = f.pull > 0 ? Math.max(f.top, f.y) : Math.min(f.top, f.y); if ((f.top - f.y) * f.pull > 0.22 * u) { f.pull = 0; f.ay = f.y; } }
+      const dy = f.y - f.ay; if (!f.pull && Math.abs(dy) > 0.36 * u) { f.pull = Math.sign(dy); f.top = f.y; const took = cfg.pull?.(f.pull > 0 ? 'down' : 'up'); if (took || (performance.now() - f.t0 < 260 && Math.abs(f.x - f.sx) < Math.abs(dy) * 0.7)) { f.dir = 0; f.ax = f.x; } /* a quick flick straight down: no walking */ } else if (f.pull) { f.top = f.pull > 0 ? Math.max(f.top, f.y) : Math.min(f.top, f.y); if ((f.top - f.y) * f.pull > 0.22 * u) { f.pull = 0; f.ay = f.y; } }
       dirs([...(f.dir < 0 ? ['left'] : f.dir > 0 ? ['right'] : []), ...(f.pull ? [f.pull > 0 ? 'down' : 'up'] : [])]); f.vx = f.x - f.dir * 0.5 * u; f.vy = clamp(f.y, home.y - 3 * u, home.y + 0.2 * u); return;
     }
     let dx = f.x - f.ax, dy = f.y - f.ay, l = hyp(dx, dy); const R = (f.m === 'stick' ? 0.46 : 0.62) * u; if (l > R) { const k = (l - R) / l; f.ax += dx * k; f.ay += dy * k; dx = f.x - f.ax; dy = f.y - f.ay; l = R; } f.vx = f.ax; f.vy = f.ay;
@@ -162,7 +166,9 @@
   let was = ''; const slowT = { n: 0, t: 0, bad: 0, skip: 0 };
   function poll(now, dt) {
     if (!cfg || Input.device !== 'touch') { if (was) { was = ''; release(); } return; } const st = cfg.state(); if (st !== was) { if (was === 'play') release(); was = st; el.classList.toggle('play', st === 'play'); el.classList.toggle('menu', st === 'menu'); slowT.skip = 1; }
-    if (st !== 'play') return; pace(dt); const m = cfg.move(); if (m !== mode) { mode = m; pad.dataset.m = m; pad.style.display = m === 'swipe' ? 'none' : ''; for (const f of fingers.values()) if (f.role === 'move') change(f, m); }
+    if (st !== 'play') return; pace(dt);
+    for (const b of cfg.buttons) if (b.on) { const on = b.on(); b.t = on ? Math.max(0, b.t ?? 0) + dt : Math.min(0, b.t ?? 0) - dt; const show = b.shown ? b.t > -0.2 : b.t > 0.08; if (show !== !!b.shown) { b.shown = show; btn[b.id].classList.toggle('off', !show); } } // no flicker at the edge of a plank
+    const m = cfg.move(); if (m !== mode) { mode = m; pad.dataset.m = m; pad.style.display = m === 'swipe' ? 'none' : ''; for (const f of fingers.values()) if (f.role === 'move') change(f, m); }
     for (const f of fingers.values()) { // a thumb that was already down when the level began joins in
       if (f.role === 'menu' || !f.role) { f.t0 = performance.now(); f.sx = f.x; f.sy = f.y; f.far = 99; grab(f); }
       if (f.role === 'move') { if (f.m === 'arrows' && !f.pull) f.ay += (f.y - f.ay) * (1 - Math.exp(-dt / 0.3)); const k = 1 - Math.exp(-dt / 0.045), L = View.L; vis.x += (clamp(f.vx, 1.0 * u, L.W - 1.0 * u) - vis.x) * k; vis.y += (clamp(f.vy, 0.6 * u, L.H - 0.5 * u) - vis.y) * k; vis.idle = 0; drawPad(); } }

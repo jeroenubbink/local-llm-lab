@@ -25,8 +25,9 @@ not count as one. After that you can play with the controller alone.
 
 Controllers can be connected at any moment. If one drops out, the game pauses.
 
-**On a touch screen:** the left thumb walks (a small slide back turns round, a pull down drops through thin planks, under water it is a stick). The whole
-right side is the jump button: again in the air and hold to glide. The umbrella button swats, and the thumb can roll onto it in mid-jump. Jumps are
+**On a touch screen:** the left thumb walks (a small slide back turns round, under water it is a stick). The whole
+right side is the jump button: again in the air and hold to glide. The umbrella button swats, and the thumb can roll onto it in mid-jump.
+On thin planks a yellow button with an arrow down appears above the jump button: tap it to drop through. Jumps are
 forgiven a little more than with keys. How to open the game on a tablet is in the [README one folder up](../README.md#on-a-tablet-or-phone).
 
 ## How it plays

@@ -37,7 +37,7 @@ Touch controls appear by themselves. Good to know:
 | Move | swipe anywhere; the finger may stay down | left thumb: two arrows that follow the thumb; under water a stick |
 | Main button | tap anywhere, or the feather: Flit | the whole right side: jump, again in the air and hold to glide |
 | Second button | | umbrella: swat. The thumb can roll onto it in mid-jump |
-| Down | | flick or pull the left thumb down: drop through thin planks |
+| Down | | on thin planks a yellow button with an arrow down appears above the jump button: tap it to drop through |
 
 ## What makes them feel good
 **Forgiving in ways you do not notice**
