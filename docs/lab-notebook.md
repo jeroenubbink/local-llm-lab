@@ -205,3 +205,17 @@ Changed lines vs base: 244 / 222 / 189 / 223. Flash-Next: fewer tokens, finishes
 - 2026-12-26 Flash-Next platformer (EMBERLING) continued without a time limit: CONTINUE_MSG=... LIMIT=999999 arcade/run resume.
 - 2026-12-26 EMBERLING done: 71.7 more minutes (131.7 total, 326K tokens, 5,164 lines), 12 bugs fixed by playing, README written, canvas
   centred. Pushed; games page redeployed. Not playtested by the user yet.
+- 2026-12-27 arcade round 2: each model researched (RESEARCH.md, pi-web-access) and improved its own games (tasks/round2, maze games
+  checked with arcade/tools/mazecheck.py). Verdicts in docs/results.md §5. Commit 330b304.
+- 2026-12-28 reference: Claude Opus 5.6 (cloud, xhigh, Claude Code) made Mothwane (maze) and A Letter for the Storm (platformer) from
+  ~/dev/example_games/PLAN.md; copied with `git archive HEAD` into arcade/games/opus-5.6 (commits 1e40038, 1e740e1 touch, 93073e8 touch
+  down button = example_games 09f6eb0). Update the same way: archive into a temp dir, diff -rq, copy over.
+- 2026-12-28/29 arcade rounds 3-7: five review rounds, each model on its OWN maze (games/NAME-maze-3..7; run's prev() copies NAME-maze-(N-1)).
+  Per round: Claude Code reviews (screenshots with games/opus-5.6/tools/play.mjs, mazecheck, the game's beginner bot) into
+  tasks/reviews/NAME-maze-N.md, `python3 tools/mkiter.py N` fills tasks/maze-iter.md into tasks/roundN, then
+  `GAME=maze ROUND=N LIMIT=3600 ./run resume >> run-maze-iter.log`. Totals 52 / 79 / 202 min (qwen4 / mistral / flash).
+  If pi stops with code 1 (Basalt "prompt failed"), move the session to sessions/failed, reset the state entry, resume.
+  Final verdicts on the page (#iterate) and in docs/results.md. Commit e59ac47.
+- Open ideas: a fix round for OVERCLOCK (edge corridors without an outer wall hide where the wrap tunnels are; enemies jitter back and
+  forth); a plan with a clear art direction for Qwen4 ("SNES-like games"); the cross-over rounds prepared in arcade/tasks/crossover
+  (all improve the worst maze; a platformer cross-over on EMBER). Start none without the user's go.
