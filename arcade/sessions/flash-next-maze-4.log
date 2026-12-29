@@ -1,0 +1,19 @@
+Iteration 2 complete. Summary against the review, top gap first:
+
+**1. Walls — solid material now.** `buildMazeLayerFor()` draws a gradient wall mass with per-tile tone, scratches, vents, rivets, plate seams and grain, then a bevel pass (lit top/left lips, dark bottom/right) and a thin neon trim. Corridors are carved first, with the wall lip throwing an overhang shadow onto the lane.
+
+**2. Outside ≠ wall.** Margin panels got their own darker gradient, border, status LEDs and a lit conduit facing the maze, over the six themed scenes — scene / wall / corridor now read as three materials.
+
+**3. Text.** `font.js` renders at integer pixel scale only (kills the half-pixel jaggedness); BEST, BITS LEFT, HOLD SHIFT/RT, crew state, tags, settings lines all raised to scale 2 with brighter colours.
+
+**4. Dots & pulse cells.** Dots are a cached per-theme additive glow sprite (white core, tight halo) with twinkle; pulse cells bloom, spin a star core and breathe a double ring. First draft flooded corridors with 184 tile-sized tan blobs — caught via screenshot inspection and rebuilt smaller.
+
+**5. Juice.** Daemon eat → `timeScale` 1→0.22 for ~0.4 s (in the fixed-step loop) + shockwave/flash/shake; tunnel warp flashes and sparks both mouths; staged clear (slam-in title, counting bonus, sparkle sweep); shutter-bar screen wipes (first draft was blinding yellow — reworked to dark shutters with lit edges).
+
+**6. Loudness — measured.** New `tools/loudness.mjs` renders 10 s of all 8 tracks + busy SFX through the live chain in an `OfflineAudioContext`. After re-chaining to buses → makeup (4.4) → compressor → soft-clip limiter: **RMS −16.8…−17.6 dBFS, peaks −2.2…−2.4 dBFS, 0 clipped samples, 8/8 in target.**
+
+**Verified:** e2e headless Brave **55/55, 0 console errors** (includes fixed stick checks); `mazecheck.py` green; beginner curve 100/100/92/75/58/33 % (sim untouched — tail drift is seed noise); slow-mo proven in-engine; screenshots judged at full size.
+
+**Not verified:** listening balance, rumble on real hardware, weak-GPU perf, `file://` this round.
+
+`ROADMAP.md` iteration 2 rewritten with shipped/verified/found-and-fixed; `README.md` gained a round-4 section, the loudness method, and the re-measured bot table.

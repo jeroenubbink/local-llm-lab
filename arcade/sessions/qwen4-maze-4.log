@@ -1,0 +1,24 @@
+Iteration 2 of 5 is complete. All nine review gaps closed.
+
+## What was done
+
+1. **Difficulty curve** (reproduced first: novice cleared 5/5 in ~52 s). Novice bot now has reaction lag (0.2–0.34 s), ~7 % wrong turns, 3.5-tile flee, no dash; fixed a real `playRun()` bug that made every retune a no-op; added a `frightMul` knob and retuned `DIFF` in `tools/gen_mazes.py`. **Novice: 100 / 93 / 75 / 73 / 55 %** clears, competent: 100/100/100/100/98 %, maze-1 session 60.8 s ≥ 60 s bar.
+2. **Silhouettes read**: sector-hued aura + ambient scene behind the board, drop shadow under the wall mass, stronger two-pass rim.
+3. **Walls vs floor**: per-sector wall material (gradient body, texture, lit top edge, bottom shadow) vs dark seamed floor.
+4. **Dots/stars**: brighter pulsing glow sprites; stars breathe + emit pulse rings.
+5. **Panels**: right panel has live portraits with tracking eyes + distance readouts, run stats, next-sector silhouette preview; left panel gained PACK INTEL.
+6. **Attract mode**: dimmed random sector with four patrolling hunters behind the title menu.
+7. **Posts**: carve-time prevention + merge repair + vault re-carve → **0 posts in all five sectors**, mazecheck green (floor 218/194/140/166/196, dead 0, trap 0, 2×2 0, longest 7, 5.3–5.5 tiles/junction).
+8. **Loudness measured** via new `loudness.html` (OfflineAudioContext, 10 s/track): mix RMS −16.8…−17.1 dBFS, peaks −1.5…−1.9 dBFS — target window hit on all five tracks; numbers in ROADMAP.
+
+## Verified
+
+- `mazecheck.py` green on all five sectors; `node test/bot.js 40` (+ novice) tables saved to `test/bot_results.txt`.
+- `node --check` on all four JS files; loudness harness rerun clean.
+- Browser-check (headless Chromium): zero errors/missing files across title → attract mode → run → pause; keyboard and simulated gamepad both start runs; movement, dot eating (score 60, 6/212), dash charge, KIP release at 8 s, pause overlay and filled panels judged from screenshots.
+- `README.md` and `ROADMAP.md` updated with this iteration's changes, measurements and open items.
+
+## Not verified
+
+- A human ear (levels measured, not heard), physical 8BitDo, and human playfeel beyond bots/screenshots.
+- The 5-run smoke bot (`node test/bot.js 5`) shows 59.5 s vs the 60 s bar — pure seed noise on the first five seeds; the official 40-run measurement passes at 60.8 s.

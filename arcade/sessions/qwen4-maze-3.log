@@ -1,0 +1,16 @@
+Iteration 1 of 5 is complete. Summary:
+
+**What changed this iteration**
+- `tools/gen_mazes.py` — per-sector silhouette masks (rect / octagon / cross / lens / house), multi-seed candidate retry, 2×2-aware repair; five sectors now differ in floor area, junction density, tunnels, hue, scene and music key. `python3 mazecheck.py mazes.json`: 0 dead ends, 0 traps, 0 open 2×2, longest corridor ≤ 7, 1–2 tunnels each.
+- `js/core.js` — phase dash (charged by motes/stars, phases through hunters), mercy protocol (−3%/death, max 3), per-maze surges/start, `dotsTotal`. Still pure/DOM-free.
+- `js/audio.js` — per-sector key/tempo/lead, proximity-reactive layers, surge variation, scale-climbing eat notes, compressor-limiter, saved 80%/85% music/SFX sliders; API surface kept.
+- `js/game.js` — full rewrite: 1920×1080 cabinet with side-panel HUD (progress + dash meters, live hunter roster), textured wall masses + floors, per-sector ambient scenes, per-frame light mask, animated characters with eyes/trails/squash, particles/shake/hitstop/slow-mo, all screens, fixed 120 Hz sim with interpolation.
+- `test/bot.js` tables recorded in `test/bot_results.txt`; `README.md` rewritten; `ROADMAP.md` created (done / measured / open / decisions / iteration 2–5 candidates).
+
+**Verified**
+- Bot: competent 25/25 clears per sector, avg session 63–71 s; novice 25/25 clears, ~17 s shorter sessions and ~15 s earlier first deaths — the ramp is measured, not asserted.
+- Browser (headless Chromium): zero errors/missing files across boot→title→how-to→settings→run; keyboard and simulated gamepad both exercised end-to-end (D-pad movement, A/B/Start, menu navigation, pause, sliders); all five sectors screenshot-judged; dash correctly refuses below full charge; pause→B quit guarded.
+- `node --check` on every JS file; all `localStorage` access try/catch-guarded so the `file://` claim holds.
+
+**Not verified**
+- Real audio output (headless has no audio device — graph runs silent), physical 8BitDo (fake pad only), and human playfeel beyond bots/screenshots. These are listed as open items in `ROADMAP.md`.

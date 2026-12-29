@@ -1,0 +1,26 @@
+All done. Summary of iteration 5:
+
+## What changed
+
+**1. Wall posts (the main gap) — `tools/gen_mazes.py --fixposts`**
+A repair pass that welds every 1×1 post into wall material (bar / diagonal join / L / 2-tile bridge) by closing a corridor tile, re-checking every mazecheck rule, connectivity and the daemon pen after each step, searching up to 400 rng orders per grid. Posts went **17/20/15/16/22/14 → 4/2/5/2/5/3** (avg 21.3 → 3.5). I tried full regrowth-with-merge first; it never produced an accepted maze within 4 minutes per grid, so I kept the in-place repair — the grids stay recognisably the same mazes (≤12 tiles closed).
+
+**2. Difficulty re-tuned for the new walls** — the post-free grids are kinder, so grid 5 daemon speed 6.05 → 6.10 and grid 6 6.148 → 6.44 tiles/s.
+
+**3. Dots** 46 → 26 px (~⅓ corridor) with a tighter glow; power-ups untouched.
+**4. Slab depth** — distance-field-driven lit top/left + shaded bottom/right faces at corridor edges, motif fades ≥2 tiles deep in slab interiors.
+**5. `DAEMON CORE`** now engraved into the wall slab on the static layer, opposite the gates — never over a corridor.
+**6. Side panels** — matching machined frames, one shared HUD section helper, CREW inset from the edge.
+Also marked the dead round-1 `validate_mazes.mjs` as legacy (it targeted the old mirrored format; it wasn't broken by this work).
+
+## Verified (not just written)
+
+- `mazecheck.py` 6/6 green: 0 dead ends, 0 traps, 0 open 2×2, longest corridor 7, with the new post column in the README table
+- Beginner bot (seed 20241227, 30 runs/grid): **100 → 97 → 93 → 93 → 80 → 70 %**, deaths 0.30 → 1.77 — monotone, no cliff; greedy and survive tables re-measured too
+- `e2e_browser.mjs` **55/55** checks, 0 console errors · `input_check` 26/26 · `turnfeel` 1500/1500 turns + reversals ×6 · `text_audit` all 12 screens clean · `mixaudit` dot-peak/wall 2.97–5.28×
+- 1920×1080 screenshots reviewed (grids 1, 3, 6 + juice set)
+
+## Honest gaps (documented in README + ROADMAP)
+
+- Four grids keep **3–5 posts, not 0–2**: the merge refuses any closure that breaks a rule or closes >12 tiles of a ~170-tile maze.
+- Grid 6 beginner clear is **70 % vs round 6's 50 %** — the post-free grid is structurally calmer; pushing speed further hurt the greedy table and single-seed numbers there are ±10 pp anyway.

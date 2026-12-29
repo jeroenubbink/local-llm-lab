@@ -1,0 +1,30 @@
+Iteration 3 of 5 is complete.
+
+### Implemented
+- Enlarged the maze to **40 px tiles** in a **1240×920 playfield**.
+- Added distinct cached materials for all four sectors: metal, brick, glass/brass, and moss/bark.
+- Reduced isolated wall posts using deterministic, connectivity-safe merging.
+- Improved HUD margins, scenery placement, and replaced the debug-like top bar.
+- Added spark floaters, death shake, mercy slow motion, staged clear banners, particles, and READY/SET/GO transitions.
+- Tuned sector 2 hunter speed to **5.0** while preserving the measured beginner difficulty curve.
+- Updated `README.md`, `ROADMAP.md`, generated maze data, and bot result reports.
+
+### Verified
+- `node test-core.js` → `core assertions: OK`
+- `python3 mazecheck.py mazes.json` → all four mazes pass:
+  - 0 dead ends
+  - 0 trap cells
+  - 0 open 2×2 blocks
+  - Longest corridor: 7 tiles
+- No-enemy routing clears all four layouts with zero dots remaining.
+- Generator rerun reproduced `maze-data.js` and `mazes.json` byte-for-byte.
+- Bot results:
+  - Expert: **12/12 clears in every sector**
+  - Beginner: **12 / 11 / 9 / 7 clears**
+- Python `ruff`, formatting, `pyright`, and `mypy` checks pass.
+- Biome exits successfully with only existing non-blocking style notices.
+- Chromium HTTP checks reported no game errors or missing files; all four final sector screenshots were inspected.
+- Keyboard, pause/settings, simulated Gamepad API controls, real death/slow-motion behavior, clear banners, and victory were exercised.
+- Direct `file://` loading was confirmed with a Chromium screenshot.
+
+Still unperformed: a full natural-input four-sector playthrough, a physical 8BitDo/controller test, and an audible listening/balance check. These remain documented as iteration-4 validation work.

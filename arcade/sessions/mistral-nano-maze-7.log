@@ -1,0 +1,26 @@
+Implemented iteration **5 of 5** for LUMEN//RUN.
+
+### Changes
+- Darkened and calmed all four wall treatments while retaining rim light, side faces, and extruded depth.
+- Made spark/Prism corridors visibly lit and empty corridors darker with recessed seam markings.
+- Regenerated deterministic mazes with fewer isolated wall posts: **0 / 1 / 1 / 2**.
+- Fixed the progress, dash, and Prism meters to **248 px** with consistent **28 px** panel margins.
+- Retuned hunter speed and Prism duration for the new layouts.
+- Updated `README.md` and `ROADMAP.md` with final controls, geometry, tuning, test results, and iteration history.
+
+### Verified
+- Maze checks: zero dead ends, trap cells, and open 2×2 blocks; 1–2 tunnels per maze.
+- Core/steering assertions: `core assertions: OK`.
+- Bots, 12 runs per sector:
+  - Beginner: **12 / 11 / 9 / 7**
+  - Expert: **12 / 12 / 12 / 12**
+- Maze generation reproduces both generated files byte-for-byte.
+- Ruff, formatting, Pyright, mypy, JavaScript syntax, and Biome checks pass.
+- Chromium checks passed over HTTP and direct `file://`:
+  - Keyboard, pointer, and simulated Gamepad API input
+  - Audio-unlock screen behavior
+  - Movement, spark collection, pause/resume, mute
+  - All four sector scenes inspected
+  - **Zero console errors or missing files**
+
+Not verified: a physical 8BitDo controller, a full manual playthrough, or audible speaker/headphone balance; browser checks were muted.

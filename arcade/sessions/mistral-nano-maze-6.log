@@ -1,0 +1,28 @@
+Iteration 4 is complete and locally validated.
+
+### Implemented
+
+- Distinct sector visuals, extruded wall sides, soft shadows, and improved Eventide Ring wall-post cleanup.
+- Clearer prism guidance and counted-up sector-clear bonuses with staged transitions.
+- Sector-3 hunter speed tuned to **5.45**.
+- Updated `README.md` and `ROADMAP.md`.
+- Fixed an additional buffered-steering edge case in `core.js` and `game.js`: quick perpendicular taps now survive release while the previous keyboard or controller direction remains held. Gamepad direction tracking also distinguishes new presses from releases.
+- Added regressions in `test-core.js` for early/late turns, held-direction taps, no-input junctions, and blocked centres.
+
+### Verified
+
+- `node test-core.js` → `core assertions: OK`
+- JavaScript syntax checks pass.
+- Maze checks pass: zero dead ends, trap cells, and open 2×2 blocks; isolated posts are **7 / 8 / 5 / 4**.
+- Ruff, formatting, Pyright, and mypy pass.
+- Maze regeneration reproduces `maze-data.js` and `mazes.json` byte-for-byte.
+- Bot matrices remain:
+  - Expert: **12/12 clears in every sector**
+  - Beginner: **12/12, 11/12, 9/12, 7/12**
+- Chromium checks covered all four scenes, clear stages, keyboard and simulated-gamepad quick taps, pause/resume, and the audio gesture policy. No JavaScript errors or missing files were reported.
+- Direct `file://` loading passed.
+- Biome exits successfully, with **9 existing warnings and 4 informational notices** remaining.
+
+Final visual screenshots were inspected in `/tmp/shots-fxWkYX/` and `/tmp/shots-8krv9F/`.
+
+Still not verified: a full natural-input four-sector playthrough, physical 8BitDo/controller testing, and audible listening/balance on speakers or headphones.

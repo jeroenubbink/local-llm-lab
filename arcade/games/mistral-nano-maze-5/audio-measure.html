@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LUMEN//RUN offline audio measurement</title></head>
+<body>
+<pre id="output">Running OfflineAudioContext measurements…</pre>
+<script src="audio.js"></script>
+<script>
+(async () => {
+  const SAMPLE_RATE = 48000;
+  const DURATION = 10;
+  const tracks = [
+    { name: "title", scene: "title", level: 0 },
+    { name: "shield", scene: "playing", level: 0 },
+    { name: "house", scene: "playing", level: 1 },
+    { name: "ring", scene: "playing", level: 2 },
+    { name: "crescent", scene: "playing", level: 3 },
+    { name: "ending", scene: "ending", level: 0 }
+  ];
+  const effects = [
+    [0.15, "dot", {}], [0.45, "menu", {}], [0.8, "start", {}],
+    [1.4, "power", {}], [2.0, "eat", { combo: 2 }], [2.6, "dash", {}],
+    [3.2, "hit", {}], [3.8, "life", {}], [4.4, "clear", {}],
+    [5.0, "pause", {}], [5.6, "release", {}], [6.2, "over", {}],
+    [6.8, "ending", {}], [7.4, "dot", {}], [8.0, "eat", { combo: 5 }]
+  ];
+  function makeGraph(context, audio) {
+    audio.enabled = true;
+    audio.musicVolume = 0.8;
+    audio.effectsVolume = 0.8;
+    audio.attachContext(context);
+    // Keep the test repeatable without changing the production audio graph.
+    const noise = audio.noiseBuffer.getChannelData(0);
+    let seed = 0x4c554d45;
+    for (let i = 0; i < noise.length; i += 1) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      noise[i] = seed / 0xffffffff * 2 - 1;
+    }
+  }
+  function measure(buffer) {
+    let sum = 0, peak = 0, count = 0;
+    for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+      const data = buffer.getChannelData(channel);
+      for (let i = 0; i < data.length; i += 1) {
+        const value = data[i]; sum += value * value; peak = Math.max(peak, Math.abs(value)); count += 1;
+      }
+    }
+    const rms = Math.sqrt(sum / count);
+    return { rmsDbfs: Number((20 * Math.log10(rms)).toFixed(2)), peakDbfs: Number((20 * Math.log10(peak)).toFixed(2)) };
+  }
+  async function renderTrack(track, withEffects) {
+    const context = new OfflineAudioContext(2, SAMPLE_RATE * DURATION, SAMPLE_RATE);
+    let virtualTime = 0;
+    // OfflineAudioContext does not advance currentTime while its graph is
+    // being built.  A virtual clock lets the game's normal scheduler queue
+    // the same events that a real audio context would receive over 10 seconds.
+    Object.defineProperty(context, "currentTime", { get: () => virtualTime });
+    Object.defineProperty(context, "state", { get: () => "running" });
+    const audio = new LumenAudio();
+    makeGraph(context, audio);
+    for (let t = 0; t < DURATION; t += 0.05) {
+      virtualTime = t;
+      audio.updateMusic(track.scene, track.level, track.scene === "playing" ? 0.7 : 0, track.name === "shield", false);
+    }
+    if (withEffects) for (const [time, name, detail] of effects) {
+      virtualTime = time; audio.sfx(name, detail);
+    }
+    virtualTime = 0;
+    const rendered = await context.startRendering();
+    return measure(rendered);
+  }
+  const results = [];
+  for (const track of tracks) {
+    const music = await renderTrack(track, false);
+    const mix = await renderTrack(track, true);
+    results.push({ track: track.name, music, mix });
+  }
+  window.audioMeasurements = results;
+  document.getElementById("output").textContent = JSON.stringify(results, null, 2);
+  return results;
+})().catch((error) => { document.getElementById("output").textContent = String(error.stack || error); throw error; });
+</script>
+</body>
+</html>

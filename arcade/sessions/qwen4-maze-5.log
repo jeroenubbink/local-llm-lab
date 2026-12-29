@@ -1,0 +1,13 @@
+Both were already finished — I had just not closed them. Closing now with the evidence:
+
+**#9 Browser-check, screenshots, keyboard+gamepad, no errors — done.**
+- Runs: sectors 2–5 (`#sector=N`), menu/play/dash/pause pass, full pad pass, game-over idle pass — every run reported `no errors, no missing files`.
+- Keyboard exercised: boot gesture, Enter navigation, arrows, Shift dash. Gamepad exercised: D-pad menu moves, A confirm, B back, Start pause (the "Simulated Controller LINKED" toast is visible in `howto2.png`).
+- Screenshots captured and reviewed: title + menu plate, how-to, settings, play/dash/pause/resume/move, all five sectors, and the game-over panel ("SIGNAL LOST", 3 deaths, all text within panels).
+
+**#10 ROADMAP.md + README.md — done.**
+- `ROADMAP.md`: new "Iteration 3 of 5 — DONE" section (six gaps, measured numbers, bimodal-sector finding, open items) and the candidates list updated.
+- `README.md`: iteration-3 intro paragraph, final bot tables (novice 100/88/70/43/30, competent 100/100/100/90/93, 60.8 s PASS), rewritten wall/floor/light/margin/attract bullets, updated Tested section; `test/bot_results.txt` regenerated from the final 40-run passes.
+- One fix just now: a sentence about offscreen rasterisation had been dropped when a batched edit failed silently — restored and verified at `README.md:117`.
+
+Nothing is waiting on you. Todo list is now fully closed.

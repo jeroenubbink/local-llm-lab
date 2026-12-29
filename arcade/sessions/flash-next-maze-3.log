@@ -1,0 +1,18 @@
+Done. Here's the round-3 state of **OVERCLOCK** (`/home/jeroen/dev/local_model/arcade/games/flash-next-maze-3`):
+
+## What changed
+
+**Screen & look (identity kept, 960×720 → 1920×1080)**
+- `utils.js`: `VW=1920, VH=1080, T=50`; maze is now a 28×21 grid filling the frame between two HUD margins.
+- `levels.js`: six per-maze themes (colours, margin scene, mood tint, music key/tempo/lead): boot-bay circuit, furnace heat-sink, data buses, ring buffer, strata, golden core.
+- `game.js` rewritten as a scene renderer: static offscreen slab per maze (gradient stone, per-tile mottling, panel seams + screws, carved corridors, bloom trim, drop shadow), DAEMON CORE built into the wall mass with conduits and gates facing the maze, warp-mouth chevrons, darkness lightmap with lights around player/daemons/cells, big animated characters (personality silhouettes, heading eyes, squash/bob), and a large side-margin HUD (crew board with live HUNTING/ROAMING/IN CORE, purged bar, Overclock meter, fright timer, input status). All screens rescaled; menus get the scene behind them.
+
+**Difficulty (measured)** — bot now plays 3 lives with respawns and has a clumsy **beginner** skill; re-tuned table: beginner clears **100/100/92/79/67/50 %** on grids 1–6 (deaths 0.29→2.25 per run), greedy 100 % through grid 5, survive mode 170 s→42 s. **Quiet mercy**: −3 % daemon speed per death this grid, max −9 % (bot-tested: `mercy=1, daemonSlow=0.970` in a real browser death).
+
+**Audio** — per-grid key/tempo/lead, dots climb a pentatonic scale, reactive tension layer from the nearest hunter, compressor + 80 % master (audibly louder), saved MUSIC/EFFECTS sliders in a new SETTINGS screen.
+
+## Verified how
+`mazecheck.py` green (0 dead ends/traps, corridor ≤ 7); `node tools/bot.mjs` in all three modes; real headless Chromium, zero console errors — keyboard and emulated standard gamepad (A/B/D-pad/Start/RT verified by reading game state, incl. pad menu nav and RT draining the boost meter), screenshots inspected for title, menu, settings (panel fix), all six themes, ready, play, pause, death→respawn, grid-purged (+1 life), game over, victory.
+
+## Not verified
+Listening to the mix, rumble on a real 8BitDo pad, weak-GPU perf, and `file://` this round (unchanged layout from round 2, where it passed). All noted in the new `ROADMAP.md`, which also plans iterations 2–5 (juice, onboarding, options/accessibility, final human/pad/audio pass).

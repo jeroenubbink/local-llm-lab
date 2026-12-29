@@ -3,7 +3,8 @@
   arcade/run resume   start or continue (runs until done; Ctrl+C also pauses; blocks sleep while it runs)
   arcade/run pause    stop, keep all progress and unload the model
   arcade/run status   show progress
-ROUND=2 arcade/run ...   round 2 of the platformers (tasks/round2), with its own state-2.json; GAME=maze for the maze games
+ROUND=2 arcade/run ...   round 2 of the platformers (tasks/round2), with its own state-2.json; GAME=maze for the maze games;
+  SOURCE=GAMEDIR makes every model start from a copy of that one game (the cross-over rounds)
 Each game is made in arcade/games/NAME, its pi session is in arcade/sessions/NAME. LIMIT (seconds, default 3600) is per game."""
 import json, os, pathlib, shutil, signal, subprocess, sys, time, urllib.request
 A = pathlib.Path(__file__).resolve().parent; R = A.parent; LIMIT = int(os.environ.get("LIMIT", 3600))
@@ -53,9 +54,12 @@ def status(s):
         n, tok = usage(r["name"]); d = A / "games" / r["name"]
         files = sum(1 for f in d.rglob("*") if f.is_file() and "node_modules" not in f.parts) if d.exists() else 0
         print(f"  {r['name']:24} {r['status']:8} {r['seconds'] / 60:5.1f} min {tok:7} tokens {n:4} turns {files:4} files  {r.get('note', '')}")
+def prev(name):  # the same model's game from the round before: NAME-3 starts from NAME-2, NAME-2 from NAME
+    base, n = name.rsplit("-", 1); return base if int(n) <= 2 else f"{base}-{int(n) - 1}"
 def attempt(s, r, stop):
     d, ses = A / "games" / r["name"], A / "sessions" / r["name"]; ses.mkdir(parents=True, exist_ok=True)
-    if not d.exists() and ROUND != "1": shutil.copytree(A / "games" / r["name"].rsplit("-", 1)[0], d)  # start from the earlier round's game
+    if not d.exists() and ROUND != "1": shutil.copytree(A / "games" / (os.environ.get("SOURCE") or prev(r["name"])), d,  # the earlier round's game,
+                        ignore=shutil.ignore_patterns("__pycache__"))  # or SOURCE: one game that every model gets a copy of
     if "-maze-" in r["name"]: shutil.copy(A / "tools/mazecheck.py", d)
     d.mkdir(parents=True, exist_ok=True)
     old = sorted(ses.glob("*.jsonl"), key=lambda f: f.stat().st_mtime); started = bool(old)

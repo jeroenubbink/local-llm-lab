@@ -1,0 +1,25 @@
+mistral5: the prompt failed
+Completed LUMEN//RUN iteration 2 of 5.
+
+### Implemented
+- Merged, rounded wall masses with darker floors and brighter sparks.
+- Sector-specific silhouettes, scenery, palettes, and animated characters.
+- Conditional mercy HUD.
+- Explicit keyboard/pointer audio gesture flow while preserving gamepad navigation after unlock.
+- Shared production/audio-measurement graph with offline loudness limiting.
+- Final documentation in `README.md` and `ROADMAP.md`, including measured audio tolerance.
+
+### Verified
+- Clean screenshots inspected for all four sectors.
+- Pointer menus, sliders, sound toggle, and back navigation work.
+- Simulated Gamepad API navigation, confirm/back, pause/resume, and gameplay work after keyboard unlock.
+- Core assertions, JavaScript syntax, maze checks, generator reproducibility, Ruff, Pyright, and mypy pass.
+- Expert and beginner bot matrices reproduce the documented difficulty results.
+- Final full-mix audio measurements: **−14.10 to −14.83 dBFS RMS**, with peaks **−1.31 dBFS or lower**.
+- Chromium checks reported no JavaScript errors or missing files.
+- Biome exits successfully with non-blocking style notices.
+
+### Still unverified
+- Physical 8BitDo/controller hardware.
+- Audible speaker/headphone listening.
+- A full manual four-sector playthrough.

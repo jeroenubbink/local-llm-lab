@@ -1,0 +1,15 @@
+Iteration 4 complete. All five review gaps addressed:
+
+**1. Difficulty curve** — measured 100 / 88 / 83 / 65 / 53 % novice (40 runs/sector) vs target 100 / 90 / 80 / 65 / 50, stable at 30–80 runs; competent 100 / 100 / 100 / 100 / 88 %. Knobs committed into `DIFF` in `tools/gen_mazes.py`, explored via the new `test/tune.js` override harness. Sector 1 competent session 60.9 s (≥ 60 s bar). Tables in `test/bot_results_iteration4.txt`.
+
+**2. Sector 1 silhouette + material** — `m_vault` re-cut as a sunrise-arch dome (narrow crowned top), seed order put first so the largest-floor candidate wins; walls lifted +9 L with deeper seams, bevels, specular rivets and a dawn rim-light on every exposed top edge. Screenshotted: arch reads clearly, contrast now matches sectors 2–3.
+
+**3. Side panels** — `panel()` is now a hue-tinted gradient body with a per-scene inner motif (vault hairlines / embers / spores / stars / traces) and a tinted double frame. Sector 1 teal vs sector 2 ember-orange confirmed side by side in screenshots.
+
+**4. Juice** — staged sector clear (gold flash pulses → bonus count-up → next-sector name → fade into READY) verified as a 4-frame sequence; munch bursts doubled with floating "+10" every third mote; death shake + slow-mo verified via the new hash-gated `#deathon` hook (frame-offset screenshot, DEATHS/MERCY panel).
+
+**5. Steering** — `test/steering.js`: six checks on the real core (buffered early turn, pre/post-centre snap rules, no auto-turn, no drift while holding) — all PASS.
+
+**Verified:** `mazecheck.py` green on all five mazes, `node --check js/game.js`, steering suite, 40-run bot tables, browser-check runs with zero console errors/missing files, and screenshot judgments for sector 1, sector 2 panels, staged clear and death. **Not verified:** physical 8BitDo, real speaker output, human playfeel beyond bots.
+
+Docs updated: `ROADMAP.md` (iteration-4 section with measured numbers + iteration-5 candidates) and `README.md` (round 4 title, new bot/tune/steering tables and prose).

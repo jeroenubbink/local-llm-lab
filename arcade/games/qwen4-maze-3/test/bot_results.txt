@@ -1,0 +1,24 @@
+GLIMMERLOOP fairness bot — 25 runs per maze, dt=1/60, mode=competent
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | avgScore avgDotsLeft
+ 1 FIRST LIGHT        25   25 100%   71.2   70.2   50.9 |   47.7   53.0 |    3092          0
+ 2 CINDER WORKS       25   25 100%   63.4   60.8   46.7 |   47.3   52.5 |    3118          0
+ 3 VERDANT LOOP       25   25 100%   70.1   67.1   46.7 |   46.0   47.7 |    3344          0
+ 4 NULL SECTOR        25   25 100%   63.2   62.7   47.4 |   54.2   55.4 |    3484          0
+ 5 CRIMSON CIRCUIT    25   25 100%   67.7   68.2   45.1 |   52.5   52.4 |    3122          0
+
+verdict maze 1 (FIRST LIGHT) [competent bot]:
+  avg session survival 71.2s  (requirement: >= 60s)  -> PASS
+  clears 25/25  (requirement: sometimes)  -> PASS
+
+GLIMMERLOOP fairness bot — 25 runs per maze, dt=1/60, mode=NOVICE (flees at 2.5 tiles, no route planning, slow dot routing)
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | avgScore avgDotsLeft
+ 1 FIRST LIGHT        25   25 100%   54.4   52.3   45.3 |   40.2   36.4 |    3216          0
+ 2 CINDER WORKS       25   25 100%   53.6   52.7   46.6 |   36.0   36.5 |    3210          0
+ 3 VERDANT LOOP       25   25 100%   55.2   54.1   47.3 |   34.1   36.8 |    3030          0
+ 4 NULL SECTOR        25   25 100%   54.7   53.1   46.2 |   46.5   52.3 |    3280          0
+ 5 CRIMSON CIRCUIT    25   25 100%   54.0   54.4   46.2 |   35.5   37.6 |    3174          0
+
+verdict maze 1 (FIRST LIGHT) [novice bot]: avg session 54.4s, clears 25/25.
+  (novice mode demonstrates the difficulty ramp; the >=60s requirement applies to the competent bot)

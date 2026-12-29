@@ -193,6 +193,36 @@ and stutter in Firefox after a first play. The games are in [`arcade/games/opus-
   and that every spot has a way out; all textures and music are generated in code and levelled to one loudness.
 
 
+### Rounds 3-7: five review rounds against the reference maze
+
+Each model got its own maze game back five times, with the prompt [`arcade/tasks/maze-iter.md`](../arcade/tasks/maze-iter.md)
+and a review per round ([`arcade/tasks/reviews`](../arcade/tasks/reviews)). Between rounds Claude Code played every game headless,
+took screenshots, reran mazecheck and the game's own beginner bot, and compared it with Mothwane: the look, the sound, the
+gameplay and how the mazes are built. The models were told not to copy Mothwane's auto-steer.
+
+| Model | Time over 5 rounds | Single-tile wall posts per maze, round 3 → 7 | Beginner bot, final (clears per level) |
+|---|---|---|---|
+| Qwen4 | 52 min | 0 → 0 | 100 / 100 / 83 / 83 / 83 % (12 runs) |
+| Mistral 5 Nano | 79 min (one round rerun after an engine error) | 11-21 → 0-2 | 12 / 11 / 9 / 7 of 12 |
+| Flash-Next | 202 min (one round hit the hour limit) | 14-22 → 2-5 | 100 / 97 / 93 / 93 / 80 / 70 % (its own, 30 runs) |
+
+Mothwane has 0-2 posts per maze. At the end all mazes pass mazecheck with 1-2 tunnels, every game has a fixed timestep, buffered
+and late turns with a steering test, a dash and mercy after deaths. The human playtest of the round-7 versions:
+
+- **GLIMMERLOOP (Qwen4):** super nice. Retro, with 90s-style graphics; the music fits them. Up to level 3 before game over: a
+  step up in difficulty, but not unfair; good balance. Qwen4 nailed the graphics; with the right plan it could make nice
+  SNES-like games.
+- **LUMEN//RUN (Mistral):** up to level 3. Pretty decent enemies, good movement and dot placement, different music per level.
+  The graphics are lacking, with an 80s vibe.
+- **OVERCLOCK (Flash-Next):** much improved, but still 80s-style graphics. Good playability and nice sound, with a build-up
+  towards the dash; but the enemies move jerkily back and forth, and at the screen sides some edge corridors have no outer wall,
+  so it is unclear where the wrap tunnel starts: a real annoyance (mazecheck checks the grid, not how its edges are drawn).
+  Low entertainment value so far.
+
+The rounds closed most of the gap in maze design and steering; the gap in art and music stayed, and only Qwen4 reached a look
+that reads as finished.
+
+
 ## 6. pi add-on overhead
 
 Tokens that each pi add-on adds to *every* request (bare pi: 1.5K), measured with the local Qwen4:

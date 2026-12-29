@@ -1,0 +1,26 @@
+Iteration 3 complete. Summary:
+
+## What changed
+
+**`js/game.js` — wall material v2 (the big one)**
+- Root cause found: the neon trim's `shadowBlur` painted unclipped, spilling a cyan halo ~14 px into every corridor, while a strong vignette + lightmap darkened the wall mass — so walls and corridors measured near-identical despite the "bright" gradient.
+- Trim is now **clipped to the wall mass**; wall gradient raised (L 0.62/0.50/0.36 → 0.72/0.60/0.46); corridor floor fill 25 % darker; vignette softened; lightmap now spares 85 % of walls via the wall mask; margins get a 42 %-black dim.
+- Per-theme wall engraving (`wallMotif`): circuit traces, heat-sink fins, bus lanes, etched rings, memory chips, hex plating.
+- Dots: 24 → 34 px sprite, brighter core + wider halo.
+- `DAEMON CORE` label moved above the pen housing.
+
+**`js/levels.js`** — grid 6 `daemonSpeed` 6.15 → **6.148** (chaos-sensitive; tuned on pooled 60–120-run samples, not single ones).
+
+**`js/game.js` HUD** — side-margin labels to scale 3, crew names scale 3, grid name wraps two lines, `BITS: n` large, `GRID PURGED` block repositioned. Right panel no longer collides with the maze.
+
+**New `tools/text_audit.mjs`** — hooks `Font.draw`, forces all 12 states, flags any overlap > 6 px / offscreen text / HUD-over-maze. Also fixed `peek.mjs` (level selection + stale-JS cache) and `e2e_browser.mjs` (cache disabled, profile wiped).
+
+## Verified (real measurements)
+- **Beginner curve, reviewer's exact method (seed 20241227): 100 / 100 / 92 / 75 / 58 / 50 %** — grid 6 in the requested 45–50 %, monotone. Greedy: ≤100 % everywhere (92 % on grid 6).
+- **Wall/floor/outside luminance per grid** (sampled per tile from screenshots classified with `mazes.json`): ratio **1.44/1.32/1.41/1.36/1.04/1.59**, outside 0.04–0.06 vs walls 0.33–0.53. Grid 5 is lower (dark chip motif) but reads clearly lighter by eye.
+- **Text audit: 12/12 screens clean** — no overlaps, no overflow (the BOOT BAY/GRID PURGED and DAEMON CORE collisions are gone).
+- `mazecheck.py` exit 0; **e2e 55/55 checks, 0 console errors**; screenshots of title, all six themes, pause, clear, gameover, victory inspected at full size.
+- README + ROADMAP updated with the new tables and the honest chaos/variance notes.
+
+## Not verified
+Real pad hardware, listening tests (no audio changes), weak-GPU perf (per-frame cost unchanged — everything lives in the once-per-grid static layer).

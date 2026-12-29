@@ -1,0 +1,26 @@
+competent bot
+GLIMMERLOOP fairness bot — 40 runs per maze, dt=1/60, mode=competent
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | dth | avgScore avgDotsLeft
+ 1 FIRST LIGHT        40   40 100%   60.8   55.6   42.5 |   62.1   65.1 |  0.28 |    3631          0
+ 2 CINDER WORKS       40   40 100%   50.5   49.9   36.7 |   41.7   41.8 |  0.57 |    3275          0
+ 3 VERDANT LOOP       40   40 100%   41.8   41.1   30.7 |   26.5   25.4 |  0.85 |    2961          0
+ 4 NULL SECTOR        40   36  90%   48.0   47.7   36.2 |   24.6   23.1 |  1.27 |    3082          1
+ 5 CRIMSON CIRCUIT    40   37  93%   59.4   59.7   43.9 |   32.6   28.8 |  1.40 |    3662          0
+
+verdict maze 1 (FIRST LIGHT) [competent bot]:
+  avg session survival 60.8s  (requirement: >= 60s)  -> PASS
+  clears 40/40  (requirement: sometimes)  -> PASS
+
+novice bot
+GLIMMERLOOP fairness bot — 40 runs per maze, dt=1/60, mode=NOVICE (reaction lag ~0.2-0.34s, ~7% wrong turns, flees at 3.5 tiles, no route planning, slow dot routing, never dashes)
+session = GO -> level clear / game over (all lives).  firstDeath = GO -> first death.
+maze                  runs clr  clr%  avgSess medSess minSess | avgDeath medDeath | dth | avgScore avgDotsLeft
+ 1 FIRST LIGHT        40   40 100%   81.0   81.2   59.1 |   44.5   45.6 |  0.93 |    3101          0
+ 2 CINDER WORKS       40   35  88%   72.1   71.6   45.7 |   39.1   40.3 |  1.48 |    3013          2
+ 3 VERDANT LOOP       40   28  70%   56.9   57.1   36.1 |   21.9   22.0 |  1.98 |    3169          6
+ 4 NULL SECTOR        40   17  43%   58.0   58.6   39.5 |   23.5   23.7 |  2.33 |    2764         10
+ 5 CRIMSON CIRCUIT    40   12  30%   66.5   67.6   24.2 |   23.8   23.2 |  2.58 |    2664         17
+
+verdict maze 1 (FIRST LIGHT) [novice bot]: avg session 81.0s, clears 40/40.
+  (novice mode demonstrates the difficulty ramp; the >=60s requirement applies to the competent bot)

@@ -1,0 +1,16 @@
+Iteration 5 is complete. Final state:
+
+**What changed this iteration (the last open items)**
+- **Silhouette trade measured and settled**: the deeper c=5 vault taper was built and measured — it cost 10 floor tiles and dropped the competent bot's sector-1 session to 44.7 s, under the rebased 45 s bar. Reverted to c=4 (dome + 4-row chamfer, bottom row 13 vs the old 15), floor 201, session 48.6 s. The rejected variant is recorded in `tools/gen_mazes.py`'s docstring, ROADMAP and README rather than hidden.
+- **README.md**: round-5 header + iteration paragraph; arch silhouette; SECTOR SCAN panel; per-sector music identity (drums/bass/arp/lead timbres); iteration-5 bot tables and loudness numbers; the session-bar rebase explained; `--maze=N` documented.
+- **ROADMAP.md**: new "Iteration 5 of 5 — DONE" section (all six items, measurements, verified/not-verified) and the old candidate list retitled "Remaining candidates".
+- **Results saved** to `test/bot_results_iteration5.txt`; temp `_probe*.html` files deleted.
+
+**Verified how**
+- `mazecheck.py`: all five sectors green (floor 201/194/140/166/196).
+- Bots (40 runs/sector): novice 100/88/83/65/53 %, competent 100/100/100/100/88 %, sector-1 competent session 48.6 s ≥ 45 s bar.
+- `test/steering.js`: 6/6 PASS. `node --check` on every js file: OK.
+- Loudness harness (headless Chromium, three passes × 5 sectors): chase mix RMS −17.1…−17.8 dBFS, peaks −1.5…−2.2; pile-up peaks −1.4…−2.2 with 0 % hot samples — all gates ok.
+- Browser-check over `http://`: boot → title → menus → ready plate → play, plus how-to screen; **zero console errors, zero missing files**; screenshots confirm the arch silhouette and the filled right panel.
+
+**Not verified**: physical 8BitDo hardware, real speakers (headless Chromium has no audio device — the graph is exercised and measured offline only), and human playfeel beyond the bots.

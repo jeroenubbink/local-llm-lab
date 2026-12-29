@@ -1,0 +1,40 @@
+=== qwen4-maze-3 11.7 min 
+=== mistral-nano-maze-3 27.1 min 
+=== flash-next-maze-3 25.7 min 
+FINISHED
+  qwen4-maze-3             done      11.7 min  187531 tokens  109 turns   16 files  
+  mistral-nano-maze-3      done      27.1 min  143232 tokens  257 turns   46 files  
+  flash-next-maze-3        done      25.7 min   93837 tokens   87 turns   24 files  
+=== qwen4-maze-4 9.7 min 
+=== mistral-nano-maze-4 0.4 min pi stopped with code 1
+=== flash-next-maze-4 31.0 min 
+FINISHED
+  qwen4-maze-4             done       9.7 min  149777 tokens  125 turns   17 files  
+  mistral-nano-maze-4      done       0.4 min     700 tokens    5 turns   44 files  pi stopped with code 1
+  flash-next-maze-4        done      31.0 min   72843 tokens  108 turns   26 files  
+=== mistral-nano-maze-4 15.1 min 
+FINISHED
+  qwen4-maze-4             done       9.7 min  149777 tokens  125 turns   17 files  
+  mistral-nano-maze-4      done      15.1 min   66126 tokens  120 turns   48 files  
+  flash-next-maze-4        done      31.0 min   72843 tokens  108 turns   26 files  
+=== qwen4-maze-5 11.9 min 
+=== mistral-nano-maze-5 12.7 min 
+=== flash-next-maze-5 40.7 min 
+FINISHED
+  qwen4-maze-5             done      11.9 min  103011 tokens  136 turns   15 files  
+  mistral-nano-maze-5      done      12.7 min   63347 tokens  122 turns   51 files  
+  flash-next-maze-5        done      40.7 min   92132 tokens  133 turns   27 files  
+=== qwen4-maze-6 6.7 min 
+=== mistral-nano-maze-6 12.9 min 
+=== flash-next-maze-6 60.0 min reached the time limit
+FINISHED
+  qwen4-maze-6             done       6.7 min   72986 tokens  111 turns   20 files  
+  mistral-nano-maze-6      done      12.9 min   78615 tokens  159 turns   53 files  
+  flash-next-maze-6        done      60.0 min  110911 tokens  168 turns   32 files  reached the time limit
+=== qwen4-maze-7 12.4 min 
+=== mistral-nano-maze-7 11.5 min 
+=== flash-next-maze-7 44.3 min 
+FINISHED
+  qwen4-maze-7             done      12.4 min  136569 tokens  106 turns   21 files  
+  mistral-nano-maze-7      done      11.5 min   50716 tokens   84 turns   55 files  
+  flash-next-maze-7        done      44.3 min   69805 tokens  126 turns   32 files  

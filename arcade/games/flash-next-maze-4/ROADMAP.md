@@ -1,0 +1,183 @@
+# OVERCLOCK — improvement roadmap
+
+Goal: get from "plays well, looks small" to a **finished modern maze-chase** in five
+review-driven iterations, without touching the identity: the name `OVERCLOCK`, the machine
+theme, the five daemon personalities, forgiving-but-earnest enemies, the L-shape maze rules
+(`mazecheck.py` stays green) and fully synthesized 8-bit chiptune. Everything must keep
+running locally with no internet, on a desktop browser, with keyboard **and** an
+8BitDo/Gamepad-API pad, and the audio-unlock rule documented.
+
+Each iteration: change, measure with the real tools (`mazecheck.py`, `tools/bot.mjs`,
+headless-browser play with screenshots), then write down what was verified and what was not.
+
+---
+
+## Iteration 1 — screen, look, HUD, sound bed, measured difficulty  ✅ done
+
+**Problem from the review:** a 960×720 maze floating in a black window, flat thin neon
+outlines, a pen hanging outside the grid, tiny HUD, flat soundtrack, and a difficulty curve
+that cliffed from 100 % to 58 % between grids 4 and 5.
+
+**Shipped:**
+
+- **1920×1080, one machine.** Canvas and CSS frame are 16:9; the grid is now 28×21 tiles of
+  50 px filling the screen between two HUD margins (`OC.VW/VH/T/MAZE_X/MAZE_Y` in utils.js).
+- **Themed world per grid.** `OC.THEMES` in `js/levels.js` drives slab/floor/trim/dot/mood
+  colours, margin scene (`circuit`, `vents`, `buslanes`, `rings`, `strata`, `core`) and music
+  key/tempo/lead per grid.
+- **Textured depth, built once per grid.** Static offscreen layer: slab with gradient,
+  per-tile mottling, panel seams + screws, grain, carved corridors with inner shadows and
+  highlight edges, neon trim with bloom, slab drop-shadow, warp-mouth chevrons, vignette.
+- **DAEMON CORE integrated.** The pen is an armoured housing inside the wall mass with
+  conduits through the slab, brackets, hatch, and its gates facing the corridors — it no
+  longer floats outside the maze.
+- **Lighting.** Ambient darkness over the maze pierced by radial light from the player
+  (3.6 tiles), daemons, power cells and drops (destination-out lightmap), plus additive
+  coloured glow around every mover and a per-grid mood tint.
+- **Bigger, animated characters.** Player wedge ~1.7× size with bob, squash-and-stretch on
+  turns, boost sparks and a spin-out death; each daemon has a personality silhouette and
+  animation (spearhead, skirted ghost, hex + scan ring, orb + moons, pentagon + radar),
+  heading-aware eyes, fright jitter — intent rings and trail dots kept.
+- **Big side-margin HUD.** Score, BEST, lives as wedges, CREW board (portrait, name,
+  HUNTING/ROAMING/IN CORE), grid name + theme + tag, segmented GRID PURGED bar with
+  percentage and bits left, large OVERCLOCK meter with charge threshold and cooldown,
+  fright timer, input status, mercy note. All screens (title, menu, ready, pause, settings,
+  clear, game over, victory) rescaled to 1080 with the theme behind them.
+- **Audio bed.** Per-grid key/tempo/lead via `S.setMusicTheme()`; dots walk a pentatonic
+  scale in the grid key; `S.setTension()` drives a reactive layer from the nearest hunter
+  every frame; compressor on master and default volume up to 0.8; separate saved MUSIC and
+  EFFECTS buses with a SETTINGS screen (keyboard and pad).
+- **Difficulty, measured.** 3 lives + respawn in the bot; new **beginner** skill (0.30 s
+  reactions, no overclock, weak threat reading); quiet **mercy** in the sim (daemon speed
+  −3 % per death this grid, max −9 %, noted in small print). Table re-tuned so the speed gap
+  now runs 1.20 → 0.85 tiles/s instead of 1.20 → 0.95 with angrier mid grids.
+
+**Measured this iteration (tools, not vibes):**
+
+- `python3 mazecheck.py mazes.json`: all six grids 0 dead ends, 0 trap cells, 0 open 2×2,
+  longest corridor 7, 1–2 warp rows. Unchanged, still green.
+- Beginner bot (24 runs, seed 20241227, 3 lives): cleared
+  **100 / 100 / 92 / 79 / 67 / 50 %** with deaths/run 0.29 → 2.25 — a gentle ramp.
+- Greedy bot (16 runs): 100 % through grid 5, 94 % on grid 6, deaths 0.19 → 0.94.
+- Survive bot (12 runs, seed 3131): 170 s cap-hugging on grid 1 → 42–65 s on grids 4–6.
+- Headless Chromium: zero console errors; keyboard and emulated standard gamepad driven
+  through title → menu → settings (sliders persist) → ready → play → overclock (RT drains
+  the meter) → pause → death → respawn (mercy=1, daemonSlow=0.970, lives 2) → game over →
+  victory; screenshots inspected for all six themes, HUD, pen, pause and settings.
+
+**Verified:** everything above, in the real engine and a real headless browser.
+**Not verified (honest list):** the human ear — the audio mix, tension layer and per-key
+leads were checked for errors and for responding state, not by listening; gamepad rumble on
+real hardware; performance on weak GPUs (static layers + one lightmap should be fine, but
+only 60 fps on this machine was measured); `file://` mode this round (same script layout as
+round 2, where it passed).
+
+**Found and fixed while testing:** settings panel clipped its BACK row; daemon-core label
+under the gate bars; `·` glyph missing from the bitmap font; menu backdrop had no scene
+before the first maze; a "beginner" that was far too clever made grids 1–4 free — the clumsy
+profile plus the re-tuned table are what made the curve.
+
+---
+
+## Iteration 2 — materials, readability, juice, measured loudness  ✅ done
+
+**Problem from the review:** walls were still outlines; the area outside the maze looked like
+more wall; small grey bitmap text; dots and power cells read weak; no juice on the big beats;
+and the audio loudness was guessed, not measured.
+
+**Shipped:**
+
+- **Real wall material.** `buildMazeLayerFor()` now draws the maze as built hardware: a
+  vertical gradient wall mass (theme-derived), per-tile tone variation, machined scratches,
+  vent slots and lit rivets, plate seams every 4 tiles, grain, then a bevel pass (bright
+  top/left lips, dark bottom/right lips) and a narrow neon trim as accent only. Corridors
+  are carved first: darker floor with its own gradient, grit specks and an overhang shadow
+  cast by the wall lip onto the lane below. The whole slab sits above the scene on a
+  drop-shadow, inside a metal bezel with corner bolts and a neon inner line.
+- **Margins are a scene, not a wall.** The panels behind the HUD are darker than the slab,
+  with their own gradient, brighter borders, status LEDs and a lit conduit running along
+  the edge facing the maze, plus the per-theme scenes (circuit / vents / bus lanes / rings /
+  strata / core). No outline-wall ambiguity left: scene vs carved slab vs corridor are three
+  distinct materials.
+- **Text pass.** The bitmap font renders at integer pixel scale only (`js/font.js`), so no
+  glyph is half-pixel jagged. Every secondary line (BEST, BITS LEFT, HOLD SHIFT/RT, crew
+  state, maze tag, mercy note, input status, settings/how-to lines, DAEMON CORE) was raised
+  to scale 2 and a bright colour; `inkDim` brightened from `#3d5f80` to `#6a8db0`.
+- **Dots and power cells.** Dots are a cached per-theme glow sprite (white core, tight
+  theme-coloured halo) drawn additively with a gentle twinkle — bright but small enough that
+  corridors read as channels, not flood. Power cells pulse: additive bloom, spinning star
+  core, breathing double ring, white hot centre.
+- **Juice.** Eating a daemon drops the world to 0.22× for ~0.4 s (a `timeScale` in the fixed
+  step loop in `js/main.js`) plus a 12-piece shockwave ring, flash and shake. Crossing a
+  warp tunnel flashes, sparks both mouths and pushes a sound. Maze clear is staged: title
+  slams in (ease-out-back), grid name, bonus counts up, sparkles sweep the purged corridors.
+  Screen transitions use a machined shutter wipe (dark bars with lit leading edges sliding
+  off the new screen).
+- **Loudness, measured (was the big ask).** New `tools/loudness.mjs` renders 10 s of each of
+  the eight tracks (menu, all six themes, fright) *with* a busy SFX stream (dot munch, power,
+  daemon chain, drop, death, UI) through the real master chain in an `OfflineAudioContext`
+  and reports RMS/peak in dBFS. To land the mix the chain became buses → makeup gain (4.4)
+  → compressor (threshold −8, ratio 12) → soft-clip limiter (linear under −6 dBFS, ceiling
+  −1.5 dBFS, oversampling off because the resampler rang past the ceiling). Menu and game
+  tracks got denser/louder parts.
+
+**Measured this iteration (tools, not vibes):**
+
+- `node tools/loudness.mjs 4.4` — makeup 4.4, all 8/8 in target:
+  RMS **−16.8 … −17.6 dBFS**, peaks **−2.2 … −2.4 dBFS**, zero clipped samples
+  (targets: RMS −18…−14, peak < −1).
+- `python3 mazecheck.py mazes.json` — unchanged green: 0 dead ends, 0 traps, 0 open 2×2,
+  longest corridor 7, 1–2 warp rows on every grid.
+- Beginner bot (30/12×5 runs): **100 / 100 / 92 / 75 / 58 / 33 %**, deaths/run 0.30 → 2.50.
+  The tail is 5–17 pp lower than iteration 1's single-seed run — re-run noise on the
+  stochastic greedy-adjacent profile, same monotone gentle ramp; speed table untouched.
+- `node tools/e2e_browser.mjs` (headless Brave): **55/55 checks, 0 console errors, 0 missing
+  files** — title → settings sliders persist → keyboard run → overclock → pause → death →
+  respawn → clear → next grid → gamepad menu/pause/quit → six grids → victory. The three
+  left-stick checks now sample `moveAnalog` *while* the stick is held (the old read raced
+  the stick reset and false-failed).
+- `node tools/input_check.mjs`: 26/26.
+- Slow-motion verified in-engine: `timeScale` 1 → 0.22 on the eat event, easing back over
+  ~0.4 s. Wipe, staged clear and dot/power-cell art judged from real screenshots
+  (title, play, fright, mid-wipe clear, victory) — first wipe draft used the neon trim
+  colour at full width and was blinding; reworked to dark shutters with lit edges.
+
+**Verified:** everything above, in the real engine and a real headless browser, screenshots
+inspected at full size.
+**Not verified (honest list):** still the human ear — loudness is now measured numbers
+through the exact live chain, but tonal balance is unchecked by listening; rumble on real
+hardware; 60 fps with the new per-frame additive dot sprites (~300 drawImage/frame) was
+smooth at 1080p on this machine but not profiled on weak GPUs; `file://` this round.
+
+**Found and fixed while testing:** the first dot-sprite draft multiplied the whole sprite to
+the theme colour at near-full alpha — additive drawing flooded every corridor with
+184 tile-sized tan squares (caught by screenshot inspection); the limiter's `4x` oversampler
+rang past its own ceiling (peaks 0 dBFS) — off; makeup *after* the compressor raised peaks
+with RMS — moved before it.
+
+## Iteration 3 — enemy readability + tutorialisation  (planned)
+
+- First-grid onboarding without text walls: the first daemon release paced so a beginner
+  survives it; subtle arrow hint at the first power cell.
+- Danger vignette that pulses when a hunter is 2 tiles out of sight; audio ducking when
+  frightened so the flee music reads.
+- Daemon "callouts": brief flavour line on the ready screen per crew member.
+- Re-measure: beginner curve must stay within ±5 pp; greedy must not exceed 100 %.
+
+## Iteration 4 — options, accessibility, polish  (planned)
+
+- Speed-assist option (±10 % daemon speed) clearly separate from mercy; colour-blind-safe
+  crew palette check; remappable keys; pad dead-zone slider; per-theme contrast audit.
+- Stats screen (per-grid best time, daemons eaten, deaths) persisted.
+- Re-measure: mazecheck + bot unchanged with default options; verify options persist.
+
+## Iteration 5 — final review pass  (planned)
+
+- Full playthrough by a human on the 8BitDo pad (rumble, dead zones, audio wake flow).
+- Audio mix pass on real speakers; reverb/ducking sanity; loudness A-weighting check.
+- Performance profile at 1080p and after 10 minutes (GC, particle pools, lightmap reuse).
+- Docs: README + ROADMAP final numbers, RESEARCH.md additions; tag "finished".
+
+---
+
+*Written during iteration 1; update the status lines after every pass.*

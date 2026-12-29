@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games made by local models</title>
-<meta name="description" content="Browser games made by three local language models (Qwen4, Mistral 5 Nano, Qwen3.8-Flash-Next) on one gaming PC, in two rounds, with two games by a cloud model (Claude Opus 5.6) as a reference.">
+<meta name="description" content="Browser games made by three local language models (Qwen4, Mistral 5 Nano, Qwen3.8-Flash-Next) on one gaming PC, improved over several rounds, with two games by a cloud model (Claude Opus 5.6) as a reference.">
 <style>
   :root {
     --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6e9ee; --muted: #9aa4b2;
@@ -57,9 +57,9 @@
 <body>
 <main>
   <header>
-    <h1>Games made by local models, in two rounds</h1>
+    <h1>Games made by local models</h1>
     <p>Three language models running on one gaming PC each got the same two prompts: make a maze-chase game, and make a platformer
-      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game. In round 2 each got its own game back with my playtest notes, to research and improve. For comparison, a cloud model made the same two games from scratch: see <a href="#reference">the reference</a>.</p>
+      with four levels. No human touched the code. Each model worked alone in an empty folder, with an hour per game. In round 2 each got its own game back with my playtest notes, to research and improve, and in rounds 3-7 the maze games went through <a href="#iterate">five review rounds</a>. For comparison, a cloud model made the same two games from scratch: see <a href="#reference">the reference</a>.</p>
     <p>They are part of a larger test of which local models are good at real work: see the
       <a href="https://github.com/jeroenubbink/local-llm-lab">repository</a> and its <a href="https://github.com/jeroenubbink/local-llm-lab/blob/main/docs/results.md">results</a>.</p>
     <ul class="facts">
@@ -67,11 +67,44 @@
       <li><b>Engine</b> Basalt 0.11 on an RTX 5070 Ti 16 GB</li>
       <li><b>Context</b> 131K tokens</li>
       <li><b>Time limit</b> 60 min per game, 2 h in round 2</li>
-      <li><b>Made</b> 25-27 December 2026</li>
+      <li><b>Made</b> 25-29 December 2026</li>
     </ul>
     <p class="note">The games work with keyboard and a gamepad (the two reference games also with a touch screen). Browsers only report a gamepad after its first button press, so press a button once when the game opens.
       The verdicts below come from one playthrough each, by me.</p>
   </header>
+
+  <section aria-labelledby="iterate">
+    <h2 id="iterate">Rounds 3-7: five review rounds against the reference maze</h2>
+    <p class="sub">Each model got its own maze game back five times. Between rounds Claude Code played it in a headless browser, ran the maze checker
+      and a clumsy beginner bot, compared it with the reference maze game (Mothwane), and wrote a review of what was still missing: in the look,
+      the sound, the gameplay and how the mazes are built. Up to an hour per round; the reviews are in <a href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/tasks/reviews">tasks/reviews</a>.
+      At the end all mazes pass the checker (no dead ends, no traps, no open rooms, 1-2 tunnels each), and all three steer exactly where you press:
+      none turns for you, which was the reference game's weak spot.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="kind"><span class="tag" style="background: var(--qwen)"></span>Qwen4-35B-A3B · maze chase</div>
+        <h4>GLIMMERLOOP</h4>
+        <div class="stats">5 rounds · 52 min in all</div>
+        <p class="verdict"><span class="badge good">Nailed the graphics</span>Super nice. Feels retro, with 90s-style graphics; doing advanced graphics like the reference is much harder, but the music fits the graphics. With the right plan this could make nice SNES-like games. I played up to level 3 before game over: definitely a step up in difficulty, but absolutely not unfair. Good balance.</p>
+        <div class="links"><a class="play" href="games/qwen4-maze-7/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-7">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/qwen4-maze-7/ROADMAP.md">Roadmap</a></div>
+      </article>
+      <article class="card">
+        <div class="kind"><span class="tag" style="background: var(--mistral)"></span>Mistral 5 Nano · maze chase</div>
+        <h4>LUMEN//RUN</h4>
+        <div class="stats">5 rounds · 79 min in all</div>
+        <p class="verdict"><span class="badge warn">Plays well, looks 80s</span>Played until level 3. Pretty decent enemies, good movement and placement of the dots, different music per level, and sound. The graphics are lacking and give it a bit of an 80s vibe.</p>
+        <div class="links"><a class="play" href="games/mistral-nano-maze-7/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-7">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/mistral-nano-maze-7/ROADMAP.md">Roadmap</a></div>
+      </article>
+      <article class="card">
+        <div class="kind"><span class="tag" style="background: var(--flash)"></span>Qwen3.8-Flash-Next · maze chase</div>
+        <h4>OVERCLOCK</h4>
+        <div class="stats">5 rounds · 202 min in all</div>
+        <p class="verdict"><span class="badge warn">Much improved</span>Still 80s-style graphics. Playability is good, and the sound is nice, with a build-up towards the dash. But the enemies move very jerkily back and forth, and at the screen sides some corridors have no wall on the outer side, so it is unclear where the tunnel to the other side starts: a real annoyance. Low entertainment value so far.</p>
+        <div class="links"><a class="play" href="games/flash-next-maze-7/index.html">Play</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-7">Source</a><a class="ghost" href="https://github.com/jeroenubbink/local-llm-lab/tree/main/arcade/games/flash-next-maze-7/ROADMAP.md">Roadmap</a></div>
+      </article>
+    </div>
+    <p class="sub" style="margin-top: 14px">The versions in between are in the repository (games/MODEL-maze-3 to -6).</p>
+  </section>
 
   <section aria-labelledby="round2">
     <h2 id="round2">Round 2: research first, then improve</h2>
@@ -258,6 +291,10 @@
       <pre id="prompt-maze-2">Loading…</pre>
     </details>
     <details>
+      <summary>Rounds 3-7, maze chase <span>(tasks/maze-iter.md; the review is filled in per model and round from tasks/reviews)</span></summary>
+      <pre id="prompt-maze-iter">Loading…</pre>
+    </details>
+    <details>
       <summary>Reference, cloud model <span>(PLAN.md, given to Claude Opus 5.6; written by Claude Code from the playtests)</span></summary>
       <pre id="prompt-opus">Loading…</pre>
     </details>
@@ -276,6 +313,7 @@
         <tr><td>2</td><td>Mistral 5 Nano</td><td>11.5 min</td><td>13.5 min</td></tr>
         <tr><td>3</td><td>Qwen3.8-Flash-Next</td><td>37.6 min</td><td>60 min (limit), then 71.7 min more with no limit</td></tr>
         <tr><td>4</td><td>Round 2, all three in the same order</td><td>16.6 · 17.6 · 120 (limit) min</td><td>9.7 · 27.6 · 53.9 min</td></tr>
+        <tr><td>5</td><td>Rounds 3-7, maze only, all three in the same order</td><td colspan="2">52 · 79 · 202 min over five rounds (one Mistral round rerun after an engine error)</td></tr>
         <tr><td>Reference</td><td>Claude Opus 5.6 (cloud)</td><td colspan="2">Both games in one session of about an hour, eight subagents in parallel; then a second round after a first play</td></tr>
       </tbody>
     </table>
@@ -288,7 +326,7 @@
   </footer>
 </main>
 <script>
-  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-platformer-2", "tasks/platformer-2.md"], ["prompt-maze-2", "tasks/maze-2.md"], ["prompt-opus", "games/opus-5.6/PLAN.md"], ["prompt-agents", "AGENTS.md"]]) {
+  for (const [id, url] of [["prompt-maze", "tasks/maze.md"], ["prompt-platformer", "tasks/platformer.md"], ["prompt-platformer-2", "tasks/platformer-2.md"], ["prompt-maze-2", "tasks/maze-2.md"], ["prompt-maze-iter", "tasks/maze-iter.md"], ["prompt-opus", "games/opus-5.6/PLAN.md"], ["prompt-agents", "AGENTS.md"]]) {
     fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status))
       .then(t => { document.getElementById(id).textContent = t; })
       .catch(() => { document.getElementById(id).textContent = "Could not load " + url + "; it is in the repository."; });
